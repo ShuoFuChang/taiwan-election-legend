@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>台北選舉立志傳</title>
+<meta name="claude:search" content="一款以台北市地方選舉為舞台的立志傳式策略養成遊戲。玩家從無名小卒起步，掃街拜票、跑攤、拜訪地方人士、經營網路聲量，先選里長，再挑戰市議員。畫面以紅色競選看板風格呈現台北十二區地圖、民調、辯論與開票夜。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@900&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#171211);--ink:light-dark(#1b1515,#f4ece9);--mute:light-dark(#6b5f5c,#b5a8a4);
+--panel:light-dark(#f6f1ef,#221b1a);--line:light-dark(#e3d8d4,#3a2f2d);
+--red:#c8161d;--red2:light-dark(#9e0f15,#e2393f);--gold:#f5c400;--gold-ink:#3a2a00;
+--tile:light-dark(#efe7e4,#2a2221);--good:#1f8a4c;--bad:#c8161d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif TC","Songti TC",serif;font-weight:900;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input,select{font:inherit;font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+.hidden{display:none!important}
+
+/* top bar */
+header{background:var(--red);color:#fff;padding:10px max(16px,3vw);display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
+header h1{font-size:26px;color:#fff}
+header .meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px}
+header .meta b{color:var(--gold)}
+header .tools{display:flex;gap:8px}
+header .tools button{background:transparent;border:1.5px solid #fff8;color:#fff;border-radius:6px;padding:6px 12px;min-height:40px}
+
+/* title screen */
+#title{min-height:100%;display:grid;grid-template-rows:auto 1fr}
+.hero{background:var(--red);color:#fff;position:relative;overflow:hidden}
+.hero svg{display:block;width:100%;height:auto;max-height:52vh}
+.hero .ttl{position:absolute;left:max(16px,5vw);top:clamp(18px,5vw,56px)}
+.hero h1{font-size:clamp(40px,7vw,76px);color:#fff;text-shadow:0 3px 0 #7a0a0e}
+.hero p{margin:10px 0 0;font-size:clamp(16px,2vw,20px);color:var(--gold);font-weight:700}
+.setup{max-width:1000px;margin:0 auto;padding:28px max(16px,4vw) 48px;width:100%}
+.setup h2{font-size:28px;margin-bottom:16px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-bottom:20px}
+label{display:block;font-weight:700;margin-bottom:6px}
+.bgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin:8px 0 22px}
+.bgs button{text-align:start;border:2px solid var(--line);background:var(--panel);border-radius:10px;padding:12px 14px;min-height:44px}
+.bgs button[aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}
+.bgs b{display:block;font-size:17px}.bgs small{color:var(--mute);font-size:14px;display:block;margin-top:4px}
+.big{background:var(--gold);color:var(--gold-ink);border:0;border-radius:10px;padding:14px 26px;font-weight:700;font-size:18px;min-height:52px;box-shadow:0 3px 0 #b38e00}
+.big:active{transform:translateY(2px);box-shadow:0 1px 0 #b38e00}
+.ghost{background:transparent;border:2px solid var(--line);border-radius:10px;padding:12px 20px;min-height:48px;font-weight:700}
+.note{color:var(--mute);font-size:14px}
+
+/* game layout */
+#game{min-height:100%;display:flex;flex-direction:column}
+.game{flex:1;display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr) minmax(0,320px);gap:16px;padding:16px max(16px,2vw);max-width:1500px;width:100%;margin:0 auto}
+@media(max-width:1100px){.game{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.center{grid-column:1/-1;order:-1}}
+@media(max-width:700px){.game{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border-radius:12px;padding:14px 16px}
+.card h3{font-size:19px;margin-bottom:10px}
+
+/* profile */
+.who{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.who svg{width:72px;height:72px;flex:none;border-radius:50%;background:var(--gold)}
+.who b{font-size:20px;display:block;line-height:1.2}
+.who span{font-size:14px;color:var(--mute)}
+.tag{display:inline-block;font-size:13px;color:#fff;border-radius:4px;padding:1px 7px;margin-top:4px;font-weight:700}
+.stat{display:grid;grid-template-columns:4.2em minmax(0,1fr) 2.6em;align-items:center;gap:8px;font-size:14px;margin:5px 0}
+.bar{height:8px;background:var(--tile);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red)}
+.bar.g i{background:var(--gold)}
+.stat em{font-style:normal;text-align:end;font-variant-numeric:tabular-nums}
+.money{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;margin:6px 0 2px}
+
+/* map */
+.center{display:flex;flex-direction:column;gap:16px}
+.mapwrap{background:var(--panel);border-radius:12px;padding:14px}
+.maphead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.maphead h3{font-size:20px}
+.map{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:minmax(74px,auto);gap:6px}
+.map button{position:relative;border:0;border-radius:10px;padding:8px;text-align:start;display:flex;flex-direction:column;justify-content:space-between;
+ background:color-mix(in srgb,var(--red) var(--p),var(--tile));color:var(--ink);min-height:74px;transition:transform .12s}
+.map button.hot{color:#fff}
+.map button[aria-pressed=true]{outline:4px solid var(--gold);outline-offset:-4px;transform:scale(1.03);z-index:1}
+.map button.zone{box-shadow:inset 0 0 0 2px var(--ink)}
+.map b{font-size:17px;line-height:1.1}
+.map small{font-size:13px;opacity:.9}
+.map .home{position:absolute;right:6px;top:6px;background:var(--gold);color:var(--gold-ink);font-size:12px;font-weight:700;border-radius:4px;padding:0 5px}
+.dinfo{margin-top:10px;font-size:15px;color:var(--mute)}
+.dinfo b{color:var(--ink)}
+
+/* goal / poll */
+.goal p{margin:4px 0}
+.poll{margin-top:10px}
+.pr{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.2em;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+.pr .bar{height:12px}
+.pr.me{font-weight:700}
+.pr.me .bar i{background:var(--gold)}
+.pr.cut{border-top:2px dashed var(--red);padding-top:4px}
+
+/* actions */
+.acts{display:flex;flex-direction:column;gap:6px}
+.acts h4{margin:10px 0 2px;font-size:14px;color:var(--mute)}
+.acts h4:first-child{margin-top:0}
+.act{display:flex;justify-content:space-between;gap:10px;align-items:center;border:0;border-radius:8px;background:var(--bg);padding:9px 12px;min-height:48px;text-align:start;box-shadow:0 1px 0 var(--line)}
+.act:hover:not(:disabled){background:color-mix(in srgb,var(--gold) 22%,var(--bg))}
+.act:disabled{opacity:.45;cursor:not-allowed}
+.act b{font-size:16px}.act small{display:block;color:var(--mute);font-size:13px;line-height:1.35}
+.act .cost{font-size:13px;color:var(--mute);text-align:end;white-space:nowrap}
+.endturn{width:100%;margin-top:12px}
+
+/* log */
+.log{max-height:260px;overflow:auto;font-size:14px;margin:0;padding:0;list-style:none}
+.log li{padding:6px 0;border-bottom:1px solid var(--line)}
+.log time{color:var(--mute);margin-inline-end:6px;font-size:13px}
+
+/* modal */
+.ov{position:fixed;inset:0;background:#0009;display:grid;place-items:center;padding:16px;z-index:10}
+.modal{background:var(--bg);border-radius:14px;max-width:620px;width:100%;max-height:calc(100% - 20px);overflow:auto;box-shadow:0 20px 60px #0007}
+.modal .mh{background:var(--red);color:#fff;padding:14px 20px;border-radius:14px 14px 0 0}
+.modal .mh h2{font-size:26px;color:#fff}
+.modal .mb{padding:16px 20px 20px}
+.modal .mb p{margin:0 0 12px}
+.ch{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.ch button{border:2px solid var(--line);background:var(--panel);border-radius:10px;padding:10px 14px;text-align:start;min-height:48px}
+.ch button:hover:not(:disabled){border-color:var(--red)}
+.ch button:disabled{opacity:.45}
+.ch small{display:block;color:var(--mute);font-size:13px}
+.result{background:var(--panel);border-left:4px solid var(--gold);padding:10px 14px;border-radius:6px;margin:8px 0 14px}
+.count .pr{grid-template-columns:minmax(0,10em) minmax(0,1fr) 5.5em;font-size:15px;margin:7px 0}
+.count .pr .bar{height:16px}
+.count .win .bar i{background:var(--red)}
+.count .me .bar i{background:var(--gold)}
+.stamp{display:inline-block;font-family:"Noto Serif TC",serif;font-weight:900;color:var(--red);border:4px solid var(--red);border-radius:8px;padding:4px 14px;font-size:30px;transform:rotate(-6deg);margin:6px 0 10px}
+
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:15px;max-width:min(92vw,520px);z-index:20;box-shadow:0 8px 24px #0005}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<!-- title / setup -->
+<section id="title">
+ <div class="hero">
+  <svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+   <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0262c"/><stop offset="1" stop-color="#a80f15"/></linearGradient>
+    <linearGradient id="tw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7c0b10"/><stop offset="1" stop-color="#5e080c"/></linearGradient>
+   </defs>
+   <rect width="1200" height="460" fill="url(#sky)"/>
+   <circle cx="1010" cy="120" r="70" fill="#f5c400" opacity=".9"/>
+   <!-- far skyline -->
+   <path d="M0 330 h60 v-40 h40 v30 h50 v-60 h30 v70 h60 v-30 h50 v50 h70 v-80 h40 v60 h60 v-40 h50 v70 h80 v-50 h60 v40 h70 v-70 h50 v80 h90 v-40 h60 v30 h90 v-60 h40 v70 h40 V460 H0z" fill="#b8141a"/>
+   <!-- landmark tower -->
+   <g fill="url(#tw)">
+    <rect x="842" y="74" width="8" height="40"/>
+    <path d="M826 114h40l-4 36h-32z M820 150h52l-5 40h-42z M815 190h62l-5 40h-52z M810 230h72l-5 40h-62z M805 270h82l-5 40h-72z M798 310h96l-6 150h-84z"/>
+   </g>
+   <path d="M0 380 h90 v-60 h70 v40 h60 v-90 h80 v110 h50 v-50 h90 v80 h70 v-40 h120 v-70 h60 v90 h110 v-30 h80 v40 h90 v-60 h70 v50 h70 V460 H0z" fill="#8a0c11"/>
+   <!-- campaign truck -->
+   <g transform="translate(120 330)">
+    <ellipse cx="190" cy="118" rx="200" ry="10" fill="#0004"/>
+    <rect x="0" y="20" width="270" height="80" rx="6" fill="#fff"/>
+    <rect x="0" y="20" width="270" height="18" fill="#f5c400"/>
+    <text x="135" y="82" text-anchor="middle" font-family="Noto Serif TC,serif" font-weight="900" font-size="40" fill="#c8161d">凍蒜！</text>
+    <path d="M270 40 h60 l40 30 v30 h-100z" fill="#f2f2f2"/>
+    <path d="M282 48 h44 l26 22 h-70z" fill="#4a6f8a"/>
+    <rect x="40" y="0" width="16" height="22" fill="#333"/><path d="M30 0 h36 l-6 -10 h-24z" fill="#555"/>
+    <circle cx="60" cy="104" r="16" fill="#222"/><circle cx="60" cy="104" r="6" fill="#999"/>
+    <circle cx="310" cy="104" r="16" fill="#222"/><circle cx="310" cy="104" r="6" fill="#999"/>
+   </g>
+   <!-- flags -->
+   <g stroke="#3a2a00" stroke-width="3">
+    <line x1="560" y1="460" x2="560" y2="300"/><line x1="620" y1="460" x2="620" y2="320"/><line x1="680" y1="460" x2="680" y2="300"/>
+   </g>
+   <path d="M560 300 q30 10 50 0 v40 q-20 10 -50 0z" fill="#f5c400"/>
+   <path d="M620 320 q30 10 50 0 v40 q-20 10 -50 0z" fill="#fff"/>
+   <path d="M680 300 q30 10 50 0 v40 q-20 10 -50 0z" fill="#f5c400"/>
+  </svg>
+  <div class="ttl"><h1>台北選舉立志傳</h1><p>從無名小卒，到議事殿堂</p></div>
+ </div>
+ <div class="setup">
+  <div id="contRow" class="hidden" style="margin-bottom:22px"><button class="big" id="contBtn">繼續上次的選戰</button> <span class="note" id="contInfo"></span></div>
+  <h2>建立你的候選人</h2>
+  <div class="row">
+   <div><label for="pname">姓名</label><input id="pname" maxlength="8" value="林志明" autocomplete="off"></div>
+   <div><label for="phome">戶籍行政區</label><select id="phome"></select></div>
+  </div>
+  <label>出身背景</label>
+  <div class="bgs" id="bgs"></div>
+  <button class="big" id="startBtn">投入選戰</button>
+  <p class="note">遊戲中的政黨、人物與里名皆為虛構。各區政治傾向為遊戲設定，不代表真實選情。</p>
+ </div>
+</section>
+
+<!-- game -->
+<section id="game" class="hidden">
+ <header>
+  <h1>台北選舉立志傳</h1>
+  <div class="meta" id="meta"></div>
+  <div class="tools"><button id="helpBtn">說明</button><button id="menuBtn">選單</button></div>
+ </header>
+ <div class="game">
+  <aside class="left">
+   <div class="card" id="profile"></div>
+   <div class="card" style="margin-top:16px"><h3>人脈</h3><div id="npcs"></div></div>
+  </aside>
+  <main class="center">
+   <div class="mapwrap">
+    <div class="maphead"><h3>台北市支持度</h3><span class="note">點選行政區，作為行動地點</span></div>
+    <div class="map" id="map"></div>
+    <div class="dinfo" id="dinfo"></div>
+   </div>
+   <div class="card goal" id="goal"></div>
+   <div class="card"><h3>日誌</h3><ul class="log" id="log"></ul></div>
+  </main>
+  <aside class="right">
+   <div class="card"><h3>行動</h3><div class="acts" id="acts"></div>
+    <button class="big endturn" id="endBtn">結束本週</button></div>
+  </aside>
+ </div>
+</section>
+
+<div class="ov hidden" id="ov"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="mh"><h2 id="mt"></h2></div><div class="mb" id="mb"></div></div></div>
+<div class="toast hidden" id="toast" role="status"></div>
+
+<script>
+{
+// ---------- data ----------
+const PARTIES={MX:{n:'民心黨',c:'#2456c4'},XC:{n:'新潮黨',c:'#d9700a'},QL:{n:'清流黨',c:'#0f8f8f'},IND:{n:'無黨籍',c:'#5a4f4c'}};
+// r/c = position on the map grid; pop = voters (萬, rounded); lean = fictional party leanings
+const D=[
+ {id:'北投',pop:20,c:'觀光發展',z:1,r:1,col:1,l:{MX:.42,XC:.36,QL:.22}},
+ {id:'士林',pop:22,c:'交通建設',z:1,r:1,col:2,l:{MX:.40,XC:.37,QL:.23}},
+ {id:'內湖',pop:23,c:'交通建設',z:2,r:1,col:4,l:{MX:.45,XC:.30,QL:.25}},
+ {id:'大同',pop:10,c:'都市更新',z:4,r:2,col:1,l:{MX:.34,XC:.45,QL:.21}},
+ {id:'中山',pop:18,c:'商圈振興',z:4,r:2,col:2,l:{MX:.43,XC:.35,QL:.22}},
+ {id:'松山',pop:16,c:'長期照顧',z:3,r:2,col:3,l:{MX:.47,XC:.31,QL:.22}},
+ {id:'南港',pop:10,c:'都市更新',z:2,r:2,col:5,l:{MX:.42,XC:.34,QL:.24}},
+ {id:'萬華',pop:15,c:'治安維護',z:5,r:3,col:1,l:{MX:.37,XC:.42,QL:.21}},
+ {id:'中正',pop:13,c:'教育資源',z:5,r:3,col:2,l:{MX:.46,XC:.32,QL:.22}},
+ {id:'大安',pop:25,c:'教育資源',z:6,r:3,col:3,l:{MX:.48,XC:.27,QL:.25}},
+ {id:'信義',pop:18,c:'居住正義',z:3,r:3,col:4,l:{MX:.46,XC:.29,QL:.25}},
+ {id:'文山',pop:22,c:'交通建設',z:6,r:4,col:3,l:{MX:.43,XC:.33,QL:.24}}];
+const DM=Object.fromEntries(D.map(d=>[d.id,d]));
+const ZONES={1:{n:'第一選區（北投、士林）',seats:6},2:{n:'第二選區（內湖、南港）',seats:4},3:{n:'第三選區（松山、信義）',seats:5},
+ 4:{n:'第四選區（中山、大同）',seats:4},5:{n:'第五選區（中正、萬華）',seats:4},6:{n:'第六選區（大安、文山）',seats:6}};
+const BGS=[
+ {id:'heir',n:'里長之子',d:'父親當了三屆里長，地方人脈深厚',money:450000,st:{eloq:18,charm:25,net:35,strat:20},sup:24,fame:10,integ:60,online:5,sta:100,rel:{temple:40}},
+ {id:'youth',n:'返鄉青年',d:'外商離職回鄉，網路聲量高',money:250000,st:{eloq:25,charm:30,net:10,strat:25},sup:10,fame:5,integ:78,online:28,sta:100,rel:{influencer:25}},
+ {id:'vet',n:'退伍軍人',d:'體力過人，紀律嚴明',money:200000,st:{eloq:15,charm:20,net:18,strat:30},sup:14,fame:4,integ:82,online:3,sta:130,rel:{}},
+ {id:'press',n:'地方記者',d:'跑新聞十年，熟悉政壇眉角',money:220000,st:{eloq:30,charm:16,net:25,strat:32},sup:13,fame:14,integ:70,online:10,sta:100,rel:{reporter:50}},
+ {id:'tutor',n:'補習班名師',d:'口才一流，家長圈都認識你',money:380000,st:{eloq:36,charm:26,net:12,strat:20},sup:12,fame:8,integ:68,online:15,sta:100,rel:{teacher:30}}];
+const STATN={eloq:'口才',charm:'魅力',net:'人脈',strat:'謀略'};
+const LI=['福德里','永安里','光明里','仁愛里','和平里','中興里','長春里','安和里'];
+const SUR='陳林黃張李王吳劉蔡楊許鄭謝郭洪曾邱廖賴周'.split('');
+const GIV=['志豪','淑芬','建宏','美玲','俊傑','雅婷','國華','怡君','家豪','秀琴','文雄','佩珊','明德','惠如','冠宇','欣怡','正雄','宜蓁','承恩','麗華'];
+
+// ---------- helpers ----------
+const R=Math.random,rnd=(a,b)=>a+R()*(b-a),pick=a=>a[Math.floor(R()*a.length)];
+const clamp=(v,a=0,b=100)=>Math.max(a,Math.min(b,v));
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>(n<0?'-':'')+'$'+Math.abs(Math.round(n)).toLocaleString('zh-TW');
+const f1=n=>(Math.round(n*10)/10).toString();
+const WK=7*864e5,BASE=Date.UTC(2026,5,1);
+const wdate=w=>new Date(BASE+w*WK);
+const dstr=w=>{const d=wdate(w);return `${d.getUTCFullYear()}年${d.getUTCMonth()+1}月${d.getUTCDate()}日`};
+function elecWeek(y){let d=30;while(new Date(Date.UTC(y,10,d)).getUTCDay()!==6)d--;const t=Date.UTC(y,10,d);return{w:Math.floor((t-BASE)/WK),s:`${y}年11月${d}日`,y}}
+const SAVE='tw-election-legend-v1';
+
+let S=null,sel=null,Q=[],pendingElection=false;
+
+// ---------- state helpers ----------
+const left=()=>S.ew-S.week;
+const campaign=()=>left()<=12;
+const quarterly=()=>left()>26;
+const regOpen=()=>left()<=12&&left()>=3;
+const cm=()=>S.target==='li'?1:3;
+const zoneOf=()=>DM[S.home].z;
+const zoneDs=()=>D.filter(d=>d.z===zoneOf()).map(d=>d.id);
+const npc=id=>S.npcs.find(n=>n.id===id);
+const perk=id=>{const n=npc(id);return n&&n.rel>=60};
+function addSup(d,v){const o=S.sup[d];if(v>0)v*=1-o/125;S.sup[d]=clamp(o+v);return S.sup[d]-o}
+function addStat(k,v){S.st[k]=clamp(S.st[k]+v);}
+const officeName=()=>S.office==='li'?`${S.home}區${S.li}里長`:S.office==='council'?'台北市議員':'無名小卒';
+const targetName=()=>S.target==='li'?`${S.home}區${S.li}里長`:`台北市議員 ${ZONES[zoneOf()].n}`;
+
+function makeNpcs(home,rel){
+ const other=D.find(d=>d.z===DM[home].z&&d.id!==home).id;
+ const L=[
+  {id:'temple',name:'林阿土',role:'福德宮主委',d:home,li:6,co:3,perk:'選舉動員：里長 +6、議員 +3'},
+  {id:'shop',name:'黃董',role:'商圈理事長',d:home,li:4,co:3,perk:'每週贊助政治獻金 $6,000，選舉 +4／+3'},
+  {id:'teacher',name:'張老師',role:'社區大學講師',d:home,li:2,co:2,perk:'進修效果加倍'},
+  {id:'elder',name:'李桑',role:'地方派系大老',d:other,li:0,co:8,perk:'派系動員：議員選舉 +8'},
+  {id:'influencer',name:'小美',role:'百萬訂閱網紅',d:'大安',li:1,co:4,perk:'網路聲量每週 +1'},
+  {id:'reporter',name:'吳記者',role:'地方新聞記者',d:'中正',li:1,co:3,perk:'名聲每週 +0.3'}];
+ return L.map(n=>({...n,rel:rel[n.id]||rnd(3,12)}));
+}
+function makeLiOpp(){return[{name:'陳金水',party:'IND',str:50,inc:true,note:'現任里長，連任三屆'}]}
+function makeCouncilOpps(){
+ const z=ZONES[zoneOf()],used=new Set(),out=[];
+ for(let i=0;i<z.seats+4;i++){
+  let nm;do{nm=pick(SUR)+pick(GIV)}while(used.has(nm)||nm===S.name);used.add(nm);
+  const party=pick(['MX','MX','MX','XC','XC','XC','QL','IND']),inc=R()<.5;
+  out.push({name:nm,party,str:rnd(50,82)+(inc?6:0),inc,note:inc?'現任議員':'新人'});
+ }
+ return out;
+}
+
+function newGame(name,bgId,home){
+ const b=BGS.find(x=>x.id===bgId),e=elecWeek(2026);
+ S={v:1,name,bg:bgId,home,li:pick(LI),party:'IND',st:{...b.st},staMax:b.sta,sta:b.sta,money:b.money,fame:b.fame,integ:b.integ,online:b.online,record:0,
+  week:0,office:'none',target:'li',ew:e.w,edate:e.s,reg:false,cp:0,debate:0,debated:false,dirty:0,
+  sup:Object.fromEntries(D.map(d=>[d.id,d.id===home?b.sup:rnd(1,4)])),npcs:makeNpcs(home,b.rel),opps:makeLiOpp(),log:[],over:null,wins:[]};
+ log(`${name}決定投入${S.edate}的${targetName()}選舉。距離投票還有 ${left()} 週。`);
+ updatePoll();
+}
+function log(t){S.log.unshift({w:S.week,t});S.log.length=Math.min(S.log.length,60)}
+
+// ---------- scoring ----------
+function endorse(kind){return S.npcs.filter(n=>n.rel>=60).reduce((a,n)=>a+(kind==='li'?n.li:n.co),0)}
+function zoneSup(){const ds=zoneDs().map(i=>DM[i]),p=ds.reduce((a,d)=>a+d.pop,0);return ds.reduce((a,d)=>a+S.sup[d.id]*d.pop,0)/p}
+function zoneLean(party){const ds=zoneDs().map(i=>DM[i]),p=ds.reduce((a,d)=>a+d.pop,0);return ds.reduce((a,d)=>a+d.l[party]*d.pop,0)/p}
+function myScore(){
+ const ig=(S.integ-50)*.05;
+ if(S.target==='li'){
+  const pb=S.party==='IND'?2:DM[S.home].l[S.party]*10;
+  return S.sup[S.home]*.6+endorse('li')+S.cp*.6+S.fame*.15+S.online*.05+S.debate+pb+ig;
+ }
+ const pb=S.party==='IND'?5:zoneLean(S.party)*30;
+ return zoneSup()*.55+pb+endorse('co')+S.cp*.35+S.fame*.2+S.online*.1+Math.min(25,S.record*.6)+(S.office==='li'?4:0)+S.debate+ig;
+}
+function updatePoll(){
+ const err=Math.max(2,9-S.st.strat/12);
+ const c=[{name:S.name,party:S.party,me:true,sc:myScore()},...S.opps.map(o=>({name:o.name,party:o.party,sc:o.str}))];
+ c.forEach(x=>x.sc=Math.max(1,x.sc*(1+rnd(-err,err)/100)));
+ const t=c.reduce((a,x)=>a+x.sc,0);
+ S.poll=c.map(x=>({name:x.name,party:x.party,me:!!x.me,p:x.sc/t*100})).sort((a,b)=>b.p-a.p);
+ S.pollErr=err;
+}
+
+// ---------- actions ----------
+const A=[
+ {g:'基本行動',id:'walk',n:'掃街拜票',d:'到選定行政區挨家挨戶握手',sta:25,usesD:1,
+  run(d){let g=2+S.st.charm/20+rnd(0,2);if(campaign())g*=1.3;const got=addSup(d,g);S.fame+=.3;addStat('charm',.3);return `你在${d}區掃街，握了上百隻手。${d}支持度 +${f1(got)}`}},
+ {g:'基本行動',id:'feast',n:'跑攤',d:'婚喪喜慶、社區活動都要到',sta:20,cost:()=>6000,usesD:1,
+  run(d){const got=addSup(d,1.5+S.st.net/25+rnd(0,1));addStat('net',.5);return `一晚跑了四場喜宴、兩場告別式。${d}支持度 +${f1(got)}，人脈 +0.5`}},
+ {g:'基本行動',id:'visit',n:'拜訪地方人士',d:'培養關係，關係 60 以上可獲得支持',sta:15,menu:visitMenu},
+ {g:'基本行動',id:'social',n:'經營社群',d:'開直播、拍短影音，累積網路聲量',sta:15,
+  run(){const g=2+S.st.eloq/25+rnd(0,1.5);S.online=clamp(S.online+g);let x='';if(S.online>40){zoneDs().forEach(d=>addSup(d,.6));x='，年輕選民開始注意到你'}addStat('eloq',.2);return `今晚的直播有 ${Math.round(300+S.online*80)} 人同時在線。網路聲量 +${f1(g)}${x}`}},
+ {g:'基本行動',id:'work',n:'打工兼差',d:'賺取競選經費',sta:30,
+  run(){const g=Math.round((12000+S.st.strat*150)*rnd(.9,1.1));S.money+=g;return `接了幾個案子，賺進 ${money(g)}`}},
+ {g:'基本行動',id:'train',n:'進修',d:'演講課、讀書會、形象課、社團',sta:20,cost:()=>8000,menu:trainMenu},
+ {g:'基本行動',id:'rest',n:'休息',d:'回家陪家人，恢復 40 體力',sta:0,run(){S.sta=Math.min(S.staMax,S.sta+40);return '你好好睡了一覺，體力恢復了。'}},
+ {g:'政黨與參選',id:'party',n:'政黨事務',d:'加入政黨或退黨',sta:0,menu:partyMenu,avail:()=>S.party!=='IND'||S.fame>=15?'':'名聲 15 以上才會被政黨注意'},
+ {g:'政黨與參選',id:'reg',n:'參選登記',d:'繳交保證金，完成登記',sta:0,cost:()=>S.target==='li'?10000:200000,
+  avail:()=>S.reg?'已完成登記':regOpen()?'':'登記期間為投票前 12 週至 3 週',
+  run(){S.reg=true;return `你到選委會完成${targetName()}的參選登記，抽到 ${Math.ceil(rnd(0,S.opps.length+1))} 號。`}},
+ {g:'選戰衝刺',id:'truck',n:'宣傳車掃街',d:'大聲公沿街拜票',sta:10,cost:()=>8000*cm(),usesD:1,avail:()=>!S.reg?'需先完成參選登記':'',
+  run(d){const got=addSup(d,2);S.cp+=1;return `宣傳車在${d}區大街小巷放送「拜託拜託！」。${d}支持度 +${f1(got)}`}},
+ {g:'選戰衝刺',id:'board',n:'掛看板',d:'大型看板提升知名度',sta:0,cost:()=>15000*cm(),avail:()=>!S.reg?'需先完成參選登記':'',
+  run(){S.cp+=3;S.fame+=1;return '你的大頭照看板掛上了路口，笑容燦爛。選戰聲勢 +3'}},
+ {g:'選戰衝刺',id:'rally',n:'造勢晚會',d:'大型造勢，全選區加溫',sta:40,cost:()=>60000*cm(),avail:()=>!S.reg?'需先完成參選登記':'',
+  run(){S.cp+=8;S.fame+=2;(S.target==='li'?[S.home]:zoneDs()).forEach(d=>addSup(d,2.5));return `造勢晚會湧入 ${S.target==='li'?'八百':'上萬'}名支持者，現場高喊「凍蒜！」。選戰聲勢 +8`}},
+ {g:'里長職務',id:'service',n:'里民服務',d:'處理大小事，累積政績',sta:20,avail:()=>S.office==='li'?'':'需擔任里長',
+  run(){const got=addSup(S.home,2);S.record+=1;S.integ=clamp(S.integ+.5);return `你幫里民處理水溝、路燈和鄰居糾紛。政績 +1，${S.home}支持度 +${f1(got)}`}},
+ {g:'里長職務',id:'build',n:'爭取建設',d:'向市府爭取預算，有機會失敗',sta:30,avail:()=>S.office==='li'?'':'需擔任里長',
+  run(){if(R()<.3+S.st.strat/150){S.record+=3;addSup(S.home,4);zoneDs().forEach(d=>d!==S.home&&addSup(d,1.5));addStat('strat',.5);return `成功爭取到${pick(['公園改建','人行道拓寬','社區活動中心','長照據點'])}預算！政績 +3`}
+   S.record+=.5;addStat('strat',.8);return '預算案在議會被刪了，只能明年再來。不過你學到了經驗（謀略 +0.8）'}},
+];
+
+function costOf(a){return a.cost?a.cost():0}
+function reason(a){
+ if(S.over)return '遊戲已結束';
+ const r=a.avail?a.avail():'';if(r)return r;
+ if(a.sta>S.sta)return '體力不足';
+ if(costOf(a)>S.money)return '資金不足';
+ if(a.usesD&&!sel)return '請先在地圖上點選行政區';
+ return '';
+}
+function doAct(id){
+ const a=A.find(x=>x.id===id),r=reason(a);if(r)return toast(r);
+ if(a.menu)return a.menu(a);
+ spend(a);const msg=a.run(sel);log(msg);toast(msg);commit();
+}
+function spend(a){S.sta-=a.sta;S.money-=costOf(a)}
+
+function visitMenu(a){
+ modal('拜訪地方人士',`<p>帶點伴手禮登門拜訪。不在戶籍區的人，要多花 5 點體力。</p>`,S.npcs.map(n=>{
+  const extra=n.d!==S.home?5:0,gift=n.id==='elder'?8000:n.id==='shop'?5000:3000,need=a.sta+extra;
+  return{t:`${n.name}（${n.role}·${n.d}）`,sub:`關係 ${Math.round(n.rel)} · 體力 ${need} · 伴手禮 ${money(gift)}`,dis:S.sta<need||S.money<gift,
+   f(){S.sta-=need;S.money-=gift;const g=5+S.st.net/12+rnd(0,3),was=n.rel;n.rel=clamp(n.rel+g);addStat('net',.3);
+    let m=`你拜訪了${n.role}${n.name}，相談甚歡。關係 +${f1(g)}`;if(was<60&&n.rel>=60)m+=`。${n.name}表示會全力支持你！（${n.perk}）`;log(m);commit();return m}}
+ }),true);
+}
+function trainMenu(a){
+ const mult=perk('teacher')?2:1;
+ const L=[['eloq','演講課'],['strat','政策讀書會'],['charm','形象穿搭課'],['net','參加扶輪社']];
+ modal('進修',`<p>花費 ${money(8000)}、體力 20。${mult>1?'張老師親自指導，效果加倍。':''}</p>`,L.map(([k,n])=>({t:`${n}`,sub:`${STATN[k]} 目前 ${Math.round(S.st[k])}`,
+  f(){spend(a);const g=(2+rnd(0,2))*mult;addStat(k,g);const m=`你參加了${n}，${STATN[k]} +${f1(g)}`;log(m);commit();return m}})),true);
+}
+function partyMenu(){
+ if(S.party!=='IND'){
+  return modal('政黨事務',`<p>你目前是${PARTIES[S.party].n}黨員。退黨會被批評「背骨」，名聲 -4。</p>`,[
+   {t:'退黨，以無黨籍參選',f(){S.fame=clamp(S.fame-4);const m=`你宣布退出${PARTIES[S.party].n}。`;S.party='IND';log(m);commit();return m}}],true);
+ }
+ const z=S.target==='li'?[S.home]:zoneDs();
+ modal('加入政黨',`<p>政黨能帶來基本盤，里長選舉影響較小，議員選舉影響很大。你的選區傾向：</p>`,['MX','XC','QL'].map(p=>({
+  t:`加入${PARTIES[p].n}`,sub:`選區基本盤約 ${Math.round(z.reduce((a,d)=>a+DM[d].l[p],0)/z.length*100)}%（遊戲設定）`,
+  f(){S.party=p;const m=`你正式加入${PARTIES[p].n}，黨部主委親自頒發黨證。`;log(m);commit();return m}})),true);
+}
+
+// ---------- events ----------
+const month=()=>wdate(S.week).getUTCMonth()+1;
+const chk=(v,dc)=>v+rnd(0,45)>=dc;
+const E=[
+ {cond:()=>month()>=6&&month()<=10,t:'颱風來襲',x:()=>`強烈颱風逼近，${S.home}區低窪地帶傳出積水。`,ch:[
+  {t:'穿雨衣冒雨巡視',sub:'體力 -30',f(){S.sta=Math.max(0,S.sta-30);const g=addSup(S.home,5);S.fame+=3;return `你在風雨中幫忙清水溝的照片被大量轉傳。${S.home}支持度 +${f1(g)}，名聲 +3`}},
+  {t:'發文提醒大家防颱',f(){S.online=clamp(S.online+2);return '貼文獲得不少讚，但也有人留言「只會出一張嘴」。網路聲量 +2'}},
+  {t:'待在家裡',f(){addSup(S.home,-3);return '颱風過後，有里民抱怨根本沒看到你。支持度 -3'}}]},
+ {t:'喜宴邀請',x:()=>`地方上的${pick(['王','陳','林','張'])}家娶媳婦，席開五十桌，主人特別請你上台致詞。`,ch:[
+  {t:'包 6,600 紅包並上台致詞',dis:()=>S.money<6600,f(){S.money-=6600;const g=addSup(S.home,2+S.st.eloq/30);addStat('net',1);return `你的致詞逗得全場大笑。支持度 +${f1(g)}，人脈 +1`}},
+  {t:'禮到人不到（3,600）',dis:()=>S.money<3600,f(){S.money-=3600;const g=addSup(S.home,.8);return `主人收到紅包，客氣地道謝。支持度 +${f1(g)}`}},
+  {t:'婉拒',f(){addSup(S.home,-1);return '主人有點不是滋味。支持度 -1'}}]},
+ {t:'告別式',x:()=>`里內德高望重的${pick(['蔡','許','郭'])}阿公過世，家屬希望你能來上香。`,ch:[
+  {t:'親自到場致意',sub:'體力 -10',f(){S.sta=Math.max(0,S.sta-10);const g=addSup(S.home,2);return `家屬很感動，握著你的手說謝謝。支持度 +${f1(g)}`}},
+  {t:'送花籃（3,000）',dis:()=>S.money<3000,f(){S.money-=3000;const g=addSup(S.home,1);return `花籃擺在靈堂門口，寫著你的名字。支持度 +${f1(g)}`}},
+  {t:'不去',f(){return '沒有人特別注意，但你心裡有點過意不去。'}}]},
+ {t:'宮廟遶境',x:()=>`福德宮年度遶境，主委${npc('temple').name}問你要不要一起扛轎。`,ch:[
+  {t:'下去扛轎',sub:'體力 -30',f(){S.sta=Math.max(0,S.sta-30);const g=addSup(S.home,4);npc('temple').rel=clamp(npc('temple').rel+10);return `你扛了一整天，肩膀都紅了。支持度 +${f1(g)}，林主委關係 +10`}},
+  {t:'捐香油錢（12,000）',dis:()=>S.money<12000,f(){S.money-=12000;npc('temple').rel=clamp(npc('temple').rel+6);addSup(S.home,1);return '香油錢名單上出現你的名字。林主委關係 +6'}},
+  {t:'不參加',f(){npc('temple').rel=clamp(npc('temple').rel-5);return '林主委有點失望。關係 -5'}}]},
+ {cond:()=>campaign()&&S.reg,t:'神祕的牛皮紙袋',x:()=>`有人塞給你一個信封，裡面是對手${topOpp().name}的「黑資料」。`,ch:[
+  {t:'召開記者會爆料',f(){S.integ=clamp(S.integ-12);S.dirty+=1;if(R()<.3){S.fame=clamp(S.fame-6);addSup(S.home,-4);return '資料被證實是造假的！你被反咬一口。名聲 -6，清廉 -12'}topOpp().str-=7;return `媒體大幅報導，${topOpp().name}聲勢重挫。但有人覺得你手段不乾淨。清廉 -12`}},
+  {t:'交給記者查證',f(){if(chk(S.st.strat,50)){topOpp().str-=4;S.integ=clamp(S.integ+2);return '記者查證後披露部分屬實，你沒有沾到一點腥。對手聲勢下滑'}return '記者查不出結果，事情不了了之。'}},
+  {t:'丟進碎紙機',f(){S.integ=clamp(S.integ+5);return '你決定打一場乾淨的選戰。清廉 +5'}}]},
+ {t:'意外爆紅',x:()=>`你在市場跟阿嬤殺價的影片被做成迷因，一天內轉傳十萬次。`,ch:[
+  {t:'順勢拍續集',f(){S.online=clamp(S.online+8);S.fame+=2;return '續集比第一集還紅。網路聲量 +8，名聲 +2'}},
+  {t:'低調不回應',f(){S.online=clamp(S.online+3);return '熱度慢慢退去。網路聲量 +3'}}]},
+ {t:'記者專訪',x:()=>'地方報想做一篇你的人物專訪。',ch:[
+  {t:'談政策理念',sub:'考驗口才',f(){if(chk(S.st.eloq,55)){S.fame+=4;addSup(S.home,2);return '專訪刊出後反應熱烈，有人說你「有料」。名聲 +4'}S.fame+=1;return '內容有點太硬，讀者反應普通。名聲 +1'}},
+  {t:'談成長故事',sub:'考驗魅力',f(){if(chk(S.st.charm,55)){S.fame+=3;S.online=clamp(S.online+3);return '感人的故事在網路上被轉傳。名聲 +3，網路聲量 +3'}S.fame+=1;return '故事有點平淡。名聲 +1'}},
+  {t:'婉拒',f(){return '你推掉了採訪。'}}]},
+ {t:'檯面下的「贊助」',x:()=>'一位建商約你吃飯，飯後遞上一個沉甸甸的紙袋：「一點心意，不用開收據。」',ch:[
+  {t:'收下 20 萬',f(){S.money+=200000;S.integ=clamp(S.integ-20);S.dirty+=2;return '你收下了紙袋。資金 +20 萬，清廉 -20。希望不會出事……'}},
+  {t:'請他依法捐政治獻金',f(){if(chk(S.st.strat,40)){S.money+=50000;return '建商面有難色，最後開了 5 萬元的收據。'}return '建商笑笑說「那就算了」，離開了。'}},
+  {t:'當場拒絕',f(){S.integ=clamp(S.integ+6);return '你把紙袋推了回去。清廉 +6'}}]},
+ {cond:()=>S.office==='li',t:'里民陳情',x:()=>`里民反映${pick(['巷口路燈壞了一個月','公園流浪狗太多','違停占用消防通道','鄰居半夜唱卡拉OK'])}。`,ch:[
+  {t:'親自處理',sub:'體力 -15',f(){S.sta=Math.max(0,S.sta-15);S.record+=1;addSup(S.home,2);return '問題當天就解決了。政績 +1'}},
+  {t:'轉給區公所',f(){S.record+=.4;return '區公所兩週後才來處理。'}},
+  {t:'先放著',f(){addSup(S.home,-2);return '里民在臉書社團抱怨你。支持度 -2'}}]},
+ {cond:()=>S.fame>=25,t:'政論節目邀約',x:()=>'收視率很高的政論節目邀你上通告，跟名嘴同台。',ch:[
+  {t:'上節目',sub:'考驗口才',f(){if(chk(S.st.eloq,60)){S.fame+=6;S.online=clamp(S.online+4);return '你的金句被剪成短影音瘋傳。名聲 +6，網路聲量 +4'}S.fame=clamp(S.fame-2);S.online=clamp(S.online+1);return '你被名嘴電得很慘。名聲 -2'}},
+  {t:'婉拒',f(){return '你決定專心經營地方。'}}]},
+ {cond:()=>campaign()&&S.reg,t:'對手抹黑',x:()=>`${topOpp().name}陣營指控你「${pick(['空降選區','只會作秀','背後有財團','政見抄襲'])}」。`,ch:[
+  {t:'開記者會反擊',sub:'考驗口才',f(){if(chk(S.st.eloq,55)){topOpp().str-=3;S.fame+=2;return '你逐條反駁，對方啞口無言。對手聲勢下滑'}addSup(S.home,-2);return '記者會火力不足，反而讓話題延燒。支持度 -2'}},
+  {t:'冷處理',f(){addSup(S.home,-1.5);return '話題慢慢冷卻，但還是造成一些傷害。支持度 -1.5'}},
+  {t:'提告（30,000）',dis:()=>S.money<30000,f(){S.money-=30000;S.integ=clamp(S.integ+2);S.fame+=1;return '你委託律師提告，展現清白的決心。'}}]},
+ {t:'夜市擺攤',x:()=>'夜市自治會邀你來擺攤賣雞排做公益。',ch:[
+  {t:'親自下場炸雞排',sub:'體力 -15',f(){S.sta=Math.max(0,S.sta-15);const g=addSup(S.home,2);S.online=clamp(S.online+2);return `排隊人潮不斷，你炸到手都起水泡。支持度 +${f1(g)}`}},
+  {t:'婉拒',f(){return '你沒有去。'}}]},
+];
+const SCANDAL={t:'醜聞爆發',x:()=>'週刊封面大標：「'+S.name+'收受不明款項？」記者在你家門口守候。',ch:[
+ {t:'公開道歉',f(){S.fame=clamp(S.fame-5);addSup(S.home,-5);S.integ=clamp(S.integ+5);S.dirty=Math.max(0,S.dirty-1);return '你鞠躬道歉。傷害控制住了，但形象受損。'}},
+ {t:'全盤否認',sub:'考驗口才',f(){if(chk(S.st.eloq,65))return '你的說法暫時說服了大眾，但風險還在。';S.fame=clamp(S.fame-10);addSup(S.home,-12);zoneDs().forEach(d=>addSup(d,-4));return '更多證據曝光，你被罵翻了。支持度大跌'}},
+ {t:'推給助理',sub:'考驗謀略',f(){S.integ=clamp(S.integ-10);if(chk(S.st.strat,55)){S.dirty=Math.max(0,S.dirty-1);return '助理扛下責任，風波暫時平息。清廉 -10'}S.fame=clamp(S.fame-8);addSup(S.home,-8);return '助理接受採訪全盤托出。雪上加霜！'}}]};
+function topOpp(){return S.opps.reduce((a,o)=>o.str>a.str?o:a,S.opps[0])}
+
+// ---------- turn ----------
+function endTurn(){
+ if(S.over||!$('ov').classList.contains('hidden'))return;
+ const step=quarterly()?Math.min(13,left()-26):1;
+ S.week+=step;
+ let inc=(S.office==='li'?11000:0)-4000;if(perk('shop'))inc+=6000;S.money+=inc*step;
+ S.sta=step>1?S.staMax:Math.min(S.staMax,S.sta+60);
+ D.forEach(d=>{S.sup[d.id]=clamp(S.sup[d.id]-.012*S.sup[d.id]*step)});
+ S.npcs.forEach(n=>n.rel=clamp(n.rel-.25*step));
+ S.online=clamp(S.online-.3*step+(perk('influencer')?step:0));
+ if(perk('reporter'))S.fame+=.3*step;
+ S.fame=clamp(S.fame);
+ S.opps.forEach(o=>o.str+=step*(campaign()?.32:.08));
+ log(step>1?`三個月過去了。收支 ${money(inc*step)}`:`新的一週開始。收支 ${money(inc)}`);
+ // events
+ const n=step>1?2:R()<.6?1:0,pool=E.filter(e=>!e.cond||e.cond());
+ for(let i=0;i<n&&pool.length;i++)Q.push(pool.splice(Math.floor(R()*pool.length),1)[0]);
+ if(S.dirty>0&&R()<S.dirty*.04*step+(S.integ<30?.05:0))Q.unshift(SCANDAL);
+ if(left()<=2&&left()>0&&S.reg&&!S.debated){S.debated=true;Q.push({debate:true})}
+ if(left()===12)Q.push({t:'選戰開跑',x:()=>`距離${S.edate}投票只剩 12 週！參選登記開始，宣傳車、看板、造勢晚會等選戰行動解鎖。從現在起每回合為一週。`,ch:[{t:'衝了！',f(){return '選戰正式開打。'}}]});
+ if(left()===26&&S.week>26)Q.push({t:'選舉年',x:()=>'離選舉剩下半年，從現在起每回合為一週。',ch:[{t:'知道了',f(){return '倒數開始。'}}]});
+ if(left()<=0)pendingElection=true;
+ if(S.money<-100000){S.over='broke'}
+ updatePoll();commit();runQueue();
+}
+function runQueue(){
+ if(S.over==='broke')return ending();
+ const e=Q.shift();
+ if(e){if(e.debate)return debate();return modal(e.t,`<p>${esc(e.x())}</p>`,e.ch.map(c=>({t:c.t,sub:c.sub,dis:c.dis&&c.dis(),f(){const m=c.f();log(`【${e.t}】${m}`);return m}})))}
+ if(pendingElection){pendingElection=false;election()}
+}
+
+// ---------- debate ----------
+const MOVES={policy:'提出具體政策',attack:'攻擊對手弱點',emotion:'打感情牌'};
+const BEATS={policy:'attack',attack:'emotion',emotion:'policy'};
+function debate(){
+ const opp=topOpp(),topics=[...new Set((S.target==='li'?[S.home]:zoneDs()).map(d=>DM[d].c)),'清廉與誠信','未來願景'];
+ const st={round:0,score:0,opp,topics:topics.slice(0,3),style:pick(['policy','attack','emotion'])};
+ const next=(msg)=>{
+  if(st.round>=3){S.debate=Math.max(-4,st.score);const m=`政見發表會結束，你的整體表現${st.score>=6?'大獲好評':st.score>=2?'中規中矩':'不太理想'}。選戰加分 ${f1(S.debate)}`;log(m);commit();
+   return modal('政見發表會',`${msg?`<div class="result">${esc(msg)}</div>`:''}<p>${esc(m)}</p>`,[{t:'繼續',f(){return null}}])}
+  const om=R()<.55?st.style:pick(Object.keys(MOVES));
+  let hint='';if(S.st.strat>=35){const right=R()<.45+S.st.strat/200;hint=`幕僚分析：對手這一輪可能會「${MOVES[right?om:pick(Object.keys(MOVES).filter(k=>k!==om))]}」。`}
+  const topic=st.topics[st.round%st.topics.length];
+  modal(`政見發表會 第 ${st.round+1} 輪`,`${msg?`<div class="result">${esc(msg)}</div>`:''}<p>題目：<b>${esc(topic)}</b>。對手是${esc(opp.name)}（${PARTIES[opp.party].n}）。</p><p class="note">政策勝攻擊，攻擊勝感情，感情勝政策。${esc(hint)}</p>`,
+   Object.entries(MOVES).map(([k,t])=>({t,keep:true,f(){
+    st.round++;let r;
+    if(BEATS[k]===om){const g=3+S.st.eloq/25;st.score+=g;r=`對手選擇「${MOVES[om]}」，你完勝這一輪！（+${f1(g)}）`;addStat('eloq',.5)}
+    else if(BEATS[om]===k){st.score-=1.5;r=`對手選擇「${MOVES[om]}」，你被壓著打。（-1.5）`}
+    else{st.score+=1;r=`雙方都「${MOVES[om]}」，平分秋色。（+1）`}
+    next(r)}})));
+ };
+ next('');
+}
+
+// ---------- election ----------
+function election(){
+ if(!S.reg){const m=`你沒有登記參選，只能眼睜睜看著${S.edate}的選舉落幕。`;log(m);nextCycle(false);
+  return modal('選舉日',`<p>${esc(m)}</p><p>四年後再來吧。</p>`,[{t:'繼續',f(){return null}}])}
+ const li=S.target==='li',z=ZONES[zoneOf()];
+ const voters=li?Math.round(rnd(2600,3400)):Math.round(zoneDs().reduce((a,d)=>a+DM[d].pop,0)*10000*.62);
+ const c=[{name:S.name,party:S.party,me:true,sc:Math.max(1,myScore()*rnd(.92,1.08))},...S.opps.map(o=>({name:o.name,party:o.party,sc:Math.max(1,o.str*rnd(.9,1.1))}))];
+ const t=c.reduce((a,x)=>a+x.sc,0);c.forEach(x=>x.v=Math.round(voters*x.sc/t));
+ const rank=[...c].sort((a,b)=>b.v-a.v),seats=li?1:z.seats;rank.forEach((x,i)=>x.win=i<seats);
+ const me=c[0],share=me.v/voters*100;
+ if(share>=10)S.money+=li?10000:200000;
+ const order=[...c].sort(()=>R()-.5),max=rank[0].v;
+ const html=`<p>${esc(targetName())}　應選 ${seats} 席，投票數 ${voters.toLocaleString('zh-TW')} 票</p><div class="count" id="cnt">${order.map((x,i)=>`<div class="pr ${x.me?'me':''}" data-i="${i}"><span>${esc(x.name)}<small style="color:${PARTIES[x.party].c}"> ${PARTIES[x.party].n}</small></span><span class="bar"><i style="width:0"></i></span><em>0</em></div>`).join('')}</div><div id="cres"></div>`;
+ modal('開票夜',html,[]);
+ const curves=order.map(()=>rnd(.75,1.3)),rows=[...document.querySelectorAll('#cnt .pr')],dur=matchMedia('(prefers-reduced-motion: reduce)').matches?1:5200,t0=performance.now();
+ const frame=now=>{const p=Math.min(1,(now-t0)/dur);
+  order.forEach((x,i)=>{const v=Math.round(x.v*p**curves[i]);rows[i].querySelector('i').style.width=v/max*100+'%';rows[i].querySelector('em').textContent=v.toLocaleString('zh-TW')});
+  if(p<1)return requestAnimationFrame(frame);
+  order.forEach((x,i)=>x.win&&rows[i].classList.add('win'));
+  finishElection(me,rank,share);
+ };
+ requestAnimationFrame(frame);
+}
+function finishElection(me,rank,share){
+ const li=S.target==='li',pos=rank.indexOf(me)+1,tn=targetName();
+ let msg,stamp;
+ if(me.win){stamp='當選';msg=li?`恭喜！你以 ${me.v.toLocaleString('zh-TW')} 票（${f1(share)}%）擊敗現任里長，當選${tn}！接下來四年，目標是台北市議員。`
+  :`恭喜！你以第 ${pos} 高票當選台北市議員！`;S.wins.push(tn)}
+ else{stamp='落選';msg=`你獲得 ${me.v.toLocaleString('zh-TW')} 票（${f1(share)}%），排名第 ${pos}，可惜落選了。${share>=10?'保證金已退還。':'得票未達 10%，保證金被沒收。'}`}
+ log(`【開票】${msg}`);
+ $('cres').innerHTML=`<div class="stamp">${stamp}</div><p>${esc(msg)}</p>`;
+ const btn=document.createElement('div');btn.className='ch';btn.innerHTML='<button>繼續</button>';
+ btn.firstChild.onclick=()=>{
+  if(me.win&&!li){S.office='council';S.over='win';commit();return ending()}
+  if(me.win){S.office='li';S.target='council';nextCycle(true)}
+  else{if(!li)S.office=S.office==='li'?'none':S.office;S.opps.forEach(o=>o.str+=2);nextCycle(false)}
+  closeModal();commit();
+  toast(`下一場選舉：${S.edate}`);
+ };
+ $('cres').append(btn);
+}
+function nextCycle(won){
+ const e=elecWeek(wdate(S.ew).getUTCFullYear()+4);S.ew=e.w;S.edate=e.s;
+ S.reg=false;S.cp=0;S.debate=0;S.debated=false;S.dirty=Math.max(0,S.dirty-1);
+ if(S.target==='council'&&(won||S.opps.length<2))S.opps=makeCouncilOpps();
+ log(`下一個目標：${S.edate} ${targetName()}選舉。`);updatePoll();
+}
+function ending(){
+ const win=S.over==='win';
+ modal(win?'第一章完':'選戰結束',`${win?'<div class="stamp">當選</div>':''}<p>${win?`${esc(S.name)}從無名小卒一路打拚，成為台北市議員。立法委員、市長之路，就在前方（下一章開發中）。`:'競選資金周轉不靈，負債累累，你只好退出政壇。'}</p>
+ <p>經歷：${esc(S.wins.join('、')||'無')}<br>名聲 ${Math.round(S.fame)}　清廉 ${Math.round(S.integ)}　政績 ${f1(S.record)}</p>`,
+ [{t:'重新開始',keep:true,f(){try{localStorage.removeItem(SAVE)}catch(e){}location.reload()}}]);
+}
+
+// ---------- ui ----------
+function modal(title,html,choices,cancel){
+ $('mt').textContent=title;$('mb').innerHTML=html+(choices.length||cancel?`<div class="ch">${choices.map((c,i)=>`<button data-i="${i}" ${c.dis?'disabled':''}>${esc(c.t)}${c.sub?`<small>${esc(c.sub)}</small>`:''}</button>`).join('')}${cancel?'<button data-x>取消</button>':''}</div>`:'');
+ $('ov').classList.remove('hidden');
+ $('mb').querySelectorAll('.ch button').forEach(b=>b.onclick=()=>{
+  if(b.hasAttribute('data-x')){closeModal();return runQueue()}
+  const c=choices[+b.dataset.i],m=c.f();
+  if(c.keep)return;
+  if(m){commit();$('mb').innerHTML=`<div class="result">${esc(m)}</div><div class="ch"><button>繼續</button></div>`;$('mb').querySelector('button').onclick=()=>{closeModal();runQueue()};$('mb').querySelector('button').focus()}
+  else{closeModal();runQueue()}
+ });
+ $('mb').querySelector('button')?.focus();
+}
+function closeModal(){$('ov').classList.add('hidden');render()}
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.remove('hidden');clearTimeout(tt);tt=setTimeout(()=>t.classList.add('hidden'),2600)}
+
+function bar(v,cls=''){return `<span class="bar ${cls}"><i style="width:${clamp(v)}%"></i></span>`}
+function portrait(){return `<svg viewBox="0 0 72 72" aria-hidden="true"><path d="M10 72c2-16 12-22 26-22s24 6 26 22z" fill="#c8161d"/><path d="M30 50h12l-6 10z" fill="#fff"/><path d="M14 58 L52 72 h-10 L14 62z" fill="#f5c400" opacity=".95"/><rect x="31" y="40" width="10" height="10" fill="#e9b99a"/><ellipse cx="36" cy="30" rx="13" ry="15" fill="#f2c7a8"/><path d="M22 28c0-12 7-17 14-17s15 5 14 17c-3-6-8-8-14-8s-11 2-14 8z" fill="#2a1d18"/><circle cx="31" cy="31" r="1.6" fill="#2a1d18"/><circle cx="41" cy="31" r="1.6" fill="#2a1d18"/><path d="M31 38q5 4 10 0" stroke="#a0453a" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>`}
+
+function render(){
+ if(!S)return;
+ const L=left(),q=quarterly();
+ $('meta').innerHTML=`<span>${dstr(S.week)}</span><span>投票日 <b>${S.edate}</b></span><span>倒數 <b>${L}</b> 週</span>`;
+ $('endBtn').textContent=q?'結束本季（三個月）':'結束本週';
+ const p=PARTIES[S.party];
+ $('profile').innerHTML=`<div class="who">${portrait()}<div><b>${esc(S.name)}</b><span>${esc(officeName())}</span><br><span class="tag" style="background:${p.c}">${p.n}</span></div></div>
+  <div class="money">${money(S.money)}</div><div class="note" style="margin-bottom:8px">競選資金</div>
+  <div class="stat"><span>體力</span>${bar(S.sta/S.staMax*100,'g')}<em>${Math.round(S.sta)}</em></div>
+  ${Object.entries(STATN).map(([k,n])=>`<div class="stat"><span>${n}</span>${bar(S.st[k])}<em>${Math.round(S.st[k])}</em></div>`).join('')}
+  <div class="stat"><span>名聲</span>${bar(S.fame)}<em>${Math.round(S.fame)}</em></div>
+  <div class="stat"><span>清廉</span>${bar(S.integ)}<em>${Math.round(S.integ)}</em></div>
+  <div class="stat"><span>網路聲量</span>${bar(S.online)}<em>${Math.round(S.online)}</em></div>
+  <div class="stat"><span>政績</span>${bar(S.record*3)}<em>${f1(S.record)}</em></div>`;
+ $('npcs').innerHTML=S.npcs.map(n=>`<div class="stat" title="${esc(n.perk)}"><span style="width:auto">${esc(n.name)}</span>${bar(n.rel,n.rel>=60?'g':'')}<em>${Math.round(n.rel)}</em></div><div class="note" style="margin:-4px 0 6px">${esc(n.role)}·${n.d}${n.rel>=60?'　支持中':''}</div>`).join('');
+ const zd=S.target==='council'?zoneDs():[S.home];
+ $('map').innerHTML=D.map(d=>{const v=S.sup[d.id];return `<button style="grid-row:${d.r};grid-column:${d.col};--p:${Math.round(v*.85)}%" class="${v>55?'hot':''} ${zd.includes(d.id)?'zone':''}" aria-pressed="${sel===d.id}" data-d="${d.id}"><b>${d.id}</b><small>支持 ${Math.round(v)}</small>${d.id===S.home?'<span class="home">家</span>':''}</button>`}).join('');
+ $('map').querySelectorAll('button').forEach(b=>b.onclick=()=>{sel=b.dataset.d;render()});
+ if(sel){const d=DM[sel];$('dinfo').innerHTML=`<b>${sel}區</b>　選民約 ${d.pop} 萬　關心議題：<b>${d.c}</b>　${ZONES[d.z].n}　基本盤（遊戲設定）：${['MX','XC','QL'].map(k=>`${PARTIES[k].n} ${Math.round(d.l[k]*100)}%`).join('、')}`}
+ else $('dinfo').textContent=S.target==='li'?`你的戰場是${S.home}區${S.li}。粗框為選區範圍。`:`你的戰場是${ZONES[zoneOf()].n}。粗框為選區範圍。`;
+ const seats=S.target==='li'?1:ZONES[zoneOf()].seats;
+ $('goal').innerHTML=`<h3>目標：${esc(targetName())}</h3>
+  <p>${L>12?`參選登記將於投票前 12 週開始。`:S.reg?'<b>已完成參選登記。</b>':regOpen()?'<b style="color:var(--red2)">參選登記進行中，請盡快完成登記！</b>':'已過登記期限。'}　應選 ${seats} 席，候選人 ${S.opps.length+1} 人。選戰聲勢 ${Math.round(S.cp)}${S.debate?`，政見會 ${f1(S.debate)}`:''}</p>
+  <div class="poll"><div class="note">最新民調（誤差 ±${f1(S.pollErr||5)}%，謀略越高越準）</div>
+  ${S.poll.map((x,i)=>`<div class="pr ${x.me?'me':''} ${i===seats?'cut':''}"><span>${esc(x.name)} <small style="color:${PARTIES[x.party].c}">${PARTIES[x.party].n}</small></span>${bar(x.p/S.poll[0].p*100)}<em>${f1(x.p)}%</em></div>`).join('')}</div>`;
+ const groups=[...new Set(A.map(a=>a.g))];
+ $('acts').innerHTML=groups.map(g=>{
+  const items=A.filter(a=>a.g===g&&(g!=='選戰衝刺'||campaign())&&(g!=='里長職務'||S.office==='li'));
+  if(!items.length)return '';
+  return `<h4>${g}</h4>`+items.map(a=>{const r=reason(a),c=costOf(a);return `<button class="act" data-a="${a.id}" ${r?'disabled':''}><span><b>${a.n}</b><small>${r||a.d}${a.usesD&&sel?`（${sel}）`:''}</small></span><span class="cost">${a.sta?`體力 ${a.sta}`:''}${c?`<br>${money(c)}`:''}</span></button>`}).join('');
+ }).join('');
+ $('acts').querySelectorAll('.act').forEach(b=>b.onclick=()=>doAct(b.dataset.a));
+ $('log').innerHTML=S.log.slice(0,30).map(l=>{const d=wdate(l.w);return `<li><time>${d.getUTCFullYear()}/${d.getUTCMonth()+1}/${d.getUTCDate()}</time>${esc(l.t)}</li>`}).join('');
+ $('endBtn').disabled=!!S.over;
+}
+function commit(){S.fame=clamp(S.fame);try{localStorage.setItem(SAVE,JSON.stringify(S))}catch(e){}render()}
+
+// ---------- boot ----------
+let bgSel='youth';
+function setup(){
+ $('phome').innerHTML=D.map(d=>`<option ${d.id==='萬華'?'selected':''}>${d.id}</option>`).join('');
+ const drawBgs=()=>{$('bgs').innerHTML=BGS.map(b=>`<button aria-pressed="${b.id===bgSel}" data-b="${b.id}"><b>${b.n}</b><small>${b.d}<br>資金 ${money(b.money)}</small></button>`).join('');
+  $('bgs').querySelectorAll('button').forEach(x=>x.onclick=()=>{bgSel=x.dataset.b;drawBgs()})};
+ drawBgs();
+ $('startBtn').onclick=()=>{const n=$('pname').value.trim()||'林志明';newGame(n,bgSel,$('phome').value);sel=S.home;show()};
+ $('endBtn').onclick=endTurn;
+ $('helpBtn').onclick=()=>modal('遊戲說明',`<p>你的目標：先當選里長，再挑戰台北市議員。</p>
+  <p><b>每回合</b>可以做數個行動，消耗體力與資金，然後按「結束本週」。平時每回合為一季，選前半年改為一週。</p>
+  <p><b>支持度</b>：在地圖選定行政區後，用掃街、跑攤、宣傳車提升。里長選舉只看你的戶籍區；議員選舉看整個選區（粗框）。</p>
+  <p><b>人脈</b>：地方人士關係達 60 會支持你，帶來選票或特殊效果。</p>
+  <p><b>參選登記</b>：投票前 12 週到 3 週之間，記得去登記，否則白忙一場。選前兩週會有政見發表會。</p>
+  <p><b>清廉</b>：收黑錢、爆黑料雖然有效，但可能引爆醜聞。</p>`,[{t:'了解',f(){return null}}]);
+ $('menuBtn').onclick=()=>modal('選單','<p>遊戲每個行動後會自動存檔在這台裝置的瀏覽器。</p>',[
+  {t:'回到標題畫面',keep:true,f(){location.reload()}},
+  {t:'刪除存檔並重新開始',keep:true,f(){try{localStorage.removeItem(SAVE)}catch(e){}location.reload()}}],true);
+ let saved=null;try{saved=JSON.parse(localStorage.getItem(SAVE)||'null')}catch(e){}
+ if(saved&&saved.v===1){$('contRow').classList.remove('hidden');$('contInfo').textContent=`${saved.name}·${dstr(saved.week)}`;$('contBtn').onclick=()=>{S=saved;sel=S.home;show();if(S.over)ending()}}
+}
+function show(){$('title').classList.add('hidden');$('game').classList.remove('hidden');commit();window.scrollTo(0,0)}
+function start(data){
+ setup();
+ if(data&&data.v===1&&!data.over){S=data;sel=S.home;show()}
+}
+window.claude?.hot?.snapshot?.(()=>S||{});
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
