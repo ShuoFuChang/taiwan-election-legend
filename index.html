@@ -184,6 +184,84 @@ button.pr:hover{background:var(--tile)}
 .stamp{display:inline-block;font-weight:900;color:var(--shu);border:4px solid var(--shu);border-radius:4px;padding:4px 14px;font-size:30px;transform:rotate(-6deg);margin:6px 0 10px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:4px;font-size:15px;max-width:min(92vw,520px);z-index:20;box-shadow:4px 4px 0 #0005}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* action points */
+.ap{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin:4px 0 8px;font-size:14px}
+.ap i{width:15px;height:15px;border-radius:50%;border:2px solid var(--line);background:var(--shu)}
+.ap i.u{background:transparent;opacity:.5}
+.ap b{margin-inline-end:4px}
+.apnote{background:color-mix(in srgb,var(--shu) 14%,var(--panel));border:2px solid var(--shu);padding:6px 10px;margin:0 0 8px;font-size:14px;font-weight:700}
+.endturn.pulse{animation:pls .9s infinite alternate}
+@keyframes pls{to{box-shadow:4px 4px 0 var(--line),0 0 0 7px color-mix(in srgb,var(--shu) 35%,transparent)}}
+/* street */
+.streetbox{border:2px solid var(--line);border-radius:3px;overflow-x:auto;overflow-y:hidden;background:#efe2c4;margin-bottom:10px;overscroll-behavior-x:contain}
+#street{display:block;width:100%;min-width:760px;height:auto}
+#street text{stroke:none}
+#street .bld,#street .who{cursor:pointer}
+#street .bld:hover .sg,#street .bld:focus .sg{fill:var(--ki)}
+#street .who:hover .nt,#street .who:focus .nt{fill:var(--ki)}
+#street .bld.off{opacity:.6}
+#street :focus{outline:none}
+#street :focus-visible .sg{stroke:var(--ki);stroke-width:4}
+#shero{pointer-events:none}
+.sthint{font-size:13px;color:var(--mute);margin:-4px 0 8px}
+/* minigames */
+.mg{position:relative;height:270px;border:2px solid var(--line);background:#f3e6c8;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none;border-radius:3px;color:#2a211b}
+.mghud{display:flex;justify-content:space-between;gap:10px;font-weight:900;margin:8px 0 6px;font-size:17px}
+.mghud #mgt{color:var(--shu)}
+.mgintro{background:var(--panel);border:2px solid var(--line);padding:10px 14px;border-radius:3px}
+.mgintro p{margin:0}
+.mgp{position:absolute;left:0;top:0;border:0;background:none;padding:0;width:58px;height:92px;will-change:transform}
+.mgp svg{width:100%;height:100%;overflow:visible}
+.mgp.got{opacity:.35;pointer-events:none}
+.pop{position:absolute;font-weight:900;font-size:20px;color:#b83a2a;pointer-events:none;animation:popup .8s forwards;text-shadow:0 0 3px #fff}
+.pop.bad{color:#1f3a5f}
+@keyframes popup{to{transform:translateY(-36px);opacity:0}}
+.mgbtn{border:2px solid #2a211b;background:#b83a2a;color:#fff8ec;font-weight:900;font-size:19px;border-radius:4px;padding:8px 18px;min-height:48px;box-shadow:3px 3px 0 #2a211b}
+.mgbtn.alt{background:#f6eedb;color:#2a211b}
+.mgbtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #2a211b}
+.mgrow{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:0 8px}
+.mgmsg{position:absolute;left:0;right:0;top:10px;text-align:center;font-weight:900;font-size:18px}
+.tbar{position:absolute;left:8%;right:8%;top:120px;height:34px;border:3px solid #2a211b;background:#efe2c4;border-radius:3px}
+.tbar .zn{position:absolute;top:0;bottom:0;background:#d6a23a}
+.tbar .zn i{position:absolute;left:40%;right:40%;top:0;bottom:0;background:#b83a2a}
+.tbar .nd{position:absolute;top:-10px;bottom:-10px;width:5px;margin-left:-2px;background:#1f3a5f}
+.tables{position:absolute;left:0;right:0;top:46px;display:flex;justify-content:center;gap:10px}
+.tables i{width:34px;height:34px;border-radius:50%;border:3px solid #2a211b;background:#efe2c4}
+.tables i.ok{background:#b83a2a}.tables i.no{background:#8a8a8a}
+.phone{position:absolute;left:50%;top:8px;width:min(260px,80%);transform:translateX(-50%);height:178px;background:#1f2430;border:3px solid #2a211b;border-radius:18px;padding:12px 10px;color:#fff}
+.cmt{background:#f6eedb;color:#2a211b;border-radius:10px;padding:8px 10px;font-size:15px;font-weight:700;min-height:60px}
+.cmt small{display:block;color:#6e6052;font-weight:400}
+.tm{height:6px;background:#d6a23a;margin-top:10px;border-radius:3px;transform-origin:left}
+.cup{position:absolute;left:50%;top:44px;width:90px;height:140px;transform:translateX(-50%);border:3px solid #2a211b;border-top:0;border-radius:0 0 14px 14px;background:#f8f1df;overflow:hidden;display:flex;flex-direction:column-reverse}
+.cup i{display:block;height:18px;border-top:1px solid #2a211b55}
+.ing{min-width:70px}
+.ing.fl{outline:4px solid #d6a23a;transform:scale(1.12)}
+.qz{position:absolute;inset:10px 12px 12px;display:flex;flex-direction:column;gap:7px}
+.qz p{margin:0 0 4px;font-weight:900;font-size:17px}
+.qz button{border:2px solid #2a211b;background:#f6eedb;border-radius:3px;padding:6px 10px;text-align:start;font-size:15px;min-height:38px;color:#2a211b}
+.qz button.right{background:#d6a23a}.qz button.wrong{background:#8fb0d8}
+.mem{position:absolute;inset:8px;display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.mem button{border:2px solid #2a211b;border-radius:4px;background:#1f3a5f var(--wave);color:transparent;font-size:28px;font-weight:900;transition:transform .2s}
+.mem button.up{background:#f6eedb;color:#2a211b}
+.mem button.done{background:#d6a23a;color:#2a211b;pointer-events:none}
+.holes{position:absolute;inset:10px 12px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:10px}
+.holes div{position:relative;background:#6e6052;border:3px solid #2a211b;border-radius:50%/40%;overflow:hidden}
+.holes button{position:absolute;inset:6% 18%;border:2px solid #2a211b;border-radius:8px;font-weight:900;font-size:17px;color:#2a211b;animation:up .15s}
+@keyframes up{from{transform:translateY(60%)}}
+.lane{position:absolute;left:50%;top:0;bottom:0;width:120px;transform:translateX(-50%);background:#efe2c4;border-inline:3px solid #2a211b}
+.hitl{position:absolute;left:-30px;right:-30px;top:196px;height:44px;border-block:3px solid #b83a2a;background:#b83a2a22}
+.lane .nt{position:absolute;left:50%;top:0;width:52px;height:52px;margin-left:-26px;border-radius:50%;background:#b83a2a;color:#fff8ec;border:3px solid #2a211b;display:grid;place-items:center;font-weight:900;font-size:22px;will-change:transform}
+.lane .nt.b{background:#1f3a5f}
+.jiao{position:absolute;left:0;right:0;top:20px;display:flex;justify-content:center;gap:30px}
+.jiao svg{width:110px;height:90px}
+.jiao.toss svg{animation:toss .8s ease-out}
+.jiao.toss svg+svg{animation-delay:.05s}
+@keyframes toss{0%{transform:translateY(0) rotate(0)}40%{transform:translateY(-90px) rotate(400deg)}100%{transform:translateY(0) rotate(720deg)}}
+.jres{position:absolute;left:0;right:0;top:130px;text-align:center;font-size:24px;font-weight:900;color:#b83a2a}
+.jlog{position:absolute;left:0;right:0;top:168px;text-align:center;font-size:15px}
+@media(prefers-reduced-motion:reduce){.jiao.toss svg,.pop,.holes button{animation:none}}
+#street .fg :is(path,rect,circle,ellipse):not([stroke]):not(.nk),.mgp :is(path,rect,circle,ellipse):not([stroke]):not(.nk){stroke:#2a211b;stroke-width:1.5;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -261,7 +339,7 @@ button.pr:hover{background:var(--tile)}
   <main class="center">
    <div class="card">
     <div class="maphead"><h3 id="mapTitle">台北市</h3><div class="seg"><button id="vTp" aria-pressed="true">台北市</button><button id="vTw" aria-pressed="false">全台灣</button></div></div>
-    <div class="mapbox"><svg id="map" role="img" aria-label="地圖"></svg></div>
+    <div class="streetbox"><svg id="street" viewBox="0 0 960 270" role="img" aria-label="街區"></svg></div><p class="sthint">點建築物就會走過去行動，點街上的人物可以拜訪或交手。點下方地圖可以移動到其他行政區（行動力 1）。</p><div class="mapbox"><svg id="map" role="img" aria-label="地圖"></svg></div>
     <div class="dinfo" id="dinfo"></div>
    </div>
    <div class="card goal" id="goal"></div>
@@ -387,11 +465,12 @@ function newGame(name,bgId,home){
  S={v:2,fx:true,name,bg:bgId,home,at:home,li:pick(LI),party:'IND',st:{...b.st},staMax:b.sta,sta:b.sta,money:b.money,fame:b.fame,integ:b.integ,online:b.online,record:0,
   week:0,office:'none',target:'li',ew:e.w,edate:e.s,reg:false,cp:0,debate:0,debated:false,dirty:0,
   sup:Object.fromEntries(D.map(d=>[d.id,d.id===home?b.sup:rnd(1,4)])),npcs:makeNpcs(home,b.rel),opps:[],log:[],over:null,wins:[],bigs:newBigs(),nom:false,nomDone:false,defected:false};
- S.opps=makeLiOpps();
+ S.opps=makeLiOpps();S.ap=apMax();S.blessed=0;
  log(`${name}決定投入${S.edate}的${targetName()}選舉。距離投票還有 ${left()} 週。`);
  updatePoll();
 }
 function migrate(s){ // saves from the first prototype
+ if(s.ap==null){s.ap=6;s.blessed=0}
  if(!s.bigs){s.bigs=newBigs();s.nom=false;s.nomDone=false;s.defected=false}
  if(s.v===1){s.v=2;s.at=s.at||s.home;s.opps.forEach(o=>Object.assign(o,{pers:o.pers||pick(['gentle','tough','dirty']),rel:o.rel??50,at:o.at||(s.target==='li'?s.home:pick(D.filter(d=>d.z===DM[s.home].z).map(d=>d.id))),...ostats()}))}
  return s;
@@ -437,16 +516,17 @@ const diceBox=sides=>`<div class="dice" id="dz">${sides.map((s,i)=>`${i?'<span c
 const tierHtml=r=>`<span class="tier ${TIERS[r.tier].bad?'bad':''}">${TIERS[r.tier].n}</span>`;
 
 // opens a scene + dice panel; resolve(roll) returns the result text
-function rollModal({title,sc,c={},stat,dc=7,what,resolve,bonus=0,blab=''}){
- const md=mod(S.st[stat])+bonus;
- if(S.fx===false){const r=roll2(md),m=resolve(r);log(m);commit();return toast(`${r.a}+${r.b}+${md}=${r.t}【${TIERS[r.tier].n}】${m}`)}
+function rollModal({title,sc,c={},stat,dc=7,what,resolve,bonus=0,blab='',mg}){
+ const bl=S.blessed>0?1:0;if(bl){bonus++;blab=blab?blab+'、神明保佑':'神明保佑'}
+ const md=mod(S.st[stat])+bonus,useB=()=>{if(bl)S.blessed--};
+ if(S.fx===false){useB();const r=roll2(md),m=resolve(r);log(m);commit();return toast(`${r.a}+${r.b}+${md}=${r.t}【${TIERS[r.tier].n}】${m}`)}
  const html=`<div class="roll"><p>${esc(what||'擲兩顆骰子')}：2D6 ＋ ${STATN[stat]}加成 ${md}${blab?`（含${blab}）`:''}。${dc} 以上成功，10 以上吉，14 以上大吉。</p>${diceBox([{who:S.name,lab:STATN[stat],md}])}<div id="rres"></div></div>`;
- modal(title,html,[{t:'擲骰！',keep:true,f(){
-  const btn=$('mb').querySelector('.ch');btn.remove();
+ modal(title,html,(mg&&MG[mg]?[{t:`玩小遊戲：${MG[mg].n}`,sub:`${MG[mg].d}。表現越好結果越好，${STATN[stat]}高也有加成`,keep:true,f(){playMini(mg,{title,sc,c,stat,resolve})}}]:[]).concat([{t:mg&&MG[mg]?'直接擲骰（快速）':'擲骰！',keep:true,f(){
+  const btn=$('mb').querySelector('.ch');btn.remove();useB();
   const r=roll2(md);
   tumble([{r}],()=>{const m=resolve(r);log(m);commit();
    $('rres').innerHTML=`<div>${tierHtml(r)}<span class="sum">${r.a} ＋ ${r.b} ＋ ${md} ＝ ${r.t}</span></div>`;
-   finish(m)})}}],false,scene(sc,c));
+   finish(m)})}}]),false,scene(sc,c));
 }
 // opposed roll: me vs opponent
 function duelModal({title,sc,c={},o,stat,bonus=0,what,resolve}){
@@ -497,23 +577,24 @@ function drawMap(){
  const bc={},btot={};BIG.forEach(b=>btot[b.at]=(btot[b.at]||0)+1);
  const bpins=BIG.map(b=>{const k=bc[b.at]=(bc[b.at]||0)+1,p=MAP.tp.c[b.at].p,ox=(k-1-(btot[b.at]-1)/2)*26,mine=b.party===S.party&&b.party!=='IND';
   return `<g class="pin" data-b="${b.id}" transform="translate(${p[0]+ox} ${p[1]-58})"><title>${b.title} ${b.name}　器重度 ${Math.round(favor(b))}：點擊拜會</title><path d="M0 -14 L4 -4.5 L14 -4.5 L6 1.8 L9 12 L0 6.5 L-9 12 L-6 1.8 L-14 -4.5 L-4 -4.5z" fill="${mine?'#d6a23a':'#efe2c4'}" style="stroke:${PARTIES[b.party].c};stroke-width:2.5"/><text y="4" text-anchor="middle" style="fill:#2a211b;font-size:10px">${b.name[0]}</text></g>`}).join('');
- svg.innerHTML=D.map(d=>`<path class="dist ${zd.includes(d.id)?'zone':''} ${sel===d.id?'here':''}" d="${MAP.tp.c[d.id].d}" data-d="${d.id}" style="fill:color-mix(in srgb,#b83a2a ${Math.round(S.sup[d.id]*.8)}%,var(--tile))"><title>${d.id}區 支持度 ${Math.round(S.sup[d.id])}：點擊前往</title></path>`).join('')
+ svg.innerHTML=D.map(d=>`<path class="dist ${zd.includes(d.id)?'zone':''} ${sel===d.id?'here':''}" d="${MAP.tp.c[d.id].d}" data-d="${d.id}" style="fill:color-mix(in srgb,#b83a2a ${Math.round(S.sup[d.id]*.8)}%,var(--tile))"><title>${d.id}區 支持度 ${Math.round(S.sup[d.id])}：點擊前往（行動力 1）</title></path>`).join('')
   +D.map(d=>{const p=MAP.tp.c[d.id].p;return `<text x="${p[0]}" y="${p[1]-4}" font-size="17" text-anchor="middle">${d.id}${d.id===S.home?'·家':''}</text><text x="${p[0]}" y="${p[1]+14}" font-size="13" text-anchor="middle">支持 ${Math.round(S.sup[d.id])}</text>`}).join('')
-  +bpins+pins+opins+HERO();
+  +ambMap()+bpins+pins+opins+HERO();
  if(!heroXY)heroXY=spot(sel);
- placeHero();
+ placeHero();AMB.me=[...svg.querySelectorAll('.amb')];
  svg.querySelectorAll('.dist').forEach(p=>p.onclick=()=>walkTo(p.dataset.d));
  svg.querySelectorAll('.pin[data-n]').forEach(p=>p.onclick=()=>{const n=npc(p.dataset.n);walkTo(n.d,()=>visitNpc(n))});
  svg.querySelectorAll('.pin[data-o]').forEach(p=>p.onclick=()=>oppCard(S.opps.find(o=>o.name===p.dataset.o)));
  svg.querySelectorAll('.pin[data-b]').forEach(p=>p.onclick=()=>{const b=BM[p.dataset.b];walkTo(b.at,()=>bigCard(b))});
 }
 function placeHero(face){const h=$('hero');if(!h)return;h.setAttribute('transform',`translate(${heroXY[0]} ${heroXY[1]})`);if(face)h.querySelector('.hf').setAttribute('transform',`scale(${face} 1)`)}
-function say(t){const b=$('bub');if(!b||!t)return;$('bubt').textContent=t;b.setAttribute('opacity','1');clearTimeout(bubT);bubT=setTimeout(()=>$('bub')&&$('bub').setAttribute('opacity','0'),1600)}
+function say(t){if(!t)return;[['bub','bubt'],['sbub','sbubt']].forEach(([b,x])=>{const e=$(b);if(!e)return;$(x).textContent=t;e.setAttribute('opacity','1')});clearTimeout(bubT);bubT=setTimeout(()=>['bub','sbub'].forEach(b=>$(b)&&$(b).setAttribute('opacity','0')),1600)}
 function walkTo(d,cb){
  if(busy||!S||S.over)return;
+ if(d!==sel){if(S.ap<1)return toast('行動力用完了，無法再移動到其他區。請按「結束本週」。');S.ap--}
  if(view!=='tp'){view='tp';drawMap()}
  const from=heroXY||spot(sel),to=spot(d),dist=Math.hypot(to[0]-from[0],to[1]-from[1]);
- const arrive=()=>{busy=false;heroXY=to;sel=d;S.at=d;$('hero')?.classList.remove('walking');commit();cb&&cb()};
+ const arrive=()=>{busy=false;heroXY=to;if(d!==sel)stEnter=to[0]>=from[0]?1:-1;sel=d;S.at=d;$('hero')?.classList.remove('walking');commit();cb&&cb()};
  if(dist<1||reduce()){heroXY=to;return arrive()}
  busy=true;$('hero').classList.add('walking');placeHero(to[0]<from[0]?-1:1);
  const dur=Math.min(1400,Math.max(350,dist*3.2)),t0=performance.now();
@@ -651,35 +732,37 @@ function showScene(k,title,msg,c={}){
 
 // ================= actions =================
 const A=[
- {g:'基本行動',id:'walk',n:'掃街拜票',d:'在所在行政區挨家挨戶握手',sta:25,usesD:1,stat:'charm',sc:'walk',say:'拜託拜託！',
+ {g:'基本行動',id:'walk',n:'掃街拜票',d:'在所在行政區挨家挨戶握手',sta:25,usesD:1,stat:'charm',sc:'walk',mg:'hand',say:'拜託拜託！',
   run(d,r){if(r.tier==='fumble'){addSup(d,-1);return `你在${d}區掃街，被狗追了兩條街，鞋子掉了一隻……支持度 -1`}
    let g=(2+S.st.charm/20)*r.m;if(campaign())g*=1.3;const got=addSup(d,g);S.fame+=.3;addStat('charm',.3);
    return r.tier==='crit'?(S.fame+=2,`阿嬤塞給你一把青菜，影片在網路上瘋傳！${d}支持度 ${sgn(got)}，名聲 +2`):`你在${d}區掃街，握了上百隻手。${d}支持度 ${sgn(got)}`}},
- {g:'基本行動',id:'feast',n:'跑攤',d:'婚喪喜慶、社區活動都要到',sta:20,cost:()=>6000,usesD:1,stat:'net',sc:'feast',say:'恭喜恭喜！',
+ {g:'基本行動',id:'feast',n:'跑攤',d:'婚喪喜慶、社區活動都要到',sta:20,cost:()=>6000,usesD:1,stat:'net',sc:'feast',mg:'toast',say:'恭喜恭喜！',
   run(d,r){if(r.tier==='fumble'){addSup(d,-1.5);return '喝太多，在台上叫錯新郎的名字。全場尷尬，支持度 -1.5'}
    const got=addSup(d,(1.5+S.st.net/25)*r.m);addStat('net',.5);return `一晚跑了四場喜宴、兩場告別式。${d}支持度 ${sgn(got)}，人脈 +0.5`}},
  {g:'基本行動',id:'visit',n:'拜訪地方人士',d:'培養關係，關係 60 以上可獲得支持',sta:15,menu:visitMenu},
- {g:'基本行動',id:'big',n:'拜會大咖',d:'黨內大佬、市長、立委、名嘴、企業家',sta:0,menu:()=>bigMenu()},
- {g:'基本行動',id:'opp',n:'與對手交手',d:'寒暄、嗆聲、挖角、結盟、勸退',sta:0,menu:()=>oppMenu(),avail:()=>oppsHere().length?'':'所在行政區沒有對手（地圖上的方形圖釘）'},
- {g:'基本行動',id:'social',n:'經營社群',d:'開直播、拍短影音，累積網路聲量',sta:15,stat:'eloq',sc:'phone',say:'大家好～',
+ {g:'基本行動',id:'big',n:'拜會大咖',d:'黨內大佬、市長、立委、名嘴、企業家',sta:0,ap:0,menu:()=>bigMenu()},
+ {g:'基本行動',id:'opp',n:'與對手交手',d:'寒暄、嗆聲、挖角、結盟、勸退',sta:0,ap:0,menu:()=>oppMenu(),avail:()=>oppsHere().length?'':'所在行政區沒有對手（地圖上的方形圖釘）'},
+ {g:'基本行動',id:'social',n:'經營社群',d:'開直播、拍短影音，累積網路聲量',sta:15,stat:'eloq',sc:'phone',mg:'live',say:'大家好～',
   run(d,r){if(r.tier==='fumble'){S.online=clamp(S.online-3);return '直播翻車，講錯話被截圖瘋傳。網路聲量 -3'}
    const g=(2+S.st.eloq/25)*r.m;S.online=clamp(S.online+g);let x='';if(S.online>40){raceDs().forEach(d=>addSup(d,.6*r.m));x='，年輕選民開始注意到你'}addStat('eloq',.2);return `今晚的直播有 ${Math.round(300+S.online*80)} 人同時在線。網路聲量 ${sgn(g)}${x}`}},
- {g:'基本行動',id:'work',n:'打工兼差',d:'賺取競選經費',sta:30,stat:'strat',sc:'work',say:'加班中…',
+ {g:'基本行動',id:'work',n:'打工兼差',d:'賺取競選經費',sta:30,stat:'strat',sc:'work',mg:'tea',say:'加班中…',
   run(d,r){if(r.tier==='fumble'){S.money+=4000;return '案子做到一半被客戶倒帳，只拿到 $4,000'}const g=Math.round((12000+S.st.strat*150)*Math.max(.6,r.m));S.money+=g;return `接了幾個案子，賺進 ${money(g)}`}},
  {g:'基本行動',id:'train',n:'進修',d:'演講課、讀書會、形象課、社團',sta:20,cost:()=>8000,menu:trainMenu},
  {g:'基本行動',id:'rest',n:'休息',d:'回家陪家人，恢復 40 體力',sta:0,sc:'rest',say:'Zzz…',run(){S.sta=Math.min(S.staMax,S.sta+40);return '你好好睡了一覺，體力恢復了 40。'}},
- {g:'政黨與參選',id:'party',n:'政黨事務',d:'加入政黨或退黨',sta:0,menu:partyMenu,avail:()=>S.party!=='IND'||S.fame>=15?'':'名聲 15 以上才會被政黨注意'},
+ {g:'基本行動',id:'pray',n:'宮廟擲筊',d:'添香油錢，請神明保佑之後的擲骰與小遊戲',sta:5,cost:()=>1200,mg:'jiao',sc:'temple',say:'神明保佑…',
+  run(d,r){const n=r.cnt??Math.round(r.score*3/100);if(!n)return '連擲三次都沒有聖筊，神明好像在說「時機未到」。';S.blessed=Math.min(5,(S.blessed||0)+n);addSup(d,.4*n);if(n===3)S.fame+=1;return `擲出 ${n} 個聖筊！神明保佑，接下來 ${S.blessed} 次擲骰或小遊戲有加成${n===3?'。廟公嘖嘖稱奇，名聲 +1':''}`}},
+ {g:'政黨與參選',id:'party',n:'政黨事務',d:'加入政黨或退黨',sta:0,ap:0,menu:partyMenu,avail:()=>S.party!=='IND'||S.fame>=15?'':'名聲 15 以上才會被政黨注意'},
  {g:'政黨與參選',id:'reg',n:'參選登記',d:'繳交保證金，完成登記',sta:0,cost:()=>S.target==='li'?10000:200000,sc:'reg',say:'登記完成！',
   avail:()=>S.reg?'已完成登記':!regOpen()?'登記期間為投票前 12 週至 3 週':S.target==='council'&&S.party!=='IND'&&!S.nom?(S.nomDone?'未取得黨內提名（可找黨主席爭取徵召，或退黨參選）':'需先通過黨內初選（選前 20 週）'):'',
   run(){S.reg=true;return `你到選委會完成${targetName()}的參選登記，抽到 ${Math.ceil(rnd(0,live().length+1))} 號。`}},
- {g:'選戰衝刺',id:'truck',n:'宣傳車掃街',d:'大聲公沿街拜票',sta:10,cost:()=>8000*cm(),usesD:1,stat:'charm',sc:'truck',say:'凍蒜！',avail:()=>!S.reg?'需先完成參選登記':'',
+ {g:'選戰衝刺',id:'truck',n:'宣傳車掃街',d:'大聲公沿街拜票',sta:10,cost:()=>8000*cm(),usesD:1,stat:'charm',sc:'truck',mg:'hand',say:'凍蒜！',avail:()=>!S.reg?'需先完成參選登記':'',
   run(d,r){if(r.tier==='fumble'){S.money-=3000;addSup(d,-.5);return '宣傳車太吵被民眾檢舉，罰款 $3,000'}const got=addSup(d,2*r.m);S.cp+=1;return `宣傳車在${d}區大街小巷放送「拜託拜託！」。${d}支持度 ${sgn(got)}`}},
  {g:'選戰衝刺',id:'board',n:'掛看板',d:'大型看板提升知名度',sta:0,cost:()=>15000*cm(),sc:'board',say:'請支持！',avail:()=>!S.reg?'需先完成參選登記':'',
   run(){S.cp+=3;S.fame+=1;return '你的大頭照看板掛上了路口，笑容燦爛。選戰聲勢 +3'}},
- {g:'選戰衝刺',id:'rally',n:'造勢晚會',d:'大型造勢，全選區加溫',sta:40,cost:()=>60000*cm(),stat:'eloq',sc:'rally',say:'凍蒜！凍蒜！',avail:()=>!S.reg?'需先完成參選登記':'',
+ {g:'選戰衝刺',id:'rally',n:'造勢晚會',d:'大型造勢，全選區加溫',sta:40,ap:2,cost:()=>60000*cm(),stat:'eloq',mg:'beat',sc:'rally',say:'凍蒜！凍蒜！',avail:()=>!S.reg?'需先完成參選登記':'',
   run(d,r){if(r.tier==='fumble'){S.cp+=2;return '晚會當天下起大雷雨，人潮稀落。選戰聲勢只 +2'}
    const g=8*r.m;S.cp+=g;S.fame+=2;raceDs().forEach(x=>addSup(x,2.5*r.m));return `造勢晚會湧入${S.target==='li'?'八百':'上萬'}名支持者，現場高喊「凍蒜！」。選戰聲勢 ${sgn(g)}`}},
- {g:'里長職務',id:'service',n:'里民服務',d:'處理大小事，累積政績',sta:20,stat:'net',sc:'service',say:'來幫忙了',avail:()=>S.office==='li'?'':'需擔任里長',
+ {g:'里長職務',id:'service',n:'里民服務',d:'處理大小事，累積政績',sta:20,stat:'net',sc:'service',mg:'whack',say:'來幫忙了',avail:()=>S.office==='li'?'':'需擔任里長',
   run(d,r){if(r.tier==='fumble'){addSup(S.home,-1);return '幫忙修水管反而把水管弄爆了。支持度 -1'}const got=addSup(S.home,2*r.m);S.record+=r.m;S.integ=clamp(S.integ+.5);return `你幫里民處理水溝、路燈和鄰居糾紛。政績 ${sgn(r.m)}，${S.home}支持度 ${sgn(got)}`}},
  {g:'里長職務',id:'build',n:'爭取建設',d:'向市府爭取預算，擲骰 7 以上成功',sta:30,stat:'strat',sc:'build',say:'爭取預算！',avail:()=>S.office==='li'?'':'需擔任里長',
   run(d,r){if(r.m>=1){const g={ok:3,great:4,crit:6}[r.tier];S.record+=g;addSup(S.home,g+1);zoneDs().forEach(x=>x!==S.home&&addSup(x,g/2));addStat('strat',.5);return `成功爭取到${pick(['公園改建','人行道拓寬','社區活動中心','長照據點'])}預算！政績 +${g}`}
@@ -689,6 +772,7 @@ const costOf=a=>a.cost?a.cost():0;
 function reason(a){
  if(S.over)return '遊戲已結束';
  const r=a.avail?a.avail():'';if(r)return r;
+ if(apOf(a)>S.ap)return '行動力不足（請結束本週）';
  if(a.sta>S.sta)return '體力不足';
  if(costOf(a)>S.money)return '資金不足';
  return '';
@@ -697,8 +781,9 @@ function doAct(id){
  const a=A.find(x=>x.id===id),r=reason(a);if(r)return toast(r);
  if(busy)return;
  if(a.menu)return a.menu(a);
- S.sta-=a.sta;S.money-=costOf(a);say(a.say);
- if(a.stat)return rollModal({title:a.n,sc:a.sc,c:{title:a.n},stat:a.stat,what:a.n,resolve:r=>a.run(sel,r)});
+ S.sta-=a.sta;S.money-=costOf(a);S.ap-=apOf(a);say(a.say);
+ if(a.mg&&!a.stat)return miniDirect(a);
+ if(a.stat)return rollModal({title:a.n,sc:a.sc,c:{title:a.n},stat:a.stat,what:a.n,mg:a.mg,resolve:r=>a.run(sel,r)});
  const msg=a.run(sel);log(msg);commit();showScene(a.sc,a.n,msg);
 }
 
@@ -711,8 +796,9 @@ function visitNpc(n){
  const c=visitCost(n);if(S.over)return;
  if(S.sta<c.sta)return toast(`體力不足，拜訪${n.name}需要 ${c.sta} 體力`);
  if(S.money<c.gift)return toast('資金不足，買不起伴手禮');
- S.sta-=c.sta;S.money-=c.gift;say('打擾了！');
- rollModal({title:`拜訪${n.name}`,sc:'visit',c:{npc:n,title:`拜訪${n.name}`},stat:'net',what:`和${n.role}${n.name}搏感情`,resolve(r){
+ if(S.ap<1)return toast('行動力不足，請結束本週');
+ S.ap--;S.sta-=c.sta;S.money-=c.gift;say('打擾了！');
+ rollModal({title:`拜訪${n.name}`,sc:'visit',mg:'memo',c:{npc:n,title:`拜訪${n.name}`},stat:'net',what:`和${n.role}${n.name}搏感情`,resolve(r){
   if(r.tier==='fumble'){n.rel=clamp(n.rel-4);return `你不小心聊到${n.name}最討厭的話題，氣氛很僵。關係 -4`}
   const g=(5+S.st.net/12)*r.m,was=n.rel;n.rel=clamp(n.rel+g);addStat('net',.3);
   let m=`你拜訪了${n.role}${n.name}，相談甚歡。關係 ${sgn(g)}`;if(was<60&&n.rel>=60)m+=`。${n.name}表示會全力支持你！（${n.perk}）`;return m}});
@@ -720,7 +806,7 @@ function visitNpc(n){
 function trainMenu(a){
  const mult=perk('teacher')?2:1;
  modal('進修',`<p>花費 ${money(8000)}、體力 20，擲骰決定學習成果。${mult>1?'張老師親自指導，效果加倍。':''}</p>`,[['eloq','演講課'],['strat','政策讀書會'],['charm','形象穿搭課'],['net','參加扶輪社']].map(([k,n])=>({t:n,sub:`${STATN[k]} 目前 ${Math.round(S.st[k])}`,keep:true,
-  f(){S.sta-=a.sta;S.money-=8000;rollModal({title:'進修',sc:'train',c:{label:n,title:n},stat:k,what:n,resolve(r){const g=Math.max(.5,(2+rnd(0,1))*Math.max(.3,r.m)*mult);addStat(k,g);return `你參加了${n}，${STATN[k]} +${f1(g)}`}})}})),true);
+  f(){S.ap--;S.sta-=a.sta;S.money-=8000;rollModal({title:'進修',sc:'train',mg:'quiz',c:{label:n,title:n},stat:k,what:n,resolve(r){const g=Math.max(.5,(2+rnd(0,1))*Math.max(.3,r.m)*mult);addStat(k,g);return `你參加了${n}，${STATN[k]} +${f1(g)}`}})}})),true);
 }
 function partyMenu(){
  if(S.party!=='IND')return modal('政黨事務',`<p>你目前是${PARTIES[S.party].n}黨員。退黨會被批評「背骨」，名聲 -4，同黨對手關係 -20，黨內大佬器重度 -30。</p>`,[
@@ -759,7 +845,7 @@ function oppChoices(o){
    if(win){o.ally=true;o.str+=2;return `你和${o.name}宣布聯合競選，互相站台！議員選舉 +3`}o.rel=clamp(o.rel-5);return `${o.name}覺得條件談不攏，婉拒了。`}})});
  L.push({t:'勸退整合',sub:'選戰期 · 態度 65 以上 · 民調贏他 · 體力 25 · 謀略對決',need:25,dis:!campaign()||o.rel<65||myP<=theirP,f:()=>duelModal({title:`勸退${o.name}`,sc:'ally',c:{title:'勸退整合',say:'以大局為重！'},o,stat:'strat',bonus:Math.floor((o.rel-65)/10)+(myP>theirP*2?1:0),what:`說服${o.name}退選支持你`,resolve(win){
    if(win){o.out=true;S.cp+=4;addSup(o.at,3);return `${o.name}召開記者會宣布退選，並表態支持你！選戰聲勢 +4`}o.rel=clamp(o.rel-15);return `${o.name}大怒：「我選到底！」態度 -15`}})});
- return L.map(x=>({t:x.t,sub:x.sub,dis:x.dis||S.over||S.sta<x.need||(x.cost&&S.money<x.cost),keep:true,f(){S.sta-=x.need;x.f()}}));
+ return L.map(x=>({t:x.t,sub:x.sub,dis:x.dis||S.over||S.ap<1||S.sta<x.need||(x.cost&&S.money<x.cost),keep:true,f(){S.ap--;S.sta-=x.need;x.f()}}));
 }
 function oppTurn(step){
  let met=null;
@@ -821,7 +907,7 @@ function bigChoices(b){
  }else{
   L.push({t:x.usedRally?'本屆已合作':'跨黨合作',sub:`器重度 60 · 每屆一次 · 拉攏${PARTIES[b.party].k}營選民${S.party!=='IND'?'，但自家大佬器重度 -8':''}`,need:15,dis:x.favor<60||x.usedRally,f:()=>{x.usedRally=true;raceDs().forEach(d=>addSup(d,6*DM[d].l[b.party]));myBigs().forEach(y=>fav(y,-8));S.fame+=2;const m=`你和${b.name}一起出席地方活動，${PARTIES[b.party].k}營選民對你好感上升。${S.party!=='IND'?'但自家大佬有點不高興。':''}`;log(m);commit();showScene('ally','跨黨合作',m,{opp:{party:b.party},say:'超越黨派！'})}});
  }
- return L.map(y=>({t:y.t,sub:y.sub,dis:y.dis||S.over||S.sta<y.need||(y.cost&&S.money<y.cost),keep:true,f(){S.sta-=y.need;y.f()}}));
+ return L.map(y=>({t:y.t,sub:y.sub,dis:y.dis||S.over||S.ap<1||S.sta<y.need||(y.cost&&S.money<y.cost),keep:true,f(){S.ap--;S.sta-=y.need;y.f()}}));
 }
 function nominationCard(){
  const ch=chairOf(S.party);
@@ -953,7 +1039,7 @@ function drawCards(){
 function endTurn(){
  if(S.over||busy||!$('ov').classList.contains('hidden'))return;
  const step=quarterly()?Math.min(13,left()-26):1;
- S.week+=step;
+ S.week+=step;S.ap=apMax();
  let inc=(S.office==='li'?11000:0)-4000;if(perk('shop'))inc+=6000;S.money+=inc*step;
  S.sta=step>1?S.staMax:Math.min(S.staMax,S.sta+60);
  D.forEach(d=>{S.sup[d.id]=clamp(S.sup[d.id]-.012*S.sup[d.id]*step)});
@@ -1088,7 +1174,7 @@ function render(){
  $('endBtn').textContent=quarterly()?'結束本季（三個月）':'結束本週';
  const p=PARTIES[S.party];
  $('profile').innerHTML=`<div class="who">${portrait()}<div><b>${esc(S.name)}</b><span>${esc(officeName())}</span><br><span class="tag" style="background:${p.c}">${emb(S.party,7)}${p.n}</span></div></div>
-  <div class="money">${money(S.money)}</div><div class="note" style="margin-bottom:8px">競選資金</div>
+  <div class="money">${money(S.money)}</div><div class="note" style="margin-bottom:4px">競選資金</div><div class="ap" title="每個行動、每次移動到其他區花 1 點"><b>行動力</b>${Array.from({length:apMax()},(_,i)=>`<i class="${i<S.ap?'':'u'}"></i>`).join('')}<span>${S.ap}/${apMax()}</span></div>${S.blessed>0?`<div class="note" style="margin-bottom:6px;color:var(--shu)">神明保佑：接下來 ${S.blessed} 次加成</div>`:''}
   <div class="stat"><span>體力</span>${bar(S.sta/S.staMax*100,'g')}<em>${Math.round(S.sta)}</em></div>
   ${Object.entries(STATN).map(([k,n])=>`<div class="stat"><span>${n}</span>${bar(S.st[k])}<em>${Math.round(S.st[k])}</em></div>`).join('')}
   <div class="stat"><span>名聲</span>${bar(S.fame)}<em>${Math.round(S.fame)}</em></div>
@@ -1100,7 +1186,8 @@ function render(){
  $('bigs').innerHTML=order.map(b=>`<button class="pr" data-b="${b.id}" style="grid-template-columns:minmax(0,5.5em) minmax(0,1fr) 2.2em"><span>${emb(b.party,7)}${esc(b.name)}</span>${bar(favor(b),favor(b)>=60?'g':'')}<em>${Math.round(favor(b))}</em></button><div class="note" style="margin:-4px 0 6px">${esc(b.title)}·${b.at}</div>`).join('')
   +(S.target==='council'&&S.party!=='IND'?`<p class="note" style="margin:8px 0 0">黨內提名：<b>${S.nom?'已取得':S.nomDone?'未取得':'選前 20 週初選'}</b></p>`:'');
  $('bigs').querySelectorAll('button').forEach(x=>x.onclick=()=>bigCard(BM[x.dataset.b]));
- drawMap();
+ if(S.ap==null)S.ap=apMax();
+ drawMap();drawStreet();
  const d=DM[sel];
  $('dinfo').innerHTML=`你在 <b>${sel}區</b>　選民約 ${d.pop} 萬　關心議題：<b>${d.c}</b>　${ZONES[d.z].n}${oppsHere().length?`　<b style="color:var(--shu)">對手在此：${oppsHere().map(o=>esc(o.name)).join('、')}</b>`:''}`;
  const seats=S.target==='li'?1:ZONES[zoneOf()].seats;
@@ -1111,16 +1198,305 @@ function render(){
   ${S.opps.filter(o=>o.out).map(o=>`<div class="pr out"><span>${esc(o.name)}</span><span>已退選</span><em></em></div>`).join('')}</div>`;
  $('goal').querySelectorAll('button.pr').forEach(b=>b.onclick=()=>oppCard(S.opps.find(o=>o.name===b.dataset.o)));
  const groups=[...new Set(A.map(a=>a.g))];
- $('acts').innerHTML=groups.map(g=>{
+ $('acts').innerHTML=(S.ap<=0&&!S.over?'<p class="apnote">本週行動力用完了，請按「結束本週」。</p>':'')+groups.map(g=>{
   const items=A.filter(a=>a.g===g&&(g!=='選戰衝刺'||campaign())&&(g!=='里長職務'||S.office==='li'));
   if(!items.length)return '';
-  return `<h4>${g}</h4>`+items.map(a=>{const r=reason(a),c=costOf(a);return `<button class="act" data-a="${a.id}" ${r?'disabled':''}><span><b>${a.n}</b><small>${r||a.d}${a.usesD&&!r?`（在${sel}）`:''}</small></span><span class="cost">${a.stat?`<span class="dz">擲骰·${STATN[a.stat]}</span><br>`:''}${a.sta?`體力 ${a.sta}`:''}${c?`<br>${money(c)}`:''}</span></button>`}).join('');
+  return `<h4>${g}</h4>`+items.map(a=>{const r=reason(a),c=costOf(a);return `<button class="act" data-a="${a.id}" ${r?'disabled':''}><span><b>${a.n}</b><small>${r||a.d}${a.usesD&&!r?`（在${sel}）`:''}</small></span><span class="cost">${a.mg?`<span class="dz">${a.stat?'骰／小遊戲':'小遊戲'}</span><br>`:a.stat?`<span class="dz">擲骰·${STATN[a.stat]}</span><br>`:''}${apOf(a)?`行動 ${apOf(a)}　`:''}${a.sta?`體力 ${a.sta}`:''}${c?`<br>${money(c)}`:''}</span></button>`}).join('');
  }).join('');
  $('acts').querySelectorAll('.act').forEach(b=>b.onclick=()=>doAct(b.dataset.a));
  $('log').innerHTML=S.log.slice(0,30).map(l=>{const dd=wdate(l.w);return `<li><time>${dd.getUTCFullYear()}/${dd.getUTCMonth()+1}/${dd.getUTCDate()}</time>${esc(l.t)}</li>`}).join('');
- $('endBtn').disabled=!!S.over;
+ $('endBtn').disabled=!!S.over;$('endBtn').classList.toggle('pulse',S.ap<=0&&!S.over);
 }
 function commit(){S.fame=clamp(S.fame);try{localStorage.setItem(SAVE,JSON.stringify(S))}catch(e){}render()}
+
+// ================= action points =================
+const apMax=()=>quarterly()?12:6;
+const apOf=a=>a.ap??1;
+const hsh=s=>[...String(s)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+
+// ================= street view (街區) =================
+const LM={北投:['北投溫泉','hill'],士林:['士林夜市','lantern'],內湖:['科技園區','towers'],大同:['迪化街','shop'],中山:['行天宮','temple'],松山:['饒河夜市','lantern'],
+ 南港:['展覽館','hall'],萬華:['龍山寺','temple'],中正:['中正紀念堂','memorial'],大安:['森林公園','trees'],信義:['台北101','tower101'],文山:['貓空纜車','cable']};
+const LMD={
+ tower101:()=>`<path d="M-12 -60 h24 l-2 60 h-20z"/>${[0,1,2,3,4,5,6,7].map(i=>`<path d="M-26 ${-76-i*17} h52 l-7 17 h-38z"/>`).join('')}<path d="M-9 -212 h18 l-3 14 h-12z"/><path d="M-2 -212 h4 v-34 h-4z"/>`,
+ temple:()=>`<rect x="-70" y="-40" width="140" height="40"/><path d="M-92 -40 Q0 -60 92 -40 L104 -58 Q0 -86 -104 -58z"/><rect x="-46" y="-84" width="92" height="30"/><path d="M-62 -84 Q0 -100 62 -84 L72 -100 Q0 -124 -72 -100z"/>`,
+ hill:()=>`<path d="M-230 0 Q-140 -150 -50 -92 Q20 -176 120 -84 Q180 -120 240 0z"/><path d="M-70 -40 q-10 -20 0 -40 q10 -20 0 -40 M-30 -30 q-10 -20 0 -40 q10 -20 0 -40 M10 -40 q-10 -20 0 -40" fill="none" stroke="#f6eedb" stroke-width="5" opacity=".75"/>`,
+ lantern:()=>`<path d="M-150 0 V-40 L-110 -54 L-70 -40 V0z M-50 0 V-44 L0 -60 L50 -44 V0z M70 0 V-40 L110 -54 L150 -40 V0z"/><path d="M-150 -96 Q0 -66 150 -96" fill="none" stroke="#6e6052" stroke-width="2"/>${[-125,-95,-65,-35,-5,25,55,85,115].map(x=>`<ellipse cx="${x}" cy="${-96+(1-(x/150)**2)*30+12}" rx="8" ry="11" fill="#c0392b"/>`).join('')}`,
+ towers:()=>`<rect x="-100" y="-150" width="54" height="150"/><rect x="-34" y="-196" width="64" height="196"/><rect x="42" y="-130" width="54" height="130"/>`,
+ shop:()=>[-160,-96,-32,32,96].map(x=>`<path d="M${x} 0 V-84 h18 q12 -18 24 0 h18 V0z"/>`).join(''),
+ hall:()=>`<path d="M-170 0 V-60 Q-86 -116 0 -72 Q86 -116 170 -60 V0z"/>`,
+ memorial:()=>`<rect x="-120" y="-22" width="240" height="22"/><rect x="-78" y="-96" width="156" height="74"/><path d="M-92 -96 L0 -150 L92 -96z" fill="#6f8fb0"/><path d="M-56 -146 L0 -180 L56 -146z" fill="#6f8fb0"/>`,
+ trees:()=>`<circle cx="-110" cy="-56" r="52"/><circle cx="-36" cy="-92" r="64"/><circle cx="48" cy="-72" r="58"/><circle cx="124" cy="-48" r="42"/>`,
+ cable:()=>`<path d="M-240 0 Q-160 -126 -60 -104 Q40 -196 240 -64 V0z"/><path d="M-220 -30 L220 -160" stroke="#6e6052" stroke-width="2" fill="none"/><path d="M31 -96 v12" stroke="#6e6052" stroke-width="2"/><rect x="20" y="-86" width="22" height="18" rx="4" fill="#c0392b"/>`,
+};
+const sgn2=(t,y)=>{const w=t.length*16+16;return `<rect class="sg" x="${-w/2}" y="${y}" width="${w}" height="24" rx="2" fill="#f6eedb" stroke="#2a211b" stroke-width="2"/><text y="${y+17.5}" text-anchor="middle" font-size="15" font-weight="900" fill="#2a211b">${t}</text>`};
+const BD={
+ market:n=>`<rect x="-56" y="-88" width="112" height="88" fill="#e9d6b0"/><path d="M-62 -92 h124 l-8 24 h-108z" fill="#b83a2a"/>${[0,1,2,3,4,5].map(i=>`<path class="nk" d="M${-56+i*20} -91 h9 l-1 22 h-9z" fill="#f6eedb"/>`).join('')}<rect x="-50" y="-36" width="100" height="12" fill="#9a6a42"/>${[-40,-26,-12,4,18,34].map((x,i)=>`<circle cx="${x}" cy="-42" r="6" fill="${['#6f8f6a','#d6a23a','#b8473a','#6f8f6a','#e8b04a','#b8473a'][i]}"/>`).join('')}<rect x="-48" y="-24" width="6" height="24" fill="#9a6a42"/><rect x="42" y="-24" width="6" height="24" fill="#9a6a42"/>`+sgn2(n,-122),
+ feast:n=>`<path d="M-62 -78 L0 -104 L62 -78z" fill="#c0392b"/><rect x="-62" y="-80" width="124" height="8" fill="#d6a23a"/><path d="M-56 -72 V0 M56 -72 V0" stroke="#6e6052" stroke-width="4"/>${[-28,28].map(x=>`<rect x="${x-21}" y="-22" width="42" height="18" fill="#c0392b"/><ellipse cx="${x}" cy="-22" rx="24" ry="7" fill="#c0392b"/><ellipse class="nk" cx="${x-8}" cy="-24" rx="5" ry="2" fill="#f6eedb"/><ellipse class="nk" cx="${x+8}" cy="-23" rx="5" ry="2" fill="#f6eedb"/>`).join('')}<circle cx="-40" cy="-62" r="6" fill="#d6a23a"/><circle cx="40" cy="-62" r="6" fill="#d6a23a"/><text y="-50" text-anchor="middle" font-size="20" font-weight="900" fill="#c0392b">囍</text>`+sgn2(n,-134),
+ temple:n=>`<rect x="-50" y="-80" width="100" height="80" fill="#b83a2a"/><path d="M-66 -78 Q0 -94 66 -78 L76 -96 Q0 -116 -76 -96z" fill="#3e7a6a"/><path d="M-22 -110 q22 -10 44 0" stroke="#d6a23a" stroke-width="4" fill="none"/><rect x="-44" y="-74" width="8" height="74" fill="#8a2a1d"/><rect x="36" y="-74" width="8" height="74" fill="#8a2a1d"/><rect x="-16" y="-50" width="32" height="50" fill="#5a2a1d"/><ellipse cx="-26" cy="-60" rx="6" ry="8" fill="#d6a23a"/><ellipse cx="26" cy="-60" rx="6" ry="8" fill="#d6a23a"/><rect x="-9" y="-14" width="18" height="14" fill="#6e6052"/><path d="M-3 -16 q-6 -10 0 -18 q6 -8 0 -16 M4 -16 q6 -10 0 -18" stroke="#f6eedb" stroke-width="2" fill="none" opacity=".85"/>`+sgn2(n,-144),
+ cafe:n=>`<rect x="-52" y="-104" width="104" height="104" fill="#f6eedb"/><path d="M-58 -70 h116 l-6 14 h-104z" fill="#3e7a7a"/><rect x="-44" y="-52" width="58" height="42" fill="#9fc3d0"/><rect x="22" y="-52" width="22" height="52" fill="#6e6052"/><rect x="-40" y="-96" width="42" height="18" rx="3" fill="#c0392b"/><text x="-19" y="-82.5" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">LIVE</text><circle cx="28" cy="-87" r="8" fill="#e8dcc0"/>`+sgn2(n,-132),
+ office:n=>`<rect x="-46" y="-166" width="92" height="166" fill="#8fa3b8"/>${Array.from({length:6},(_,r)=>Array.from({length:4},(_,c)=>`<rect class="nk" x="${-38+c*21}" y="${-156+r*22}" width="13" height="14" fill="${(r+c)%3?'#dfe8ee':'#f3d27a'}"/>`).join('')).join('')}<rect x="-16" y="-26" width="32" height="26" fill="#2e4a6b"/>`+sgn2(n,-192),
+ school:n=>`<rect x="-58" y="-92" width="116" height="92" fill="#e3d4b0"/><path d="M-66 -92 L0 -122 L66 -92z" fill="#6e6052"/><circle cy="-104" r="9" fill="#f6eedb"/><path d="M0 -104 v-6 M0 -104 h5" stroke="#2a211b" stroke-width="1.6"/>${[-50,-30,16,36].map(x=>`<rect x="${x}" y="-76" width="14" height="18" fill="#9fc3d0"/><rect x="${x}" y="-44" width="14" height="18" fill="#9fc3d0"/>`).join('')}<rect x="-10" y="-32" width="20" height="32" fill="#9a6a42"/>`+sgn2(n,-152),
+ hq:n=>`<rect x="-56" y="-96" width="112" height="96" fill="#f6eedb"/><rect x="-56" y="-96" width="112" height="14" fill="${PARTIES[S.party].c}"/><rect x="-46" y="-78" width="28" height="74" fill="#c0392b"/><text x="-32" y="-57" text-anchor="middle" font-size="17" font-weight="900" fill="#fff">凍</text><text x="-32" y="-37" text-anchor="middle" font-size="17" font-weight="900" fill="#fff">蒜</text><text x="-32" y="-15" text-anchor="middle" font-size="13" font-weight="900" fill="#d6a23a">${esc(S.name[0])}</text><rect x="-6" y="-72" width="52" height="38" fill="#9fc3d0"/><rect x="6" y="-28" width="28" height="28" fill="#9a6a42"/>`+sgn2(n,-122),
+ park:n=>`<rect x="-4" y="-60" width="8" height="60" fill="#6b4a2a"/><circle cx="0" cy="-80" r="30" fill="#6f8f6a"/><circle cx="-24" cy="-62" r="18" fill="#5f7f5a"/><circle cx="24" cy="-64" r="20" fill="#5f7f5a"/><rect x="-50" y="-18" width="40" height="6" fill="#9a6a42"/><path d="M-46 -12 v12 M-14 -12 v12" stroke="#6e6052" stroke-width="3"/>`+sgn2(n,-136),
+};
+const SX=[75,210,345,480,615,750,885];
+function blds(){
+ const home=sel===S.home;
+ return [{k:'market',n:'傳統市場',a:['walk']},{k:'feast',n:'辦桌',a:['feast']},{k:'temple',n:'宮廟',a:['pray']},{k:'cafe',n:'咖啡廳',a:['social']},{k:'office',n:'辦公大樓',a:['work']},{k:'school',n:'社區大學',a:['train']},
+  home?{k:'hq',n:S.reg?'競選總部':'服務處',a:['rest','reg','truck','board','rally','service','build','party']}:{k:'park',n:'公園',a:['rest']}].map((b,i)=>({...b,x:SX[i]}));
+}
+const showAct=a=>a&&(a.g!=='選戰衝刺'||campaign())&&(a.g!=='里長職務'||S.office==='li');
+let shX=480,stD=null,stEnter=0,stBusy=false;
+const SHERO=()=>HERO().replace('id="hero"','id="shero"').replace('id="bub"','id="sbub"').replace('id="bubt"','id="sbubt"');
+const scooter=(c,sh,hel)=>`<circle cx="-15" cy="-7" r="7" fill="#2a211b"/><circle cx="15" cy="-7" r="7" fill="#2a211b"/><path d="M-20 -12 q0 -12 16 -12 h10 v12z" fill="${c}" stroke="#2a211b" stroke-width="1.5"/><path d="M6 -12 l10 -16 h6" stroke="#2a211b" stroke-width="3" fill="none"/><rect x="-10" y="-42" width="13" height="20" rx="4" fill="${sh}" stroke="#2a211b" stroke-width="1.5"/><circle cx="-3" cy="-49" r="8" fill="${hel}" stroke="#2a211b" stroke-width="1.5"/><path d="M2 -38 l10 8" stroke="${sh}" stroke-width="4"/>`;
+const AMB={m:[],s:[],v:[],me:[],se:[],ve:[]};
+function ambSeed(){
+ AMB.m=Array.from({length:12},()=>{const p=MAP.tp.c[pick(D).id].p;return{x:p[0]+rnd(-40,40),y:p[1]+rnd(-30,40),t:null,sp:rnd(9,17),c:pick(SHIRT)}});
+ AMB.s=Array.from({length:5},()=>({x:rnd(0,960),dir:R()<.5?1:-1,sp:rnd(22,40),c:pick(SHIRT),h:pick(HAIR),k:pick(SKIN)}));
+ AMB.v=[{x:rnd(0,960),dir:1,sp:rnd(110,150),c:'#b83a2a',s:'#2e4a6b',h:'#f6eedb'},{x:rnd(0,960),dir:-1,sp:rnd(90,130),c:'#3e7a7a',s:'#d6a23a',h:'#c0392b'}];
+}
+function drawStreet(){
+ const sv=$('street');if(!sv||!S)return;
+ if(!AMB.s.length)ambSeed();
+ let enter=0;if(stD!==sel){stD=sel;if(stEnter&&!reduce()){enter=stEnter;shX=stEnter>0?-30:990}else shX=480;stEnter=0}
+ const [lmN,lmK]=LM[sel],bl=blds();
+ const ppl2=[...BIG.filter(b=>b.at===sel).map(b=>({k:'b',id:b.id,n:b.name,mk:'★',col:'#d6a23a',fig:{shirt:'#2e3440',vest:PARTIES[b.party].vest,hair:HAIR[hsh(b.id)%4],skin:SKIN[hsh(b.id)%4],arm:'up'}})),
+  ...live().filter(o=>o.at===sel).map(o=>({k:'o',id:o.name,n:o.name,mk:'■',col:PARTIES[o.party].c,fig:{shirt:'#f6eedb',vest:PARTIES[o.party].vest,hair:HAIR[hsh(o.name)%3],mad:o.pers==='dirty'}})),
+  ...S.npcs.filter(n=>n.d===sel).map(n=>({k:'n',id:n.id,n:n.name,mk:'●',col:n.rel>=60?'#b83a2a':'#6e6052',fig:{shirt:SHIRT[hsh(n.id)%8],hair:HAIR[hsh(n.id)%4],skin:SKIN[hsh(n.id)%4]}}))];
+ const PX=[142,277,412,547,682,817,28,932,345,615,210,750];
+ const lab=`${sel}區・${lmN}`;
+ sv.innerHTML=`<defs><linearGradient id="stsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6bf86"/><stop offset="1" stop-color="#f3e6c8"/></linearGradient></defs>
+  <rect width="960" height="210" fill="url(#stsky)"/><circle cx="905" cy="44" r="24" fill="#c0392b" opacity=".85"/>
+  <g transform="translate(300 207) scale(${lmK==='tower101'?.9:lmK==='towers'||lmK==='memorial'?1.05:1.45})" fill="#a9b8c4">${LMD[lmK]()}</g>
+  <path d="M-10 70 h380 q14 10 0 20 h-380z M520 118 h460 q14 10 0 20 h-460z" fill="#f6eedb" opacity=".8"/>
+  <rect y="205" width="960" height="38" fill="#d9c49a"/><path d="M0 205 h960" stroke="#2a211b" stroke-width="2"/>
+  <g class="fg">${bl.map(b=>{const acts=b.a.map(id=>A.find(x=>x.id===id)).filter(showAct),ok=acts.some(a=>!reason(a));
+   return `<g class="bld ${ok?'':'off'}" data-k="${b.k}" transform="translate(${b.x} 206)" tabindex="0" role="button" aria-label="${b.n}：${acts.map(a=>a.n).join('、')}"><title>${b.n}：${acts.map(a=>a.n).join('、')}</title>${BD[b.k](b.n)}</g>`}).join('')}</g>
+  ${AMB.s.map((p,i)=>`<g class="sp" transform="translate(${p.x.toFixed(1)} 230)" pointer-events="none" opacity=".9"><g class="fg">${ppl(0,0,{s:.5,shirt:p.c,hair:p.h,skin:p.k,flip:p.dir<0})}</g></g>`).join('')}
+  <g class="fg">${ppl2.slice(0,PX.length).map((q,i)=>{const x=PX[i],w=(q.n.length+1)*13+10;
+   return `<g class="who" data-k="${q.k}" data-id="${esc(q.id)}" data-x="${x}" tabindex="0" role="button" aria-label="${esc(q.n)}"><title>${esc(q.n)}：點擊互動</title>${ppl(x,242,{s:.72,...q.fig})}<rect class="nt" x="${x-w/2}" y="168" width="${w}" height="19" rx="2" fill="#f6eedb" stroke="${q.col}" stroke-width="3"/><text x="${x}" y="182" text-anchor="middle" font-size="13" font-weight="700" fill="#2a211b"><tspan fill="${q.col}">${q.mk}</tspan>${esc(q.n)}</text></g>`}).join('')}</g>
+  <g transform="translate(${shX.toFixed(1)} 244)" id="shwrap">${SHERO()}<path d="M-7 -64 h14 l-7 9z" fill="#d6a23a" stroke="#2a211b" stroke-width="1.5"/></g>
+  <rect y="243" width="960" height="27" fill="#5f5a55"/><path d="M0 257 h960" stroke="#efe2c4" stroke-width="2" stroke-dasharray="18 14"/>
+  ${AMB.v.map((v,i)=>`<g class="sv" transform="translate(${v.x.toFixed(1)} 268)" pointer-events="none"><g transform="scale(${v.dir} 1) scale(.8)">${scooter(v.c,v.s,v.h)}</g></g>`).join('')}
+  <rect x="10" y="10" width="${lab.length*17+20}" height="30" fill="#f6eedb" stroke="#2a211b" stroke-width="2"/><text x="20" y="31" font-size="17" font-weight="900" fill="#2a211b">${lab}</text>`;
+ // HERO has its own translate; reset it to the wrapper
+ const h=$('shero');h.removeAttribute('transform');if(stBusy)h.classList.add('walking');
+ AMB.se=[...sv.querySelectorAll('.sp')];AMB.ve=[...sv.querySelectorAll('.sv')];
+ sv.querySelectorAll('.bld').forEach(g=>{const b=bl.find(x=>x.k===g.dataset.k),go=()=>bldClick(b);g.onclick=go;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
+ sv.querySelectorAll('.who').forEach(g=>{const go=()=>{if(busy||stBusy||S.over)return;const x=+g.dataset.x,k=g.dataset.k,id=g.dataset.id;
+  stWalk(x+(x>shX?-34:34),()=>{if(k==='n')npcCard(npc(id));else if(k==='o')oppCard(S.opps.find(o=>o.name===id));else bigCard(BM[id])})};
+  g.onclick=go;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
+ if(enter)requestAnimationFrame(()=>stWalk(480));
+}
+function stWalk(x,cb){
+ const w=$('shwrap');
+ if(!w||reduce()){shX=x;w&&w.setAttribute('transform',`translate(${x} 244)`);return cb&&cb()}
+ if(stBusy)return;stBusy=true;
+ const from=shX,dur=Math.min(1300,Math.max(150,Math.abs(x-from)*2.4)),t0=performance.now();
+ const h=$('shero');h.classList.add('walking');h.querySelector('.hf').setAttribute('transform',`scale(${x<from?-1:1} 1)`);
+ const step=now=>{const p=Math.min(1,(now-t0)/dur);shX=from+(x-from)*p;const ww=$('shwrap');ww&&ww.setAttribute('transform',`translate(${shX.toFixed(1)} 244)`);
+  if(p<1)return requestAnimationFrame(step);
+  stBusy=false;$('shero')?.classList.remove('walking');cb&&cb()};
+ requestAnimationFrame(step);
+}
+function bldClick(b){
+ if(busy||stBusy||!S||S.over||!$('ov').classList.contains('hidden'))return;
+ const acts=b.a.map(id=>A.find(x=>x.id===id)).filter(showAct);
+ if(acts.length===1){const a=acts[0],r=reason(a);if(r)return toast(`${a.n}：${r}`);return stWalk(b.x,()=>doAct(a.id))}
+ stWalk(b.x,()=>modal(b.n,`<p>在${b.n}可以做的事：</p>`,acts.map(a=>{const r=reason(a);return{t:a.n,sub:r||`${a.d}（行動力 ${apOf(a)}${a.sta?`、體力 ${a.sta}`:''}）`,dis:!!r,keep:true,f(){closeModal();doAct(a.id)}}}),true));
+}
+function npcCard(n){
+ if(!n)return;const c=visitCost(n);
+ modal(`${n.role} ${n.name}`,`<div class="stat"><span>關係</span>${bar(n.rel,n.rel>=60?'g':'')}<em>${Math.round(n.rel)}</em></div><p class="note">關係 60 以上：${esc(n.perk)}。住在 <b>${n.d}區</b>。</p>`,
+  [{t:'帶伴手禮拜訪',sub:`行動力 1 · 體力 ${c.sta} · 伴手禮 ${money(c.gift)}`,dis:S.over||S.ap<1||S.sta<c.sta||S.money<c.gift,keep:true,f(){closeModal();visitNpc(n)}}],true);
+}
+function ambTick(now){
+ const dt=Math.min(.05,(now-(ambTick.t||now))/1000);ambTick.t=now;
+ if(S&&!document.hidden&&!reduce()&&!$('game').classList.contains('hidden')){
+  if(view==='tp')AMB.m.forEach((w,i)=>{
+   if(!w.t){const p=MAP.tp.c[pick(D).id].p;w.t=[p[0]+rnd(-40,40),p[1]+rnd(-30,40)]}
+   const dx=w.t[0]-w.x,dy=w.t[1]-w.y,L=Math.hypot(dx,dy);if(L<2){w.t=null;return}
+   w.x+=dx/L*w.sp*dt;w.y+=dy/L*w.sp*dt;const e=AMB.me[i];e&&e.setAttribute('transform',`translate(${w.x.toFixed(1)} ${(w.y-Math.abs(Math.sin(now/120+i))*1.5).toFixed(1)})`)});
+  AMB.s.forEach((p,i)=>{p.x+=p.dir*p.sp*dt;if(p.x>1000)p.x=-40;if(p.x<-40)p.x=1000;const e=AMB.se[i];e&&e.setAttribute('transform',`translate(${p.x.toFixed(1)} ${(230-Math.abs(Math.sin(p.x/7))*1.6).toFixed(1)})`)});
+  AMB.v.forEach((v,i)=>{v.x+=v.dir*v.sp*dt;if(v.x>1040)v.x=-60;if(v.x<-60)v.x=1040;const e=AMB.ve[i];e&&e.setAttribute('transform',`translate(${v.x.toFixed(1)} 268)`)});
+ }
+ requestAnimationFrame(ambTick);
+}
+function startAmb(){if(!ambTick.on){ambTick.on=1;requestAnimationFrame(ambTick)}}
+const ambMap=()=>{if(!AMB.m.length)ambSeed();return AMB.m.map((w,i)=>`<g class="amb" data-i="${i}" transform="translate(${w.x.toFixed(1)} ${w.y.toFixed(1)})" pointer-events="none"><rect x="-3.5" y="-9" width="7" height="9" rx="2" fill="${w.c}" stroke="#2a211b" stroke-width="1"/><circle cy="-12" r="3.4" fill="#f2d3b4" stroke="#2a211b" stroke-width="1"/></g>`).join('')};
+
+// ================= minigames =================
+const popT=(st,x,y,t,bad)=>{const s=document.createElement('span');s.className='pop'+(bad?' bad':'');s.textContent=t;s.style.left=x+'px';s.style.top=y+'px';st.append(s);setTimeout(()=>s.remove(),800)};
+function loop(fn){let alive=true;const t0=performance.now();let last=t0;const f=now=>{if(!alive||!document.body.contains(MGST))return;const dt=Math.min(.05,(now-last)/1000);last=now;if(fn((now-t0)/1000,dt)===false){alive=false;return}requestAnimationFrame(f)};requestAnimationFrame(f);return()=>{alive=false}}
+let MGST=null;
+const DOG=`<ellipse cx="2" cy="-22" rx="20" ry="10" fill="#a0522d"/><circle cx="-18" cy="-32" r="10" fill="#a0522d"/><path d="M-24 -41 l-4 -9 l9 4z" fill="#6b3a1d"/><rect x="-12" y="-15" width="5" height="15" fill="#a0522d"/><rect x="12" y="-15" width="5" height="15" fill="#a0522d"/><path d="M21 -26 q10 -10 6 -18" stroke="#a0522d" stroke-width="4" fill="none"/><circle cx="-21" cy="-34" r="1.8" fill="#2a211b"/><path d="M-28 -28 h4" stroke="#2a211b" stroke-width="2"/>`;
+const jb=flat=>`<svg viewBox="-56 -46 112 92" aria-label="${flat?'平面朝上':'凸面朝上'}"><path d="M-48 12 Q-42 -38 0 -38 Q42 -38 48 12 Q22 -12 0 -12 Q-22 -12 -48 12z" fill="${flat?'#d9503c':'#9e2a1d'}" stroke="#2a211b" stroke-width="3"/>${flat?'<path d="M-30 -16 Q0 -30 30 -16" stroke="#f6eedb" stroke-width="2" fill="none" opacity=".6"/>':'<path d="M-24 -28 Q0 -35 24 -28" stroke="#fff" stroke-width="5" fill="none" opacity=".35"/>'}<text y="36" text-anchor="middle" font-size="16" font-weight="900" fill="#2a211b">${flat?'平':'凸'}</text></svg>`;
+const QZ=[
+ ['台北市共有幾個行政區？',['12 個','10 個','14 個','16 個']],
+ ['立法院共有幾席立法委員？',['113 席','225 席','100 席','73 席']],
+ ['總統的任期是幾年？',['4 年','5 年','6 年','3 年']],
+ ['台灣第一次總統直選是哪一年？',['1996 年','1988 年','2000 年','1992 年']],
+ ['里長的任期是幾年？',['4 年','2 年','3 年','6 年']],
+ ['台灣目前有幾個直轄市？',['6 個','5 個','4 個','7 個']],
+ ['台北市議員選舉有幾個一般選舉區？',['6 個','12 個','4 個','8 個']],
+ ['立委選舉採用哪一種制度？',['單一選區兩票制','全額連記法','總統指派制','抽籤制']],
+ ['不分區立委共有幾席？',['34 席','73 席','6 席','50 席']],
+ ['投票日前幾天起，不得發布選舉民調？',['10 天','3 天','7 天','30 天']],
+ ['直轄市議員選舉的競選活動期間是幾天？',['10 天','5 天','15 天','30 天']],
+ ['公民投票的投票年齡是？',['年滿 18 歲','年滿 20 歲','年滿 16 歲','年滿 23 歲']],
+ ['選舉公報由哪個機關印製分送？',['選舉委員會','內政部','立法院','各政黨']],
+ ['原住民立委共有幾席？',['6 席','4 席','8 席','10 席']],
+];
+const MG={
+ hand:{n:'掃街握手',d:'點擊路過的民眾握手',how:'民眾會從右邊走過來，<b>點他們</b>就能握手拉票。小心別摸到<b>野狗</b>！限時 15 秒。',
+  run(st,done,hud){
+   const W=st.clientWidth,H=st.clientHeight,T=15,its=[];let hit=0,tot=0,bad=0,next=.2;
+   st.innerHTML=`<svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="0 0 100 100" preserveAspectRatio="none"><rect width="100" height="58" fill="#e9d6b0"/><rect y="58" width="100" height="42" fill="#cdb98f"/><rect y="14" width="100" height="10" fill="#b83a2a"/><rect y="24" width="100" height="3" fill="#2a211b"/></svg>`;
+   loop((t,dt)=>{
+    if(t>=next&&t<T-1){next=t+rnd(.42,.78)-Math.min(.18,t*.012);
+     const dog=R()<.17,lane=R()<.5,el=document.createElement('button');el.className='mgp';el.setAttribute('aria-label',dog?'野狗':'民眾');
+     el.innerHTML=`<svg viewBox="-30 -80 60 86">${dog?DOG:ppl(0,0,{shirt:pick(SHIRT),hair:pick(HAIR),skin:pick(SKIN),arm:'shake',flip:true})}</svg>`;
+     const it={el,x:W+10,y:lane?H-98:H-150,sp:rnd(85,140)+t*6,dog,got:false};if(!dog)tot++;
+     el.onpointerdown=e=>{e.preventDefault();if(it.got)return;it.got=true;el.classList.add('got');if(dog){bad++;popT(st,it.x,it.y,'汪！',1)}else{hit++;popT(st,it.x,it.y,'握手！')}hud(`握手 ${hit} 人`)};
+     st.append(el);its.push(it)}
+    its.forEach(it=>{it.x-=it.sp*dt;it.el.style.transform=`translate(${it.x.toFixed(1)}px,${it.y}px)`});
+    for(let i=its.length-1;i>=0;i--)if(its[i].x<-70){its[i].el.remove();its.splice(i,1)}
+    hud(null,Math.max(0,Math.ceil(T-t)));
+    if(t>=T){done(hit/Math.max(1,tot*.85)-bad*.12,`握手 ${hit}／${tot} 人${bad?`，摸到野狗 ${bad} 次`:''}`);return false}
+   })}},
+ toast:{n:'辦桌敬酒',d:'抓準時機乾杯',how:'指針會左右擺動，在<b>金色區域</b>按「乾杯！」（或空白鍵），越接近中間的紅色越好。一共敬五桌。',
+  run(st,done,hud){
+   const N=5;let r=0,sum=0,ph=0,wait=0,c=50,w=28,pos=50,speed=1.6;
+   st.innerHTML=`<div class="tables">${'<i></i>'.repeat(N)}</div><div class="mgmsg">第 1 桌</div><div class="tbar"><div class="zn"><i></i></div><div class="nd"></div></div><div class="mgrow"><button class="mgbtn">乾杯！</button></div>`;
+   const zn=st.querySelector('.zn'),nd=st.querySelector('.nd'),tb=st.querySelectorAll('.tables i'),msg=st.querySelector('.mgmsg'),btn=st.querySelector('.mgbtn');
+   const setup=()=>{w=28-r*3.6;c=rnd(w/2+4,96-w/2);zn.style.left=(c-w/2)+'%';zn.style.width=w+'%';speed=1.7+r*.5;msg.textContent=`第 ${r+1} 桌`};
+   const press=()=>{if(wait>0||r>=N)return;const d=Math.abs(pos-c),v=d<=w/2?.5+.5*(1-d/(w/2)):0;sum+=v;tb[r].className=v?'ok':'no';
+    msg.textContent=v>.85?'一口乾！滿堂喝采':v>0?'乾杯！':'酒灑出來了……';r++;hud(`得分 ${Math.round(sum/N*100)}`);wait=.8};
+   btn.onpointerdown=e=>{e.preventDefault();press()};btn.onclick=e=>{if(!e.detail)press()};
+   const kd=e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();press()}};document.addEventListener('keydown',kd);
+   setup();btn.focus();
+   loop((t,dt)=>{if(wait>0){wait-=dt;if(wait<=0){if(r>=N){document.removeEventListener('keydown',kd);done(sum/N,`五桌得分 ${Math.round(sum/N*100)}`);return false}setup()}}else{ph+=dt*speed;pos=50+48*Math.sin(ph)}nd.style.left=pos+'%'});
+  }},
+ live:{n:'直播回留言',d:'快速判斷留言怎麼回',how:'直播留言一則則跳出來：<b>支持者</b>按「謝謝支持」，<b>提問</b>按「認真回答」，<b>酸民</b>按「已讀不回」。每則有時間限制，共 8 則。',
+  run(st,done,hud){
+   const C={s:['加油！我們全家都挺你','凍蒜！！！','上次掃街有握到手，好開心','我阿嬤說你很有禮貌','從第一支影片就在追蹤了','今天氣色很好喔'],
+    q:['請問捷運延伸線你支持嗎？','托育補助會加碼嗎？','巷口停車位不夠怎麼辦？','社宅會蓋在我們這邊嗎？','長照據點什麼時候開？','學校旁邊的路口好危險，可以改善嗎？'],
+    t:['又在作秀','拿了多少錢？','下去啦','政治人物都一樣','你誰啊','講這麼多做得到嗎']};
+   const K=[['s','謝謝支持'],['q','認真回答'],['t','已讀不回']],NAMES=['小魚','阿明','Jenny','路過的','老王','米亞','阿嬤的孫子','KK'];
+   const seq=Array.from({length:8},(_,i)=>K[(i+Math.floor(R()*3))%3][0]).sort(()=>R()-.5);
+   st.innerHTML=`<div class="phone"><div style="font-size:12px;margin-bottom:6px"><b style="background:#c0392b;padding:0 5px;border-radius:3px">LIVE</b>　在線 <span class="vw">320</span> 人</div><div class="cmt"></div><div class="tm"></div></div><div class="mgrow">${K.map(([k,n])=>`<button class="mgbtn alt" data-k="${k}">${n}</button>`).join('')}</div>`;
+   const cm=st.querySelector('.cmt'),tm=st.querySelector('.tm'),vw=st.querySelector('.vw');let i=-1,el=0,lim=3.4,sum=0,right=0,lock=true,gap=0;
+   const next=()=>{i++;if(i>=seq.length){done(sum/seq.length,`答對 ${right}／${seq.length} 則`);return false}const k=seq[i];lim=3.4-i*.16;el=0;lock=false;cm.innerHTML=`<small>${pick(NAMES)}：</small>${pick(C[k])}`;cm.style.background='#f6eedb'};
+   const ans=k=>{if(lock)return;lock=true;const ok=k===seq[i];if(ok){right++;sum+=.75+.25*(1-el/lim);vw.textContent=320+right*140}cm.style.background=ok?'#d6a23a':'#8fb0d8';
+    cm.insertAdjacentHTML('beforeend',`<small>${ok?'回得好！':'翻車了……'}</small>`);hud(`答對 ${right}`);gap=.55};
+   st.querySelectorAll('.mgrow button').forEach(b=>b.onclick=()=>ans(b.dataset.k));
+   next();
+   loop((t,dt)=>{if(lock){if(gap>0){gap-=dt;if(gap<=0)return next()}return}el+=dt;tm.style.transform=`scaleX(${Math.max(0,1-el/lim)})`;if(el>=lim){lock=true;cm.style.background='#8fb0d8';cm.insertAdjacentHTML('beforeend','<small>來不及回……</small>');gap=.55}});
+  }},
+ tea:{n:'手搖飲打工',d:'記住配料順序',how:'客人點飲料時，配料按鈕會依序亮起。<b>照同樣的順序</b>按下配料。一共四位客人，配料一次比一次多。',
+  run(st,done,hud){
+   const I=[['珍珠','#3b2a20','#fff'],['椰果','#f4f0d8','#2a211b'],['仙草','#2b3b2b','#fff'],['布丁','#e8b04a','#2a211b']],L=[3,4,5,6];
+   st.innerHTML=`<div class="mgmsg">第 1 位客人</div><div class="cup"></div><div class="mgrow">${I.map(([n,c,f],i)=>`<button class="mgbtn ing" data-i="${i}" style="background:${c};color:${f}">${n}</button>`).join('')}</div>`;
+   const bs=[...st.querySelectorAll('.ing')],cup=st.querySelector('.cup'),msg=st.querySelector('.mgmsg');let round=0,seq=[],k=0,input=false,score=0;
+   const wait=ms=>new Promise(r=>setTimeout(r,ms));
+   const play=async()=>{input=false;cup.innerHTML='';seq=Array.from({length:L[round]},()=>Math.floor(R()*4));msg.textContent=`第 ${round+1} 位客人點餐中……`;await wait(600);
+    for(const i of seq){if(!document.body.contains(st))return;bs[i].classList.add('fl');await wait(Math.max(300,540-round*60));bs[i].classList.remove('fl');await wait(170)}
+    msg.textContent='換你做！';k=0;input=true};
+   const end=()=>done(score/L.length,`完成 ${round}／${L.length} 杯`);
+   bs.forEach(b=>b.onclick=()=>{if(!input)return;const i=+b.dataset.i,l=document.createElement('i');l.style.background=I[i][1];cup.append(l);
+    if(i!==seq[k]){input=false;score+=k/seq.length*.25;msg.textContent='做錯了！客人皺起眉頭……';setTimeout(end,900);return}
+    k++;if(k===seq.length){input=false;score+=1;round++;hud(`完成 ${round} 杯`);msg.textContent='完美！客人很滿意';setTimeout(()=>round>=L.length?end():play(),800)}});
+   play();
+  }},
+ quiz:{n:'時事問答',d:'回答選舉常識題',how:'講師會出 5 題選舉與地方自治的常識題，每題 12 秒。',
+  run(st,done,hud){
+   const qs=[...QZ].sort(()=>R()-.5).slice(0,5);let i=-1,right=0,el=0,lock=true,gap=0;
+   const next=()=>{i++;if(i>=qs.length){done(right/qs.length,`答對 ${right}／${qs.length} 題`);return false}
+    const [q,opts]=qs[i],sh=opts.map((o,j)=>[o,j]).sort(()=>R()-.5);el=0;lock=false;
+    st.innerHTML=`<div class="qz"><p>第 ${i+1} 題：${q}</p>${sh.map(([o,j])=>`<button data-j="${j}">${o}</button>`).join('')}</div>`;
+    st.querySelectorAll('.qz button').forEach(b=>b.onclick=()=>{if(lock)return;lock=true;const ok=b.dataset.j==='0';if(ok)right++;b.classList.add(ok?'right':'wrong');st.querySelector('[data-j="0"]').classList.add('right');hud(`答對 ${right}`);gap=1})};
+   next();
+   loop((t,dt)=>{if(lock){if(gap>0){gap-=dt;if(gap<=0)return next()}return}el+=dt;hud(null,Math.max(0,Math.ceil(12-el)));if(el>=12){lock=true;st.querySelector('[data-j="0"]').classList.add('right');gap=1}});
+  }},
+ memo:{n:'伴手禮翻牌',d:'配對相同的伴手禮',how:'記住伴手禮的位置，<b>翻出兩張一樣的</b>就配對成功。限時 35 秒，翻越少次越好。',
+  run(st,done,hud){
+   const G=['酥','茶','酒','果','餅','肉'],NM={酥:'鳳梨酥',茶:'高山茶',酒:'高粱酒',果:'水果禮盒',餅:'太陽餅',肉:'豬肉乾'},deck=[...G,...G].sort(()=>R()-.5),T=35;
+   st.innerHTML=`<div class="mem">${deck.map((g,i)=>`<button data-i="${i}" aria-label="蓋著的牌">${g}</button>`).join('')}</div>`;
+   let open=[],pairs=0,moves=0,lock=false,over=false,stop=()=>{};
+   const fin=()=>{if(over)return;over=true;stop();done(pairs/6*.7+(pairs===6?.3*clamp(1-(moves-6)/14,0,1):0),`配對 ${pairs}／6 組，翻了 ${moves} 次`)};
+   st.querySelectorAll('.mem button').forEach(b=>b.onclick=()=>{if(lock||over||b.classList.contains('up'))return;b.classList.add('up');b.setAttribute('aria-label',NM[deck[b.dataset.i]]);open.push(b);
+    if(open.length<2)return;moves++;const [a,c]=open;open=[];
+    if(deck[a.dataset.i]===deck[c.dataset.i]){a.classList.add('done');c.classList.add('done');pairs++;hud(`配對 ${pairs}／6`);popT(st,c.offsetLeft,c.offsetTop,NM[deck[c.dataset.i]]);if(pairs===6)fin()}
+    else{lock=true;setTimeout(()=>{[a,c].forEach(x=>{x.classList.remove('up');x.setAttribute('aria-label','蓋著的牌')});lock=false},650)}});
+   stop=loop(t=>{hud(null,Math.max(0,Math.ceil(T-t)));if(t>=T){fin();return false}});
+  }},
+ whack:{n:'里民大小事',d:'快速處理里內問題',how:'里內的問題會從洞裡冒出來：<b>坑洞、路燈、垃圾、積水</b>，快點它們處理掉！冒出來的是<b>來泡茶的阿伯</b>就別點。限時 18 秒。',
+  run(st,done,hud){
+   const P=[['坑洞','#cdb98f'],['路燈','#d6a23a'],['垃圾','#8fae86'],['積水','#8fb0d8']],T=18;
+   st.innerHTML=`<div class="holes">${'<div></div>'.repeat(9)}</div>`;
+   const hs=[...st.querySelectorAll('.holes div')],up=new Map();let fix=0,tot=0,bad=0,next=.3;
+   loop(t=>{
+    if(t>=next&&t<T-.6){next=t+rnd(.4,.7)-Math.min(.18,t*.012);const free=hs.filter(h=>!h.firstChild);
+     if(free.length){const h=pick(free),uncle=R()<.18,[n,c]=uncle?['阿伯','#f2d3b4']:pick(P),b=document.createElement('button');b.textContent=n;b.style.background=c;if(!uncle)tot++;
+      b.onpointerdown=e=>{e.preventDefault();if(b.dataset.x)return;b.dataset.x=1;if(uncle){bad++;popT(st,h.offsetLeft+10,h.offsetTop,'阿伯不高興',1)}else{fix++;popT(st,h.offsetLeft+10,h.offsetTop,'搞定！')}hud(`處理 ${fix} 件`);b.remove();up.delete(b)};
+      b.onclick=e=>{if(!e.detail)b.onpointerdown(e)};
+      h.append(b);up.set(b,t+rnd(.8,1.25)-Math.min(.3,t*.018))}}
+    up.forEach((end,b)=>{if(t>=end){b.remove();up.delete(b)}});
+    hud(null,Math.max(0,Math.ceil(T-t)));
+    if(t>=T){done(fix/Math.max(1,tot*.85)-bad*.12,`處理 ${fix}／${tot} 件${bad?`，打擾阿伯 ${bad} 次`:''}`);return false}
+   })}},
+ beat:{n:'造勢喊口號',d:'跟著節奏喊凍蒜',how:'「凍」「蒜」會往下掉，落到<b>紅色框</b>裡時點畫面（或按空白鍵）。抓得越準，現場越嗨；亂喊會走音扣分。共 16 拍。',
+  run(st,done,hud){
+   const N=16,TR=1.6,HY=218,ns=[];let sum=0,judged=0,endT=null;
+   st.innerHTML=`<div class="lane"><div class="hitl"></div></div><div class="mgmsg" style="text-align:start;left:10px;top:auto;bottom:12px;width:auto">點畫面喊！</div>`;
+   const lane=st.querySelector('.lane'),msg=st.querySelector('.mgmsg');
+   for(let i=0;i<N;i++){const e=document.createElement('div');e.className='nt'+(i%2?' b':'');e.textContent=i%2?'蒜':'凍';e.style.transform='translateY(-80px)';lane.append(e);ns.push({e,s:.8+i*.55,j:false})}
+   let now=0;
+   const press=()=>{let best=null,bd=1e9;ns.forEach(n=>{if(n.j)return;const y=(now-n.s)/TR*HY,d=Math.abs(y-HY);if(d<bd){bd=d;best=n}});
+    if(best&&bd<40){best.j=true;judged++;const v=bd<16?1:.6;sum+=v;best.e.style.opacity=.25;msg.textContent=v===1?'凍蒜！！（完美）':'凍蒜！';popT(st,st.clientWidth/2+70,HY-20,v===1?'完美':'不錯')}
+    else{sum-=.15;msg.textContent='走音了……'}hud(`得分 ${Math.max(0,Math.round(sum/N*100))}`)};
+   st.onpointerdown=e=>{e.preventDefault();press()};
+   const kd=e=>{if(e.code==='Space'){e.preventDefault();press()}};document.addEventListener('keydown',kd);
+   loop(t=>{now=t;ns.forEach(n=>{const y=(t-n.s)/TR*HY;if(!n.j&&y>HY+42){n.j=true;judged++;n.e.style.opacity=.25;msg.textContent='漏拍了！'}n.e.style.transform=`translateY(${(y-26).toFixed(1)}px)`});
+    if(judged>=N&&endT==null)endT=t+.4;
+    if(endT!=null&&t>=endT){document.removeEventListener('keydown',kd);st.onpointerdown=null;done(sum/N,`16 拍得分 ${Math.max(0,Math.round(sum/N*100))}`);return false}});
+  }},
+ jiao:{n:'擲筊',d:'向神明請示',how:'雙手合十，向神明稟報參選的心願，然後擲筊三次。<b>一平一凸</b>是「聖筊」，代表神明允許。聖筊越多，之後的擲骰和小遊戲越順。',luck:1,
+  tier:raw=>raw>.99?'crit':raw>.6?'great':raw>.3?'ok':'fail',
+  sim:()=>{let c=0;for(let i=0;i<3;i++)c+=R()<.5?1:0;return{raw:c/3,extra:{cnt:c}}},
+  run(st,done,hud){
+   st.innerHTML=`<div class="jiao">${jb(1)+jb(0)}</div><div class="jres"></div><div class="jlog"></div><div class="mgrow"><button class="mgbtn">擲筊（第 1 次）</button></div>`;
+   const btn=st.querySelector('.mgbtn'),jz=st.querySelector('.jiao'),res=[];let n=0,cnt=0;btn.focus();
+   btn.onclick=()=>{if(btn.disabled)return;btn.disabled=true;const a=R()<.5,b=R()<.5;st.querySelector('.jres').textContent='';jz.classList.remove('toss');void jz.offsetWidth;jz.classList.add('toss');jz.innerHTML=jb(a)+jb(b);
+    const t=a!==b?'聖筊':a?'笑筊':'陰筊';
+    setTimeout(()=>{n++;if(t==='聖筊')cnt++;res.push(t);st.querySelector('.jres').textContent=t+(t==='聖筊'?'！':'');st.querySelector('.jlog').textContent=res.join('、');hud(`聖筊 ${cnt}`);
+     if(n>=3){btn.remove();setTimeout(()=>done(cnt/3,`三次擲筊：${res.join('、')}`,{cnt}),600)}else{btn.disabled=false;btn.textContent=`擲筊（第 ${n+1} 次）`;btn.focus()}},reduce()?60:850)};
+  }},
+};
+function playMini(k,o){
+ const G=MG[k];
+ $('mt').textContent=`${o.title}・${G.n}`;
+ $('mb').innerHTML=`<div class="mgintro"><p>${G.how}</p></div><div class="mghud"><span id="mgs">${G.luck?'':'準備好了嗎？'}</span><span id="mgt"></span></div><div class="mg" id="mg"></div><div class="ch"><button id="mgGo">開始！</button></div>`;
+ MGST=$('mg');
+ const hud=(s,t)=>{if(s!=null&&$('mgs'))$('mgs').textContent=s;if(t!=null&&$('mgt'))$('mgt').textContent=`剩 ${t} 秒`};
+ let ended=false;
+ const done=(raw,label,extra={})=>{
+  if(ended)return;ended=true;raw=clamp(raw,0,1);
+  let s=raw,bl='';if(o.stat){s+=(S.st[o.stat]-30)/400;if(S.blessed>0){S.blessed--;s+=.08;bl='（含神明保佑）'}}
+  const tier=G.tier?G.tier(raw):s>=.9?'crit':s>=.68?'great':s>=.42?'ok':s>=.15?'fail':'fumble';
+  const r={tier,m:TIERS[tier].m,mg:k,score:Math.round(raw*100),...extra};
+  const m=o.resolve(r);log(m);commit();
+  setTimeout(()=>{MGST=null;$('mb').innerHTML=scene(o.sc,o.c)+`<div class="roll"><div>${tierHtml(r)}<span class="sum">${esc(label)}${o.stat?`　${STATN[o.stat]}加成`:''}${bl}</span></div></div>`;finish(m)},reduce()?0:500)};
+ $('mgGo').onclick=()=>{$('mgGo').parentNode.remove();G.run($('mg'),done,hud)};
+ $('mgGo').focus();
+}
+function miniDirect(a){
+ const G=MG[a.mg],res=r=>a.run(sel,r);
+ if(S.fx===false){const x=G.sim(),tier=G.tier(x.raw),r={tier,m:TIERS[tier].m,score:Math.round(x.raw*100),...x.extra},m=res(r);log(m);commit();return toast(m)}
+ modal(a.n,'',[],false);playMini(a.mg,{title:a.n,sc:a.sc,c:{title:a.n},resolve:res});
+}
+
 
 // ================= boot =================
 let bgSel='youth';
@@ -1134,6 +1510,9 @@ function setup(){
  $('vTp').onclick=()=>{view='tp';drawMap()};
  $('vTw').onclick=()=>{view='tw';drawMap()};
  $('helpBtn').onclick=()=>modal('遊戲說明',`<p>目標：先當選里長，再挑戰台北市議員。</p>
+  <p><b>行動力</b>：每週 6 點（三個月一回合時是 12 點）。每個行動花 1 點（造勢晚會 2 點），移動到其他行政區也要 1 點。用完就結束本週。</p>
+  <p><b>街區</b>：地圖上方是你所在行政區的街景。點建築物，候選人會走過去行動；點街上的人物可以拜訪、交手或拜會。</p>
+  <p><b>小遊戲</b>：掃街、跑攤、直播、打工、拜訪、進修、里民服務、宣傳車和造勢晚會，都可以改玩小遊戲代替擲骰。表現越好結果越好，相關能力高也有加成。到宮廟擲筊求得聖筊，之後的擲骰和小遊戲會有加成。</p>
   <p><b>擲骰</b>：大部分行動都要擲兩顆骰子，加上能力加成（能力值 ÷ 15）。7 以上小吉、10 以上吉、14 以上或雙六大吉；雙一是大凶，會出包。</p>
   <p><b>時事卡</b>：每回合結束抽一張卡，三選一，翻開後觸發事件。</p>
   <p><b>移動</b>：點地圖行政區，候選人會走過去。圓形圖釘是地方人士，方形圖釘是對手。</p>
@@ -1148,7 +1527,7 @@ function setup(){
  let saved=null;try{saved=JSON.parse(localStorage.getItem(SAVE)||'null')}catch(e){}
  if(saved&&saved.v>=1){$('contRow').classList.remove('hidden');$('contInfo').textContent=`${saved.name}·${dstr(saved.week)}`;$('contBtn').onclick=()=>{S=migrate(saved);sel=S.at||S.home;show();if(S.over)ending()}}
 }
-function show(){$('title').classList.add('hidden');$('game').classList.remove('hidden');commit();window.scrollTo(0,0)}
+function show(){$('title').classList.add('hidden');$('game').classList.remove('hidden');commit();window.scrollTo(0,0);startAmb()}
 function start(data){setup();if(data&&data.v>=1&&!data.over){S=migrate(data);sel=S.at||S.home;show()}}
 window.claude?.hot?.snapshot?.(()=>S||{});
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
