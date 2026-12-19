@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>台北選舉立志傳</title>
-<meta name="claude:search" content="浮世繪風格的台北市地方選舉立志傳策略遊戲。玩家在真實邊界的台北十二區地圖上走動，擲骰子決定掃街、跑攤、造勢等行動成敗，每回合抽一張時事卡觸發突發事件，並與在地圖上移動的對手寒暄、嗆聲、挖角、結盟或勸退。先選里長，再挑戰市議員，政黨分藍、綠、白三色陣營。">
+<meta name="claude:search" content="浮世繪風格的台北市地方選舉立志傳策略遊戲。玩家在真實邊界的台北十二區地圖上走動，擲骰子決定掃街、跑攤、造勢等行動成敗，每回合抽一張時事卡觸發突發事件，並與在地圖上移動的對手寒暄、嗆聲、挖角、結盟或勸退，還能拜會黨主席、市長、名嘴等虛構的政壇大咖，請他們站台、金援或喬事。先選里長，再挑戰市議員，政黨分藍、綠、白三色陣營。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&display=swap">
 <style>
@@ -97,6 +97,7 @@ label{display:block;font-weight:700;margin-bottom:6px}
 .pr{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 3.2em;gap:8px;align-items:center;font-size:14px;margin:3px 0;width:100%;border:0;background:none;text-align:start;padding:4px 2px;border-radius:3px}
 button.pr:hover{background:var(--tile)}
 .pr .bar{height:12px}
+.pr em{font-style:normal;text-align:end;font-variant-numeric:tabular-nums}
 .pr.me{font-weight:900}
 .pr.cut{border-top:2px dashed var(--shu)}
 .pr.out{opacity:.45;text-decoration:line-through}
@@ -255,6 +256,7 @@ button.pr:hover{background:var(--tile)}
   <aside class="left">
    <div class="card" id="profile"></div>
    <div class="card" style="margin-top:16px"><h3>人脈</h3><div id="npcs"></div></div>
+   <div class="card" style="margin-top:16px"><h3>政壇大咖</h3><div id="bigs"></div></div>
   </aside>
   <main class="center">
    <div class="card">
@@ -348,6 +350,29 @@ const ostats=()=>({eloq:Math.round(rnd(20,60)),net:Math.round(rnd(20,60)),strat:
 function makeLiOpps(){return[
  {name:'陳金水',party:'IND',str:46,inc:true,note:'現任里長，連任三屆',pers:'tough',rel:45,at:S.home,...ostats(),eloq:38,net:55},
  {name:'蔡美珠',party:'IND',str:30,inc:false,note:'社區發展協會理事長',pers:'gentle',rel:55,at:S.home,...ostats()}]}
+// Big names: all fictional. Their offices sit where such offices really are (city hall in Xinyi, the legislature in Zhongzheng, TV studios in Neihu).
+const BIG=[
+ {id:'mx1',name:'高振邦',title:'民心黨主席',party:'MX',at:'中山',likes:'loyal',chair:1,note:'黨內老派領袖，最看重忠誠'},
+ {id:'mx2',name:'趙文華',title:'台北市長',party:'MX',at:'信義',likes:'fame',mayor:1,note:'超人氣市長，喜歡有聲量的新人'},
+ {id:'mx3',name:'鍾老',title:'民心黨派系大老',party:'MX',at:'萬華',likes:'net',note:'地方派系龍頭，人情世故第一'},
+ {id:'xc1',name:'溫立行',title:'新潮黨主席',party:'XC',at:'大同',likes:'integ',chair:1,note:'改革派主席，最討厭黑金'},
+ {id:'xc2',name:'江美雲',title:'新潮黨立委',party:'XC',at:'中正',likes:'eloq',long:1,note:'質詢火力全開的戰將'},
+ {id:'xc3',name:'許老師',title:'新潮黨精神領袖',party:'XC',at:'大安',likes:'integ',note:'社運出身，德高望重'},
+ {id:'ql1',name:'葉明哲',title:'清流黨創黨主席',party:'QL',at:'信義',likes:'online',chair:1,note:'工程師出身，重視數據與網路聲量'},
+ {id:'ql2',name:'林小晴',title:'清流黨議員',party:'QL',at:'松山',likes:'online',long:1,note:'網紅出身的年輕議員'},
+ {id:'zz1',name:'鄭天來',title:'企業集團董事長',party:'IND',at:'信義',likes:'money',tycoon:1,note:'政商關係深厚，出手大方'},
+ {id:'zz2',name:'范大砲',title:'政論節目名嘴',party:'IND',at:'內湖',likes:'fame',pundit:1,note:'一句話能捧紅你，也能毀了你'}];
+const BM=Object.fromEntries(BIG.map(b=>[b.id,b]));
+const LIKEN={loyal:'忠誠（同黨且沒退過黨）',fame:'名聲 30 以上',net:'人脈 35 以上',integ:'清廉 70 以上',eloq:'口才 40 以上',online:'網路聲量 40 以上',money:'資金 30 萬以上'};
+const likeOk=b=>({loyal:S.party===b.party&&!S.defected,fame:S.fame>=30,net:S.st.net>=35,integ:S.integ>=70,eloq:S.st.eloq>=40,online:S.online>=40,money:S.money>=300000})[b.likes];
+const bs=b=>S.bigs.find(x=>x.id===b.id);
+const favor=b=>bs(b).favor;
+function fav(b,v){const x=bs(b);x.favor=clamp(x.favor+v);return v}
+const myBigs=()=>BIG.filter(b=>b.party===S.party&&S.party!=='IND');
+const chairOf=p=>BIG.find(b=>b.party===p&&b.chair);
+const sameOpps=()=>live().filter(o=>o.party===S.party&&S.party!=='IND');
+const bigBonus=()=>myBigs().filter(b=>favor(b)>=60).length*(S.target==='li'?2:5);
+const newBigs=()=>BIG.map(b=>({id:b.id,favor:b.party==='IND'?15:10,usedRally:false,usedMoney:false}));
 function makeCouncilOpps(){
  const z=ZONES[zoneOf()],used=new Set([S.name]),out=[];
  for(let i=0;i<z.seats+4;i++){
@@ -361,12 +386,13 @@ function newGame(name,bgId,home){
  const b=BGS.find(x=>x.id===bgId),e=elecWeek(2026);
  S={v:2,fx:true,name,bg:bgId,home,at:home,li:pick(LI),party:'IND',st:{...b.st},staMax:b.sta,sta:b.sta,money:b.money,fame:b.fame,integ:b.integ,online:b.online,record:0,
   week:0,office:'none',target:'li',ew:e.w,edate:e.s,reg:false,cp:0,debate:0,debated:false,dirty:0,
-  sup:Object.fromEntries(D.map(d=>[d.id,d.id===home?b.sup:rnd(1,4)])),npcs:makeNpcs(home,b.rel),opps:[],log:[],over:null,wins:[]};
+  sup:Object.fromEntries(D.map(d=>[d.id,d.id===home?b.sup:rnd(1,4)])),npcs:makeNpcs(home,b.rel),opps:[],log:[],over:null,wins:[],bigs:newBigs(),nom:false,nomDone:false,defected:false};
  S.opps=makeLiOpps();
  log(`${name}決定投入${S.edate}的${targetName()}選舉。距離投票還有 ${left()} 週。`);
  updatePoll();
 }
 function migrate(s){ // saves from the first prototype
+ if(!s.bigs){s.bigs=newBigs();s.nom=false;s.nomDone=false;s.defected=false}
  if(s.v===1){s.v=2;s.at=s.at||s.home;s.opps.forEach(o=>Object.assign(o,{pers:o.pers||pick(['gentle','tough','dirty']),rel:o.rel??50,at:o.at||(s.target==='li'?s.home:pick(D.filter(d=>d.z===DM[s.home].z).map(d=>d.id))),...ostats()}))}
  return s;
 }
@@ -378,8 +404,8 @@ function zoneSup(){const ds=zoneDs().map(i=>DM[i]),p=ds.reduce((a,d)=>a+d.pop,0)
 function zoneLean(party){const ds=zoneDs().map(i=>DM[i]),p=ds.reduce((a,d)=>a+d.pop,0);return ds.reduce((a,d)=>a+d.l[party]*d.pop,0)/p}
 function myScore(){
  const ig=(S.integ-50)*.05,al=live().filter(o=>o.ally).length*3;
- if(S.target==='li')return S.sup[S.home]*.6+endorse('li')+S.cp*.6+S.fame*.15+S.online*.05+S.debate+(S.party==='IND'?2:DM[S.home].l[S.party]*10)+ig;
- return zoneSup()*.55+(S.party==='IND'?5:zoneLean(S.party)*30)+endorse('co')+S.cp*.35+S.fame*.2+S.online*.1+Math.min(25,S.record*.6)+(S.office==='li'?4:0)+S.debate+ig+al;
+ if(S.target==='li')return S.sup[S.home]*.6+endorse('li')+S.cp*.6+S.fame*.15+S.online*.05+S.debate+(S.party==='IND'?2:DM[S.home].l[S.party]*10)+ig+bigBonus();
+ return zoneSup()*.55+(S.party==='IND'?5:zoneLean(S.party)*30)+endorse('co')+S.cp*.35+S.fame*.2+S.online*.1+Math.min(25,S.record*.6)+(S.office==='li'?4:0)+S.debate+ig+al+bigBonus();
 }
 function updatePoll(){
  const err=Math.max(2,9-S.st.strat/12);
@@ -411,10 +437,10 @@ const diceBox=sides=>`<div class="dice" id="dz">${sides.map((s,i)=>`${i?'<span c
 const tierHtml=r=>`<span class="tier ${TIERS[r.tier].bad?'bad':''}">${TIERS[r.tier].n}</span>`;
 
 // opens a scene + dice panel; resolve(roll) returns the result text
-function rollModal({title,sc,c={},stat,dc=7,what,resolve}){
- const md=mod(S.st[stat]);
+function rollModal({title,sc,c={},stat,dc=7,what,resolve,bonus=0,blab=''}){
+ const md=mod(S.st[stat])+bonus;
  if(S.fx===false){const r=roll2(md),m=resolve(r);log(m);commit();return toast(`${r.a}+${r.b}+${md}=${r.t}【${TIERS[r.tier].n}】${m}`)}
- const html=`<div class="roll"><p>${esc(what||'擲兩顆骰子')}：2D6 ＋ ${STATN[stat]}加成 ${md}。${dc} 以上成功，10 以上吉，14 以上大吉。</p>${diceBox([{who:S.name,lab:STATN[stat],md}])}<div id="rres"></div></div>`;
+ const html=`<div class="roll"><p>${esc(what||'擲兩顆骰子')}：2D6 ＋ ${STATN[stat]}加成 ${md}${blab?`（含${blab}）`:''}。${dc} 以上成功，10 以上吉，14 以上大吉。</p>${diceBox([{who:S.name,lab:STATN[stat],md}])}<div id="rres"></div></div>`;
  modal(title,html,[{t:'擲骰！',keep:true,f(){
   const btn=$('mb').querySelector('.ch');btn.remove();
   const r=roll2(md);
@@ -468,14 +494,18 @@ function drawMap(){
  const oc={};
  const opins=live().map(o=>{const k=oc[o.at]=(oc[o.at]||0)+1,p=MAP.tp.c[o.at].p,ox=(k%2?-1:1)*(30+Math.floor((k-1)/2)*22);
   return `<g class="pin" data-o="${esc(o.name)}" transform="translate(${p[0]+ox} ${p[1]+44})"><title>對手 ${esc(o.name)}（${PARTIES[o.party].n}）：點擊查看</title><rect x="-10" y="-10" width="20" height="20" rx="3" fill="${PARTIES[o.party].c}"/>${o.ally?'<circle cx="9" cy="-9" r="5" fill="#d6a23a"/>':''}<text y="4" text-anchor="middle" ${o.party==='QL'?'style="fill:#fff"':''}>${esc(o.name[0])}</text></g>`}).join('');
+ const bc={},btot={};BIG.forEach(b=>btot[b.at]=(btot[b.at]||0)+1);
+ const bpins=BIG.map(b=>{const k=bc[b.at]=(bc[b.at]||0)+1,p=MAP.tp.c[b.at].p,ox=(k-1-(btot[b.at]-1)/2)*26,mine=b.party===S.party&&b.party!=='IND';
+  return `<g class="pin" data-b="${b.id}" transform="translate(${p[0]+ox} ${p[1]-58})"><title>${b.title} ${b.name}　器重度 ${Math.round(favor(b))}：點擊拜會</title><path d="M0 -14 L4 -4.5 L14 -4.5 L6 1.8 L9 12 L0 6.5 L-9 12 L-6 1.8 L-14 -4.5 L-4 -4.5z" fill="${mine?'#d6a23a':'#efe2c4'}" style="stroke:${PARTIES[b.party].c};stroke-width:2.5"/><text y="4" text-anchor="middle" style="fill:#2a211b;font-size:10px">${b.name[0]}</text></g>`}).join('');
  svg.innerHTML=D.map(d=>`<path class="dist ${zd.includes(d.id)?'zone':''} ${sel===d.id?'here':''}" d="${MAP.tp.c[d.id].d}" data-d="${d.id}" style="fill:color-mix(in srgb,#b83a2a ${Math.round(S.sup[d.id]*.8)}%,var(--tile))"><title>${d.id}區 支持度 ${Math.round(S.sup[d.id])}：點擊前往</title></path>`).join('')
   +D.map(d=>{const p=MAP.tp.c[d.id].p;return `<text x="${p[0]}" y="${p[1]-4}" font-size="17" text-anchor="middle">${d.id}${d.id===S.home?'·家':''}</text><text x="${p[0]}" y="${p[1]+14}" font-size="13" text-anchor="middle">支持 ${Math.round(S.sup[d.id])}</text>`}).join('')
-  +pins+opins+HERO();
+  +bpins+pins+opins+HERO();
  if(!heroXY)heroXY=spot(sel);
  placeHero();
  svg.querySelectorAll('.dist').forEach(p=>p.onclick=()=>walkTo(p.dataset.d));
  svg.querySelectorAll('.pin[data-n]').forEach(p=>p.onclick=()=>{const n=npc(p.dataset.n);walkTo(n.d,()=>visitNpc(n))});
  svg.querySelectorAll('.pin[data-o]').forEach(p=>p.onclick=()=>oppCard(S.opps.find(o=>o.name===p.dataset.o)));
+ svg.querySelectorAll('.pin[data-b]').forEach(p=>p.onclick=()=>{const b=BM[p.dataset.b];walkTo(b.at,()=>bigCard(b))});
 }
 function placeHero(face){const h=$('hero');if(!h)return;h.setAttribute('transform',`translate(${heroXY[0]} ${heroXY[1]})`);if(face)h.querySelector('.hf').setAttribute('transform',`scale(${face} 1)`)}
 function say(t){const b=$('bub');if(!b||!t)return;$('bubt').textContent=t;b.setAttribute('opacity','1');clearTimeout(bubT);bubT=setTimeout(()=>$('bub')&&$('bub').setAttribute('opacity','0'),1600)}
@@ -527,7 +557,15 @@ function emblem(p,r=14){
  return `<circle r="${r}" fill="${P.c}" stroke="#2a211b" stroke-width="${r*.08}"/><text y="${r*.36}" text-anchor="middle" font-size="${r}" font-weight="700" fill="#fff">無</text>`;
 }
 const emb=(p,r=8)=>`<svg class="emb" viewBox="${-r-1} ${-r-1} ${2*r+2} ${2*r+2}" width="${2*r}" height="${2*r}" aria-hidden="true">${emblem(p,r)}</svg>`;
+const bigP=(b,x,y,o={})=>ppl(x,y,{shirt:'#2a2a2a',hair:b.long||b.pundit?'#2a1d18':'#b9b2a6',pants:'#1a1a1a',...o,
+ extra:`${b.long?`<path d="M-10 -60 q-4 20 1 30 M10 -60 q4 20 -1 30" stroke="#2a1d18" stroke-width="5" fill="none"/>`:''}${!b.long&&!b.pundit?'<circle cx="-4" cy="-55" r="3.4" fill="none" stroke="#2a211b" stroke-width="1.2"/><circle cx="4" cy="-55" r="3.4" fill="none" stroke="#2a211b" stroke-width="1.2"/>':''}<circle cx="-6" cy="-38" r="2.6" fill="${PARTIES[b.party].c}"/>${o.extra||''}`});
 const SCN={
+ boss:c=>{const b=c.boss||BIG[0];return ROOM('#e6d6b2')+`<rect y="186" width="480" height="54" fill="#7a5236"/><rect x="56" y="20" width="44" height="140" fill="#f6eedb"/><text font-size="22" font-weight="900" fill="#2a211b" text-anchor="middle">${[...'和衷共濟'].map((ch,i)=>`<tspan x="78" y="${52+i*28}">${ch}</tspan>`).join('')}</text>`
+  +(b.party!=='IND'?`<rect x="330" y="30" width="96" height="70" fill="${PARTIES[b.party].c}"/><g transform="translate(378 65)">${emblem(b.party,24)}</g><line x1="330" y1="30" x2="330" y2="186" stroke="#2a211b" stroke-width="4"/>`:`<rect x="330" y="34" width="96" height="66" fill="#c8a060"/><text x="378" y="76" text-anchor="middle" font-size="20" font-weight="900" fill="#7a2a1a">${b.tycoon?'天來集團':'大砲開講'}</text>`)
+  +`<rect x="214" y="60" width="64" height="100" rx="12" fill="#5a2a1a"/>`+bigP(b,246,168,{arm:'down'})+`<rect x="160" y="150" width="200" height="40" fill="#8a5a3a"/><rect x="168" y="190" width="14" height="40" fill="#6a4228"/><rect x="338" y="190" width="14" height="40" fill="#6a4228"/><rect x="206" y="156" width="80" height="20" fill="#f6eedb"/><text x="246" y="171" text-anchor="middle" font-size="12" font-weight="900" fill="#2a211b">${esc(b.title)}</text>`
+  +me(110,232,{arm:'hold'})+(c.say?bubble(246,72,c.say,'#2a211b'):'')},
+ endorse:c=>{const b=c.boss||BIG[0];return NIGHT()+[110,370].map(x=>`<path class="nk" d="M${x} 0 L${x-90} 180 h180z" fill="#f6eedb22"/>`).join('')+`<rect x="40" y="34" width="400" height="40" fill="#b83a2a"/><text x="240" y="62" text-anchor="middle" font-size="22" font-weight="900" fill="#e9c46a">${esc(b.name)} 力挺 ${esc(S.name)}</text>`
+  +`<rect x="40" y="140" width="400" height="20" fill="#2a211b"/>`+me(212,140,{arm:'both'})+bigP(b,268,140,{arm:'both',flip:1})+crowd(14,10,470,190,PARTIES[b.party==='IND'?S.party:b.party].c)},
  walk:c=>DAY()+town()+awn(14,150,'#b8473a')+awn(316,150,'#2e4a6b')+ground()+`<rect x="160" y="52" width="160" height="34" fill="#b83a2a"/><text x="240" y="76" text-anchor="middle" font-size="20" font-weight="900" fill="#f6eedb">${c.d}區傳統市場</text>`
   +anyone(3,70,210,{s:.8})+anyone(5,410,212,{s:.85,flip:1})+me(214,222,{arm:'shake'})+anyone(1,262,222,{arm:'shake',flip:1,hair:'#c9c9c9',shirt:'#7a4a6a'})+bubble(214,110,'拜託拜託！'),
  feast:()=>NIGHT()+`<path d="M0 30 h480 v34${' q-20 12 -40 0'.repeat(12)}z" fill="#b83a2a"/>`
@@ -621,6 +659,7 @@ const A=[
   run(d,r){if(r.tier==='fumble'){addSup(d,-1.5);return '喝太多，在台上叫錯新郎的名字。全場尷尬，支持度 -1.5'}
    const got=addSup(d,(1.5+S.st.net/25)*r.m);addStat('net',.5);return `一晚跑了四場喜宴、兩場告別式。${d}支持度 ${sgn(got)}，人脈 +0.5`}},
  {g:'基本行動',id:'visit',n:'拜訪地方人士',d:'培養關係，關係 60 以上可獲得支持',sta:15,menu:visitMenu},
+ {g:'基本行動',id:'big',n:'拜會大咖',d:'黨內大佬、市長、立委、名嘴、企業家',sta:0,menu:()=>bigMenu()},
  {g:'基本行動',id:'opp',n:'與對手交手',d:'寒暄、嗆聲、挖角、結盟、勸退',sta:0,menu:()=>oppMenu(),avail:()=>oppsHere().length?'':'所在行政區沒有對手（地圖上的方形圖釘）'},
  {g:'基本行動',id:'social',n:'經營社群',d:'開直播、拍短影音，累積網路聲量',sta:15,stat:'eloq',sc:'phone',say:'大家好～',
   run(d,r){if(r.tier==='fumble'){S.online=clamp(S.online-3);return '直播翻車，講錯話被截圖瘋傳。網路聲量 -3'}
@@ -631,7 +670,7 @@ const A=[
  {g:'基本行動',id:'rest',n:'休息',d:'回家陪家人，恢復 40 體力',sta:0,sc:'rest',say:'Zzz…',run(){S.sta=Math.min(S.staMax,S.sta+40);return '你好好睡了一覺，體力恢復了 40。'}},
  {g:'政黨與參選',id:'party',n:'政黨事務',d:'加入政黨或退黨',sta:0,menu:partyMenu,avail:()=>S.party!=='IND'||S.fame>=15?'':'名聲 15 以上才會被政黨注意'},
  {g:'政黨與參選',id:'reg',n:'參選登記',d:'繳交保證金，完成登記',sta:0,cost:()=>S.target==='li'?10000:200000,sc:'reg',say:'登記完成！',
-  avail:()=>S.reg?'已完成登記':regOpen()?'':'登記期間為投票前 12 週至 3 週',
+  avail:()=>S.reg?'已完成登記':!regOpen()?'登記期間為投票前 12 週至 3 週':S.target==='council'&&S.party!=='IND'&&!S.nom?(S.nomDone?'未取得黨內提名（可找黨主席爭取徵召，或退黨參選）':'需先通過黨內初選（選前 20 週）'):'',
   run(){S.reg=true;return `你到選委會完成${targetName()}的參選登記，抽到 ${Math.ceil(rnd(0,live().length+1))} 號。`}},
  {g:'選戰衝刺',id:'truck',n:'宣傳車掃街',d:'大聲公沿街拜票',sta:10,cost:()=>8000*cm(),usesD:1,stat:'charm',sc:'truck',say:'凍蒜！',avail:()=>!S.reg?'需先完成參選登記':'',
   run(d,r){if(r.tier==='fumble'){S.money-=3000;addSup(d,-.5);return '宣傳車太吵被民眾檢舉，罰款 $3,000'}const got=addSup(d,2*r.m);S.cp+=1;return `宣傳車在${d}區大街小巷放送「拜託拜託！」。${d}支持度 ${sgn(got)}`}},
@@ -684,12 +723,12 @@ function trainMenu(a){
   f(){S.sta-=a.sta;S.money-=8000;rollModal({title:'進修',sc:'train',c:{label:n,title:n},stat:k,what:n,resolve(r){const g=Math.max(.5,(2+rnd(0,1))*Math.max(.3,r.m)*mult);addStat(k,g);return `你參加了${n}，${STATN[k]} +${f1(g)}`}})}})),true);
 }
 function partyMenu(){
- if(S.party!=='IND')return modal('政黨事務',`<p>你目前是${PARTIES[S.party].n}黨員。退黨會被批評「背骨」，名聲 -4，同黨對手關係 -20。</p>`,[
-  {t:'退黨，以無黨籍參選',f(){S.fame=clamp(S.fame-4);live().forEach(o=>o.party===S.party&&(o.rel=clamp(o.rel-20)));const m=`你宣布退出${PARTIES[S.party].n}。`;S.party='IND';log(m);commit();return m}}],true);
+ if(S.party!=='IND')return modal('政黨事務',`<p>你目前是${PARTIES[S.party].n}黨員。退黨會被批評「背骨」，名聲 -4，同黨對手關係 -20，黨內大佬器重度 -30。</p>`,[
+  {t:'退黨，以無黨籍參選',f(){S.fame=clamp(S.fame-4);S.defected=true;myBigs().forEach(b=>fav(b,-30));live().forEach(o=>o.party===S.party&&(o.rel=clamp(o.rel-20)));const m=`你宣布退出${PARTIES[S.party].n}。`;S.party='IND';log(m);commit();return m}}],true);
  const z=raceDs();
  modal('加入政黨',`<div class="deck" style="perspective:none">${['MX','XC','QL'].map(p=>`<div style="background:${PARTIES[p].c};color:#fff;border:2px solid var(--line);padding:10px;text-align:center;font-weight:900">${emb(p,18)}<br>${PARTIES[p].n}<br><small style="font-weight:400">${PARTIES[p].k}色陣營</small></div>`).join('')}</div><p>政黨能帶來基本盤，里長選舉影響較小，議員選舉影響很大。同黨對手會比較友善。</p>`,
   ['MX','XC','QL'].map(p=>({t:`加入${PARTIES[p].n}`,sub:`選區基本盤約 ${Math.round(z.reduce((a,d)=>a+DM[d].l[p],0)/z.length*100)}%（遊戲設定）`,keep:true,
-   f(){S.party=p;live().forEach(o=>o.party===p&&(o.rel=clamp(o.rel+15)));const m=`你正式加入${PARTIES[p].n}，競選背心換成了${PARTIES[p].k}色！`;log(m);commit();showScene('party','加入政黨',m)}})),true);
+   f(){S.party=p;S.nom=false;myBigs().forEach(b=>fav(b,15));live().forEach(o=>o.party===p&&(o.rel=clamp(o.rel+15)));const m=`你正式加入${PARTIES[p].n}，競選背心換成了${PARTIES[p].k}色！`;log(m);commit();showScene('party','加入政黨',m)}})),true);
 }
 
 // ================= opponents =================
@@ -746,6 +785,57 @@ const encounterCard=o=>({t:'狹路相逢',g:'逢',luck:'mid',sc:'duel',lab:'',op
  {t:'上前握手寒暄',f(){const g=4+S.st.charm/20;o.rel=clamp(o.rel+g);addSup(sel,.8);return `你們握手的照片上了地方新聞，選民覺得你有風度。對手態度 ${sgn(g)}`}},
  {t:'當場嗆聲',sub:'口才對決',duel:{o,stat:'eloq',sc:'duel',win:()=>{o.str-=2.5;addSup(sel,2);o.rel=clamp(o.rel-8);return `圍觀民眾為你鼓掌！${o.name}聲勢 -2.5`},lose:()=>{addSup(sel,-2);o.rel=clamp(o.rel-8);return `你被${o.name}當眾反嗆，影片被瘋傳。支持度 -2`}}},
  {t:'繞道避開',f(){return '你默默轉進小巷。'}}]});
+
+// ================= big names =================
+function bigPortrait(b){return `<svg viewBox="0 0 120 120" aria-hidden="true">${bigP(b,60,190,{s:2.3})}</svg>`}
+function bigMenu(){
+ const L=[...myBigs(),...BIG.filter(b=>!myBigs().includes(b))];
+ modal('拜會大咖',`<p>你會走到對方的辦公室所在地。也可以直接點地圖上的金色星形圖釘。</p>`,L.map(b=>({t:`${b.name}（${b.title}）`,sub:`${PARTIES[b.party].n} · 器重度 ${Math.round(favor(b))} · 在${b.at}區`,keep:true,f(){closeModal();walkTo(b.at,()=>bigCard(b))}})),true);
+}
+function bigCard(b){
+ const here=b.at===sel;
+ modal(b.title+' '+b.name,`<div class="opp">${bigPortrait(b)}<div><b>${esc(b.name)}</b><br>${emb(b.party,9)} ${esc(b.title)}<br><span class="note">${esc(b.note)}</span></div></div>
+  <div class="stat"><span>器重度</span><span class="bar g"><i style="width:${favor(b)}%"></i></span><em>${Math.round(favor(b))}</em></div>
+  <p class="note">投其所好：${LIKEN[b.likes]}${likeOk(b)?'（你符合，擲骰 +1）':''}。${b.party===S.party&&b.party!=='IND'?`同黨大佬器重度 60 以上，選舉 ${S.target==='li'?'+2':'+5'}。`:''}辦公室在 <b>${b.at}區</b></p>`,
+  here?bigChoices(b):[{t:`前往${b.at}區拜會`,sub:'走到對方所在地才能互動',keep:true,f(){closeModal();walkTo(b.at,()=>bigCard(b))}}],true);
+}
+function bigChoices(b){
+ const x=bs(b),same=b.party===S.party&&b.party!=='IND',camp=campaign()&&S.reg,lk=likeOk(b)?1:0,big=S.target==='council';
+ const L=[{t:'登門拜會',sub:`體力 15 · 伴手禮 ${money(10000)} · 擲人脈${lk?'（投其所好 +1）':''}`,need:15,cost:10000,f:()=>{S.money-=10000;rollModal({title:`拜會${b.name}`,sc:'boss',c:{boss:b,title:'登門拜會',say:pick(['年輕人不錯！','坐，喝茶。','有什麼想法？'])},stat:'net',bonus:lk,blab:lk?'投其所好':'',what:`向${b.title}${b.name}請益`,resolve(r){
+  if(r.tier==='fumble'){fav(b,-5);return `你在${b.name}面前說錯話，場面很尷尬。器重度 -5`}
+  const g=(5+S.st.net/14)*r.m*(same?1.2:1);fav(b,g);return `${b.name}跟你聊了一個小時。器重度 ${sgn(g)}`}})}}];
+ if(same){
+  L.push({t:x.usedRally?'已站台過':'請求站台',sub:'選戰期 · 已登記 · 器重度 55 · 每屆一次 · 體力 20 · 擲魅力',need:20,dis:!camp||x.favor<55||x.usedRally,f:()=>rollModal({title:`${b.name}站台`,sc:'endorse',c:{boss:b,title:'大咖站台'},stat:'charm',what:`和${b.name}同台造勢`,resolve(r){
+   x.usedRally=true;if(r.tier==='fumble'){S.cp+=2;return `${b.name}在台上叫錯你的名字，全場哄堂大笑……選戰聲勢只 +2`}
+   const g=8*r.m*(b.mayor||b.chair?1.3:1);S.cp+=g;S.fame+=3;raceDs().forEach(d=>addSup(d,2*r.m));return `${b.name}高舉你的手：「${S.name}，凍蒜！」選戰聲勢 ${sgn(g)}，名聲 +3`}})});
+  L.push({t:x.usedMoney?'本屆已給過':'請求金援',sub:`器重度 60 · 每屆一次 · ${money(S.target==='li'?50000:200000)}`,need:0,dis:x.favor<60||x.usedMoney,f:()=>{x.usedMoney=true;const g=S.target==='li'?50000:200000;S.money+=g;fav(b,-5);const m=`${b.name}指示黨部撥款輔選。資金 +${money(g)}，器重度 -5`;log(m);commit();showScene('boss','請求金援',m,{boss:b,say:'錢要花在刀口上。'})}});
+  if(b.chair&&big&&!S.nom)L.push({t:'爭取徵召提名',sub:'議員選舉 · 器重度 60 以上',need:0,dis:x.favor<60,f:()=>{S.nom=true;S.nomDone=true;const m=`${b.name}拍板：「這一席就徵召${S.name}！」你取得黨內提名。`;log(m);commit();showScene('boss','黨內徵召',m,{boss:b,say:'就是你了！'})}});
+  const so=sameOpps().filter(o=>!o.ally);
+  L.push({t:'請託喬事',sub:'選戰期 · 器重度 70 · 體力 15 · 請他協調同黨對手退選，謀略對決 +2',need:15,dis:!campaign()||x.favor<70||!so.length,f:()=>{const o=so[0];duelModal({title:`${b.name}出面協調`,sc:'boss',c:{boss:b,title:'請託喬事',say:'大家都是自己人。'},o,stat:'strat',bonus:2,what:`請${b.name}勸${o.name}退選`,resolve(win){
+   fav(b,-8);if(win){o.out=true;S.cp+=3;return `在${b.name}協調下，${o.name}宣布退選並支持你！器重度 -8`}o.rel=clamp(o.rel-20);return `${o.name}不買帳：「大佬也不能叫我退！」對手態度 -20`}})}});
+ }else if(b.tycoon){
+  L.push({t:'接受「贊助」',sub:'器重度 40 · 每屆一次 · 資金大增，清廉 -12',need:0,dis:x.favor<40||x.usedMoney,f:()=>{x.usedMoney=true;const g=S.target==='li'?120000:400000;S.money+=g;S.integ=clamp(S.integ-12);S.dirty+=1;fav(b,10);const m=`${b.name}笑說「交個朋友」，你收下 ${money(g)}。清廉 -12`;log(m);commit();showScene('envelope','企業家贊助',m)}});
+ }else if(b.pundit){
+  L.push({t:'上他的節目',sub:'名聲 15 · 體力 15 · 口才對決，贏了名聲大漲',need:15,dis:S.fame<15,f:()=>duelModal({title:'上《大砲開講》',sc:'studio',c:{title:'大砲開講'},o:{name:b.name,party:'IND',eloq:65},stat:'eloq',what:`和${b.name}現場過招`,resolve(win){
+   if(win){S.fame+=6;S.online=clamp(S.online+5);fav(b,10);return `你的回答讓${b.name}也忍不住鼓掌！名聲 +6，網路聲量 +5`}S.fame=clamp(S.fame-4);fav(b,-5);return `你被${b.name}電到說不出話，片段被瘋傳。名聲 -4`}})});
+ }else{
+  L.push({t:x.usedRally?'本屆已合作':'跨黨合作',sub:`器重度 60 · 每屆一次 · 拉攏${PARTIES[b.party].k}營選民${S.party!=='IND'?'，但自家大佬器重度 -8':''}`,need:15,dis:x.favor<60||x.usedRally,f:()=>{x.usedRally=true;raceDs().forEach(d=>addSup(d,6*DM[d].l[b.party]));myBigs().forEach(y=>fav(y,-8));S.fame+=2;const m=`你和${b.name}一起出席地方活動，${PARTIES[b.party].k}營選民對你好感上升。${S.party!=='IND'?'但自家大佬有點不高興。':''}`;log(m);commit();showScene('ally','跨黨合作',m,{opp:{party:b.party},say:'超越黨派！'})}});
+ }
+ return L.map(y=>({t:y.t,sub:y.sub,dis:y.dis||S.over||S.sta<y.need||(y.cost&&S.money<y.cost),keep:true,f(){S.sta-=y.need;y.f()}}));
+}
+function nominationCard(){
+ const ch=chairOf(S.party);
+ if(favor(ch)>=60)return{t:'黨內提名',g:'提',luck:'good',sc:'boss',boss:ch,x:()=>`${ch.name}召開記者會：「${S.name}表現優秀，本黨直接徵召！」`,ch:[{t:'接受徵召',f(){S.nom=true;fav(ch,5);return '你取得黨內提名，可以登記參選了。'}}]};
+ const rv=sameOpps()[0]||{name:pick(SUR)+pick(GIV),party:S.party,eloq:Math.round(rnd(30,60)),strat:40,net:40};
+ const avg=myBigs().reduce((a,b)=>a+favor(b),0)/Math.max(1,myBigs().length);
+ return{t:'黨內初選',g:'提',luck:'mid',sc:'debate',opp:rv,x:()=>`${PARTIES[S.party].n}在你的選區要辦初選民調，對手是${rv.name}。大佬平均器重度 ${Math.round(avg)}${avg>=55?'，會幫你拉票':''}。`,ch:[
+  {t:'全力投入初選',sub:'口才對決（大佬器重與名聲加成）',duel:{o:rv,stat:'eloq',bonus:Math.floor((avg-40)/15)+Math.floor(S.fame/30),sc:'debate',
+   win:()=>{S.nom=true;if(rv.out===false||S.opps.includes(rv))rv.out=true;return `你贏得初選，取得${PARTIES[S.party].n}提名！${S.opps.includes(rv)?`${rv.name}依黨內規定退出。`:''}`},
+   lose:()=>{Q.unshift(lostPrimary(rv));return `${rv.name}贏得初選……`}}}]};
+}
+const lostPrimary=rv=>({t:'初選落敗',g:'敗',luck:'bad',sc:'boss',boss:chairOf(S.party),x:()=>`${chairOf(S.party).name}希望你顧全大局，幫${rv.name}輔選。`,ch:[
+ {t:'服從黨意，本屆不參選',f(){myBigs().forEach(b=>fav(b,20));return '大佬們記住了你的犧牲，器重度 +20。四年後再來！（也可以之後退黨參選）'}},
+ {t:'脫黨參選！',f(){const p=PARTIES[S.party].n;S.defected=true;myBigs().forEach(b=>fav(b,-30));S.fame=clamp(S.fame-3);S.party='IND';return `你宣布退出${p}，以無黨籍參選到底！黨內大佬器重度 -30`}}]});
 
 // ================= event cards =================
 const month=()=>wdate(S.week).getUTCMonth()+1;
@@ -810,6 +900,33 @@ const E=[
  {cond:()=>S.office==='li',t:'市府補助到位',g:'補',luck:'good',sc:'build',x:()=>'你之前申請的社區營造補助終於核准了。',ch:[{t:'開記者會宣布',f(){S.record+=2;addSup(S.home,2);return '政績 +2'}}]},
 ];
 // the MRT card lets you pick a district in your race
+const pickMyBig=(f=()=>true)=>pick(myBigs().filter(f));
+E.push(
+ {cond:()=>S.party!=='IND',t:'黨主席召見',g:'召',luck:'mid',sc:'boss',get boss(){return chairOf(S.party)},x:()=>`${chairOf(S.party).name}找你到黨部：「黨需要你去幫其他候選人輔選。」`,ch:[
+  {t:'一口答應',sub:'體力 -20',f(){S.sta=Math.max(0,S.sta-20);fav(chairOf(S.party),10);return `你幫同黨候選人掃了一整天街。${chairOf(S.party).name}器重度 +10`}},
+  {t:'婉拒，專心自己的選戰',f(){fav(chairOf(S.party),-8);return `${chairOf(S.party).name}臉色不太好看。器重度 -8`}}]},
+ {cond:()=>myBigs().filter(b=>!b.chair).length>=2,t:'派系鬥爭',g:'鬥',luck:'bad',sc:'news',lab:'黨內路線之爭白熱化',x:()=>{const [a,b]=myBigs().filter(b=>!b.chair);return `${a.name}和${b.name}為了黨內路線鬧翻，兩邊都要你表態。`},
+  get ch(){const [a,b]=myBigs().filter(b=>!b.chair);return[
+   {t:`支持${a.name}`,f(){fav(a,15);fav(b,-15);return `${a.name}器重度 +15，${b.name}器重度 -15`}},
+   {t:`支持${b.name}`,f(){fav(b,15);fav(a,-15);return `${b.name}器重度 +15，${a.name}器重度 -15`}},
+   {t:'兩邊都不得罪',sub:'考驗口才',f(){if(chk(S.st.eloq,55))return '你四兩撥千斤，兩邊都覺得你懂事。';fav(a,-5);fav(b,-5);return '兩邊都覺得你是牆頭草。器重度各 -5'}}]}},
+ {cond:()=>S.party!=='IND',t:'大佬失言',g:'失',luck:'bad',sc:'news',get lab(){return '大老失言風波'},x:()=>`${(S._lb=pickMyBig()).name}在專訪中失言，記者堵你問看法。`,ch:[
+  {t:'力挺到底',f(){fav(S._lb,10);S.online=clamp(S.online-3);return `${S._lb.name}很感動，但網路上一片罵聲。器重度 +10，網路聲量 -3`}},
+  {t:'切割表態',f(){fav(S._lb,-15);S.integ=clamp(S.integ+3);S.fame+=1;return `中間選民覺得你有原則，但${S._lb.name}記住了。器重度 -15`}},
+  {t:'打太極',sub:'考驗口才',f(){if(chk(S.st.eloq,50))return '你的回答滴水不漏，記者問不出東西。';fav(S._lb,-5);S.online=clamp(S.online-2);return '你支支吾吾，被剪成迷因。'}}]},
+ {cond:()=>S.office==='li',t:'市長視察',g:'視',luck:'good',sc:'boss',get boss(){return BM.mx2},x:()=>`${BM.mx2.name}市長要來${S.li}視察，一行人已經到巷口了。`,ch:[
+  {t:'熱情陪同',f(){fav(BM.mx2,8);S.record+=1.5;addSup(S.home,2);return `市長拍拍你的肩說「做得不錯」。政績 +1.5，市長器重度 +8`}},
+  {t:'趁機要預算',sub:'考驗謀略',f(){if(chk(S.st.strat,50)){S.record+=3;fav(BM.mx2,3);return '市長當場答應補助你的社區改善計畫！政績 +3'}fav(BM.mx2,-5);return '市長面有難色：「再研究看看。」器重度 -5'}}]},
+ {cond:()=>S.target==='council'&&S.party!=='IND'&&campaign()&&!S.reg&&sameOpps().some(o=>!o.ally),t:'大佬要你讓路',g:'讓',luck:'bad',sc:'boss',get boss(){return chairOf(S.party)},x:()=>`${chairOf(S.party).name}希望你和同黨的${sameOpps()[0].name}協調配票，別互搶票源。`,ch:[
+  {t:'配合協調',f(){const o=sameOpps()[0];o.ally=true;o.rel=clamp(o.rel+20);fav(chairOf(S.party),20);return `你和${o.name}成為盟友，黨主席器重度 +20`}},
+  {t:'各憑本事',f(){const o=sameOpps()[0];fav(chairOf(S.party),-20);o.rel=clamp(o.rel-20);return `黨主席很不高興，器重度 -20；${o.name}也把你當頭號敵人。`}}]},
+ {cond:()=>S.fame>=20,t:'名嘴點名',g:'嘴',luck:'bad',sc:'studio',x:()=>`${BM.zz2.name}在節目上酸你：「這種候選人，選得上我頭剁下來！」`,ch:[
+  {t:'上節目回嗆',sub:'口才對決',duel:{o:{name:BM.zz2.name,party:'IND',eloq:65},stat:'eloq',sc:'studio',win:()=>{S.fame+=5;fav(BM.zz2,8);return '你現場反擊，收視率創新高！名聲 +5'},lose:()=>{S.fame=clamp(S.fame-4);return '你被電得很慘，片段被瘋傳。名聲 -4'}}},
+  {t:'私下送禮求和（20,000）',dis:()=>S.money<20000,f(){S.money-=20000;fav(BM.zz2,12);return `${BM.zz2.name}收下禮物，下次節目口氣緩和多了。`}},
+  {t:'不理他',f(){S.fame=clamp(S.fame-2);return '名聲 -2'}}]},
+ {cond:()=>S.party!=='IND'&&campaign()&&S.reg&&myBigs().some(b=>favor(b)>=40&&!bs(b).usedRally),t:'大咖主動站台',g:'挺',luck:'good',sc:'endorse',get boss(){return S._eb},x:()=>`${(S._eb=myBigs().find(b=>favor(b)>=40&&!bs(b).usedRally)).name}的辦公室打來：「這週末來幫你站台！」`,ch:[
+  {t:'熱烈歡迎',f(){bs(S._eb).usedRally=true;S.cp+=6;S.fame+=2;return `${S._eb.name}在造勢場高喊你的名字。選戰聲勢 +6，名聲 +2`}}]},
+);
 function mrtChoices(){return raceDs().concat(raceDs().length<2?[pick(D.filter(d=>d.id!==S.home)).id]:[]).map(d=>({t:`去${d}區的捷運站`,f(){const g=addSup(d,3);return `你在捷運站口發了一千份傳單。${d}支持度 ${sgn(g)}`}}))}
 const SCANDAL={t:'醜聞爆發',g:'醜',luck:'bad',sc:'news',lab:'候選人涉收不明款項？',x:()=>'週刊封面大標：「'+S.name+'收受不明款項？」記者在你家門口守候。',ch:[
  {t:'公開道歉',f(){S.fame=clamp(S.fame-5);addSup(S.home,-5);S.integ=clamp(S.integ+5);S.dirty=Math.max(0,S.dirty-1);return '你鞠躬道歉。傷害控制住了，但形象受損。'}},
@@ -846,6 +963,8 @@ function endTurn(){
  S.fame=clamp(S.fame);
  log(step>1?`三個月過去了。收支 ${money(inc*step)}`:`新的一週開始。收支 ${money(inc)}`);
  oppTurn(step);
+ S.bigs.forEach(x=>{const b=BM[x.id];x.favor=clamp(x.favor-(b.party===S.party?.2:.35)*step)});
+ if(S.target==='council'&&S.party!=='IND'&&!S.nomDone&&left()<=20&&left()>3){S.nomDone=true;Q.unshift(nominationCard())}
  if(S.dirty>0&&R()<S.dirty*.04*step+(S.integ<30?.05:0))Q.unshift(SCANDAL);
  Q.push({draw:true});if(step>1)Q.push({draw:true});
  if(left()<=2&&left()>0&&S.reg&&!S.debated){S.debated=true;Q.push({debate:true})}
@@ -863,9 +982,9 @@ function runQueue(){
   if(e.draw)return drawCards();
   const chs=e.g==='通'?mrtChoices():e.ch;
   return modal(e.t,`<p>${esc(e.x())}</p>`,chs.map(c=>({t:c.t,sub:c.sub,dis:c.dis&&c.dis(),keep:!!c.duel,f(){
-   if(c.duel){const d=c.duel;return duelModal({title:e.t,sc:d.sc,c:{title:e.t},o:d.o,stat:d.stat,what:c.t,resolve:w=>w?d.win():d.lose()})}
+   if(c.duel){const d=c.duel;return duelModal({title:e.t,sc:d.sc,c:{title:e.t},o:d.o,stat:d.stat,bonus:d.bonus||0,what:c.t,resolve:w=>w?d.win():d.lose()})}
    lastRoll=null;const m=c.f();log(`【${e.t}】${m}`);
-   return lastRoll?{m,r:lastRoll}:m}})),false,scene(e.sc,{label:e.lab,title:e.t,opp:e.opp,troll:e.troll}));
+   return lastRoll?{m,r:lastRoll}:m}})),false,scene(e.sc,{label:e.lab,title:e.t,opp:e.opp,troll:e.troll,boss:e.boss}));
  }
  if(pendingElection){pendingElection=false;election()}
 }
@@ -929,7 +1048,7 @@ function finishElection(meC,rank,share){
 }
 function nextCycle(won){
  const e=elecWeek(wdate(S.ew).getUTCFullYear()+4);S.ew=e.w;S.edate=e.s;
- S.reg=false;S.cp=0;S.debate=0;S.debated=false;S.dirty=Math.max(0,S.dirty-1);
+ S.reg=false;S.cp=0;S.debate=0;S.debated=false;S.dirty=Math.max(0,S.dirty-1);S.nom=false;S.nomDone=false;S.bigs.forEach(x=>{x.usedRally=false;x.usedMoney=false});
  if(S.target==='council'&&(won||S.opps.length<3))S.opps=makeCouncilOpps();
  else S.opps.forEach(o=>{o.out=false;o.ally=false});
  log(`下一個目標：${S.edate} ${targetName()}選舉。`);updatePoll();
@@ -977,6 +1096,10 @@ function render(){
   <div class="stat"><span>網路聲量</span>${bar(S.online)}<em>${Math.round(S.online)}</em></div>
   <div class="stat"><span>政績</span>${bar(S.record*3)}<em>${f1(S.record)}</em></div>`;
  $('npcs').innerHTML=S.npcs.map(n=>`<div class="stat" title="${esc(n.perk)}"><span>${esc(n.name)}</span>${bar(n.rel,n.rel>=60?'g':'')}<em>${Math.round(n.rel)}</em></div><div class="note" style="margin:-4px 0 6px">${esc(n.role)}·${n.d}${n.rel>=60?'　支持中':''}</div>`).join('');
+ const order=[...myBigs(),...BIG.filter(b=>!myBigs().includes(b))];
+ $('bigs').innerHTML=order.map(b=>`<button class="pr" data-b="${b.id}" style="grid-template-columns:minmax(0,5.5em) minmax(0,1fr) 2.2em"><span>${emb(b.party,7)}${esc(b.name)}</span>${bar(favor(b),favor(b)>=60?'g':'')}<em>${Math.round(favor(b))}</em></button><div class="note" style="margin:-4px 0 6px">${esc(b.title)}·${b.at}</div>`).join('')
+  +(S.target==='council'&&S.party!=='IND'?`<p class="note" style="margin:8px 0 0">黨內提名：<b>${S.nom?'已取得':S.nomDone?'未取得':'選前 20 週初選'}</b></p>`:'');
+ $('bigs').querySelectorAll('button').forEach(x=>x.onclick=()=>bigCard(BM[x.dataset.b]));
  drawMap();
  const d=DM[sel];
  $('dinfo').innerHTML=`你在 <b>${sel}區</b>　選民約 ${d.pop} 萬　關心議題：<b>${d.c}</b>　${ZONES[d.z].n}${oppsHere().length?`　<b style="color:var(--shu)">對手在此：${oppsHere().map(o=>esc(o.name)).join('、')}</b>`:''}`;
@@ -1015,6 +1138,7 @@ function setup(){
   <p><b>時事卡</b>：每回合結束抽一張卡，三選一，翻開後觸發事件。</p>
   <p><b>移動</b>：點地圖行政區，候選人會走過去。圓形圖釘是地方人士，方形圖釘是對手。</p>
   <p><b>對手</b>：對手會移動、累積聲勢、放話攻擊你。走到對手所在的區，就能寒暄、嗆聲、挖角樁腳；議員選舉還能結盟，選前可以勸退。</p>
+  <p><b>政壇大咖</b>：金色星形圖釘是黨主席、市長、立委、派系大老、企業家和名嘴。拜會提升器重度；同黨大佬可以站台、給金援、幫你喬同黨對手退選。議員選舉若有政黨，選前 20 週要過黨內初選，或請黨主席徵召。</p>
   <p><b>參選登記</b>：投票前 12 週到 3 週之間要去登記。選前兩週有政見發表會。</p>
   <p><b>清廉</b>：收黑錢、爆黑料雖然有效，但可能引爆醜聞。</p>`,[{t:'了解',f(){return null}}]);
  $('menuBtn').onclick=()=>modal('選單','<p>遊戲每個行動後會自動存檔在這台裝置的瀏覽器。</p>',[
