@@ -4,93 +4,84 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>台北選舉立志傳</title>
-<meta name="claude:search" content="一款以台北市地方選舉為舞台的立志傳式策略養成遊戲。玩家從無名小卒起步，在真實邊界的台北十二區地圖上走動，掃街拜票、跑攤、拜訪地方人士、經營網路聲量，先選里長，再挑戰市議員。每個行動都有插畫場景，政黨分為藍、綠、白三色陣營，並有民調、辯論與開票夜。">
+<meta name="claude:search" content="浮世繪風格的台北市地方選舉立志傳策略遊戲。玩家在真實邊界的台北十二區地圖上走動，擲骰子決定掃街、跑攤、造勢等行動成敗，每回合抽一張時事卡觸發突發事件，並與在地圖上移動的對手寒暄、嗆聲、挖角、結盟或勸退。先選里長，再挑戰市議員，政黨分藍、綠、白三色陣營。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&display=swap">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#171211);--ink:light-dark(#1b1515,#f4ece9);--mute:light-dark(#6b5f5c,#b5a8a4);
---panel:light-dark(#f6f1ef,#221b1a);--line:light-dark(#e3d8d4,#3a2f2d);
---red:#c8161d;--red2:light-dark(#9e0f15,#e2393f);--gold:#f5c400;--gold-ink:#3a2a00;
---tile:light-dark(#efe7e4,#2a2221);--good:#1f8a4c;--bad:#c8161d}
+--bg:light-dark(#f2e8d2,#171a24);--ink:light-dark(#2a211b,#efe6d2);--mute:light-dark(#6e6052,#b0a690);
+--panel:light-dark(#e9dcbd,#222737);--line:light-dark(#2a211b,#cbbf9f);--soft:light-dark(#cdb98f,#3a4058);
+--ai:#1f3a5f;--shu:light-dark(#b83a2a,#e0583f);--ki:#d6a23a;--tile:light-dark(#e3d4b0,#2c3247);--sea:light-dark(#b8c8c2,#13233a);
+--wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24'%3E%3Cg fill='none' stroke='%23ffffff26' stroke-width='2'%3E%3Cpath d='M0 24a24 24 0 0 1 48 0M8 24a16 16 0 0 1 32 0M16 24a8 8 0 0 1 16 0M-24 12a24 24 0 0 1 48 0M-16 12a16 16 0 0 1 32 0M-8 12a8 8 0 0 1 16 0M24 12a24 24 0 0 1 48 0M32 12a16 16 0 0 1 32 0M40 12a8 8 0 0 1 16 0'/%3E%3C/g%3E%3C/svg%3E")}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Noto Serif TC","Songti TC",serif;font-weight:900;line-height:1.1;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Serif TC","Songti TC","PMingLiU",serif;overflow-x:clip}
+h1,h2,h3{font-weight:900;line-height:1.1;margin:0}
 button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-input,select{font:inherit;font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ki);outline-offset:2px}
+input,select{font:inherit;font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);min-height:44px;width:100%}
 .hidden{display:none!important}
+.note{color:var(--mute);font-size:14px}
 
-/* top bar */
-header{background:var(--red);color:#fff;padding:10px max(16px,3vw);display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
-header h1{font-size:26px;color:#fff}
+header{background:var(--ai) var(--wave);color:#f2e8d2;padding:10px max(16px,3vw);display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;border-bottom:4px solid var(--line)}
+header h1{font-size:26px;color:#f2e8d2;display:flex;align-items:center;gap:10px}
+header h1 i{font-style:normal;background:var(--shu);color:#fff;font-size:15px;padding:4px 6px;border-radius:3px;line-height:1}
 header .meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px}
-header .meta b{color:var(--gold)}
+header .meta b{color:var(--ki)}
 header .tools{display:flex;gap:8px}
-header .tools button{background:transparent;border:1.5px solid #fff8;color:#fff;border-radius:6px;padding:6px 12px;min-height:40px}
+header .tools button{background:transparent;border:1.5px solid #f2e8d299;color:#f2e8d2;border-radius:4px;padding:6px 12px;min-height:40px}
 
-/* title screen */
 #title{min-height:100%;display:grid;grid-template-rows:auto 1fr}
-.hero{background:var(--red);color:#fff;position:relative;overflow:hidden}
-.hero svg{display:block;width:100%;height:auto;max-height:52vh}
-.hero .ttl{position:absolute;left:max(16px,5vw);top:clamp(18px,5vw,56px)}
-.hero h1{font-size:clamp(40px,7vw,76px);color:#fff;text-shadow:0 3px 0 #7a0a0e}
-.hero p{margin:10px 0 0;font-size:clamp(16px,2vw,20px);color:var(--gold);font-weight:700}
+.hero{position:relative;overflow:hidden;border-bottom:5px solid var(--line);background:#efe2c4}
+.hero svg{display:block;width:100%;height:auto;max-height:56vh}
 .setup{max-width:1000px;margin:0 auto;padding:28px max(16px,4vw) 48px;width:100%}
 .setup h2{font-size:28px;margin-bottom:16px}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-bottom:20px}
 label{display:block;font-weight:700;margin-bottom:6px}
 .bgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin:8px 0 22px}
-.bgs button{text-align:start;border:2px solid var(--line);background:var(--panel);border-radius:10px;padding:12px 14px;min-height:44px}
-.bgs button[aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}
-.bgs b{display:block;font-size:17px}.bgs small{color:var(--mute);font-size:14px;display:block;margin-top:4px}
-.big{background:var(--gold);color:var(--gold-ink);border:0;border-radius:10px;padding:14px 26px;font-weight:700;font-size:18px;min-height:52px;box-shadow:0 3px 0 #b38e00}
-.big:active{transform:translateY(2px);box-shadow:0 1px 0 #b38e00}
-.ghost{background:transparent;border:2px solid var(--line);border-radius:10px;padding:12px 20px;min-height:48px;font-weight:700}
-.note{color:var(--mute);font-size:14px}
+.bgs button{text-align:start;border:2px solid var(--line);background:var(--panel);border-radius:4px;padding:12px 14px;min-height:44px}
+.bgs button[aria-pressed=true]{background:var(--shu);color:#fff;box-shadow:4px 4px 0 var(--line)}
+.bgs b{display:block;font-size:17px}.bgs small{display:block;margin-top:4px;font-size:14px;opacity:.85}
+.big{background:var(--shu);color:#fff8ec;border:2px solid var(--line);border-radius:4px;padding:13px 26px;font-weight:900;font-size:18px;min-height:52px;box-shadow:4px 4px 0 var(--line)}
+.big:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--line)}
+.big:disabled{opacity:.5}
 
-/* game layout */
 #game{min-height:100%;display:flex;flex-direction:column}
 .game{flex:1;display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr) minmax(0,320px);gap:16px;padding:16px max(16px,2vw);max-width:1500px;width:100%;margin:0 auto}
 @media(max-width:1100px){.game{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.center{grid-column:1/-1;order:-1}}
 @media(max-width:700px){.game{grid-template-columns:minmax(0,1fr)}}
-.card{background:var(--panel);border-radius:12px;padding:14px 16px}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:3px;padding:14px 16px;box-shadow:inset 0 0 0 3px var(--panel),inset 0 0 0 4px var(--soft)}
 .card h3{font-size:19px;margin-bottom:10px}
-
-/* profile */
 .who{display:flex;gap:12px;align-items:center;margin-bottom:10px}
-.who svg{width:72px;height:72px;flex:none;border-radius:50%;background:var(--gold)}
+.who .pt{width:72px;height:72px;flex:none;border-radius:50%;background:var(--ki);border:2px solid var(--line)}
 .who b{font-size:20px;display:block;line-height:1.2}
 .who span{font-size:14px;color:var(--mute)}
-.who .tag{display:inline-block;font-size:13px;color:#fff;border-radius:4px;padding:1px 7px;margin-top:4px;font-weight:700}
+.who .tag{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:#fff;border-radius:3px;padding:1px 7px;margin-top:4px;font-weight:700;border:1.5px solid var(--line)}
+.emb{flex:none;vertical-align:-4px}
 .stat{display:grid;grid-template-columns:4.2em minmax(0,1fr) 2.6em;align-items:center;gap:8px;font-size:14px;margin:5px 0}
-.bar{height:8px;background:var(--tile);border-radius:4px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--red)}
-.bar.g i{background:var(--gold)}
+.bar{height:9px;background:var(--tile);border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--shu)}
+.bar.g i{background:var(--ki)}
 .stat em{font-style:normal;text-align:end;font-variant-numeric:tabular-nums}
-.money{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;margin:6px 0 2px}
-
-/* map */
+.money{font-size:22px;font-weight:900;font-variant-numeric:tabular-nums;margin:6px 0 2px}
 .center{display:flex;flex-direction:column;gap:16px}
-.mapwrap{background:var(--panel);border-radius:12px;padding:14px}
-.maphead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-.maphead h3{font-size:20px}
-.seg{display:flex;gap:4px;background:var(--bg);border-radius:8px;padding:3px}
-.seg button{border:0;background:transparent;border-radius:6px;padding:6px 12px;min-height:38px;font-weight:700;color:var(--mute)}
-.seg button[aria-pressed=true]{background:var(--red);color:#fff}
-.mapbox{background:light-dark(#d9ecf2,#0f2229);border-radius:10px;overflow:hidden}
+.maphead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.maphead h3{font-size:20px;margin:0}
+.seg{display:flex;gap:4px;border:2px solid var(--line);border-radius:4px;padding:2px;background:var(--bg)}
+.seg button{border:0;background:transparent;border-radius:2px;padding:6px 12px;min-height:38px;font-weight:700;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--ai);color:#f2e8d2}
+.mapbox{background:var(--sea) var(--wave);border:2px solid var(--line);border-radius:3px;overflow:hidden}
 #map{display:block;width:100%;height:auto;max-height:72vh;touch-action:manipulation}
-#map .dist{stroke:light-dark(#fff,#171211);stroke-width:2;cursor:pointer;transition:fill .3s}
-#map .dist:hover{stroke:var(--gold);stroke-width:4}
-#map .zone{stroke:var(--ink);stroke-width:3.5}
-#map .here{stroke:var(--gold);stroke-width:5}
-#map .cty{fill:light-dark(#efe7e4,#2a2221);stroke:light-dark(#fff,#171211);stroke-width:1}
-#map .cty.on{fill:var(--red);cursor:pointer}
-#map text{pointer-events:none;font-family:"Noto Sans TC",system-ui,sans-serif;font-weight:700;paint-order:stroke;stroke:light-dark(#fff,#171211);stroke-width:4px;stroke-linejoin:round;fill:var(--ink)}
+#map .dist{stroke:#2a211b;stroke-width:2;cursor:pointer;transition:fill .3s}
+#map .dist:hover{stroke:var(--ki);stroke-width:4}
+#map .zone{stroke-width:4}
+#map .here{stroke:var(--ki);stroke-width:6}
+#map .cty{fill:var(--tile);stroke:#2a211b;stroke-width:1}
+#map .cty.on{fill:var(--shu);cursor:pointer}
+#map text{pointer-events:none;font-weight:900;paint-order:stroke;stroke:light-dark(#f2e8d2,#171a24);stroke-width:4px;stroke-linejoin:round;fill:var(--ink)}
 #map .pin{cursor:pointer}
-#map .pin circle{stroke:#fff;stroke-width:2.5}
+#map .pin :is(circle,rect){stroke:#2a211b;stroke-width:2}
 #map .pin text{fill:#fff;stroke:none;font-size:12px}
 #hero{pointer-events:none}
 .leg{transform-box:fill-box;transform-origin:50% 0}
@@ -101,54 +92,44 @@ label{display:block;font-weight:700;margin-bottom:6px}
 #bub{transition:opacity .3s}
 .dinfo{margin-top:10px;font-size:15px;color:var(--mute)}
 .dinfo b{color:var(--ink)}
-
-/* goal / poll */
 .goal p{margin:4px 0}
 .poll{margin-top:10px}
-.pr{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.2em;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+.pr{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 3.2em;gap:8px;align-items:center;font-size:14px;margin:3px 0;width:100%;border:0;background:none;text-align:start;padding:4px 2px;border-radius:3px}
+button.pr:hover{background:var(--tile)}
 .pr .bar{height:12px}
-.pr.me{font-weight:700}
-.pr.me .bar i{background:var(--gold)}
-.pr.cut{border-top:2px dashed var(--red);padding-top:4px}
-
-/* actions */
+.pr.me{font-weight:900}
+.pr.cut{border-top:2px dashed var(--shu)}
+.pr.out{opacity:.45;text-decoration:line-through}
+.pr span:first-child{display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden}
 .acts{display:flex;flex-direction:column;gap:6px}
 .acts h4{margin:10px 0 2px;font-size:14px;color:var(--mute)}
 .acts h4:first-child{margin-top:0}
-.act{display:flex;justify-content:space-between;gap:10px;align-items:center;border:0;border-radius:8px;background:var(--bg);padding:9px 12px;min-height:48px;text-align:start;box-shadow:0 1px 0 var(--line)}
-.act:hover:not(:disabled){background:color-mix(in srgb,var(--gold) 22%,var(--bg))}
-.act:disabled{opacity:.45;cursor:not-allowed}
+.act{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:3px;background:var(--bg);padding:8px 12px;min-height:48px;text-align:start}
+.act:hover:not(:disabled){background:color-mix(in srgb,var(--ki) 28%,var(--bg))}
+.act:disabled{opacity:.42;cursor:not-allowed}
 .act b{font-size:16px}.act small{display:block;color:var(--mute);font-size:13px;line-height:1.35}
 .act .cost{font-size:13px;color:var(--mute);text-align:end;white-space:nowrap}
+.act .dz{color:var(--shu);font-weight:700}
 .endturn{width:100%;margin-top:12px}
-
-/* log */
 .log{max-height:260px;overflow:auto;font-size:14px;margin:0;padding:0;list-style:none}
-.log li{padding:6px 0;border-bottom:1px solid var(--line)}
+.log li{padding:6px 0;border-bottom:1px dashed var(--soft)}
 .log time{color:var(--mute);margin-inline-end:6px;font-size:13px}
 
-/* modal */
 .ov{position:fixed;inset:0;background:#0009;display:grid;place-items:center;padding:16px;z-index:10}
-.modal{background:var(--bg);border-radius:14px;max-width:620px;width:100%;max-height:calc(100% - 20px);overflow:auto;box-shadow:0 20px 60px #0007}
-.modal .mh{background:var(--red);color:#fff;padding:14px 20px;border-radius:14px 14px 0 0}
-.modal .mh h2{font-size:26px;color:#fff}
+.modal{background:var(--bg);border:3px solid var(--line);border-radius:4px;max-width:640px;width:100%;max-height:calc(100% - 20px);overflow:auto;box-shadow:8px 8px 0 #0006}
+.modal .mh{background:var(--ai) var(--wave);color:#f2e8d2;padding:12px 20px;border-bottom:3px solid var(--line)}
+.modal .mh h2{font-size:24px;color:#f2e8d2}
 .modal .mb{padding:16px 20px 20px}
 .modal .mb p{margin:0 0 12px}
 .ch{display:flex;flex-direction:column;gap:8px;margin-top:8px}
-.ch button{border:2px solid var(--line);background:var(--panel);border-radius:10px;padding:10px 14px;text-align:start;min-height:48px}
-.ch button:hover:not(:disabled){border-color:var(--red)}
+.ch button{border:2px solid var(--line);background:var(--panel);border-radius:3px;padding:10px 14px;text-align:start;min-height:48px}
+.ch button:hover:not(:disabled){background:color-mix(in srgb,var(--ki) 30%,var(--panel))}
 .ch button:disabled{opacity:.45}
 .ch small{display:block;color:var(--mute);font-size:13px}
-.result{background:var(--panel);border-left:4px solid var(--gold);padding:10px 14px;border-radius:6px;margin:8px 0 14px}
-.count .pr{grid-template-columns:minmax(0,10em) minmax(0,1fr) 5.5em;font-size:15px;margin:7px 0}
-.count .pr .bar{height:16px}
-.count .win .bar i{background:var(--red)}
-.count .me .bar i{background:var(--gold)}
-.stamp{display:inline-block;font-family:"Noto Serif TC",serif;font-weight:900;color:var(--red);border:4px solid var(--red);border-radius:8px;padding:4px 14px;font-size:30px;transform:rotate(-6deg);margin:6px 0 10px}
-
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:15px;max-width:min(92vw,520px);z-index:20;box-shadow:0 8px 24px #0005}
-.scene{display:block;width:100%;height:auto;border-radius:10px;margin-bottom:14px}
-.scene text{font-family:"Noto Sans TC",system-ui,sans-serif}
+.result{background:var(--panel);border-left:5px solid var(--shu);padding:10px 14px;margin:8px 0 14px}
+.scene{display:block;width:100%;height:auto;margin-bottom:12px;border-radius:2px}
+.scene text{font-family:"Noto Serif TC",serif;stroke:none}
+.scene :is(path,rect,circle,ellipse):not([stroke]):not(.nk){stroke:#2a211b;stroke-width:1.6;stroke-linejoin:round}
 .scene .bob{animation:sbob .45s infinite alternate ease-in-out}
 .scene .fl{transform-box:fill-box;animation:sfl 2.4s infinite linear}
 .scene .rain{animation:srain .45s infinite linear}
@@ -159,55 +140,96 @@ label{display:block;font-weight:700;margin-bottom:6px}
 @keyframes srain{to{transform:translate(-14px,40px)}}
 @keyframes swave{0%{opacity:0}50%{opacity:1}100%{opacity:0}}
 @keyframes swav{to{transform:skewY(-12deg)}}
-.emb{vertical-align:-4px;margin-inline-end:4px}
-.who .emb{width:16px;height:16px;border-radius:0;background:none}
-.pcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 4px}
-.pcards div{border-radius:10px;padding:10px;text-align:center;color:#fff;font-weight:700}
-.pcards small{display:block;font-weight:400;font-size:13px}
+
+/* dice */
+.roll{background:var(--panel);border:2px solid var(--line);border-radius:3px;padding:12px;text-align:center;margin-bottom:12px}
+.roll p{margin:0 0 6px;font-size:15px}
+.dice{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;margin:8px 0}
+.dice .vs{font-weight:900;font-size:22px;color:var(--shu)}
+.dice .side{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:14px}
+.dice .pair{display:flex;gap:8px}
+.die{width:54px;height:54px;display:block}
+.rolling .die{animation:shake .1s infinite alternate}
+@keyframes shake{from{transform:rotate(-14deg) translateY(-4px)}to{transform:rotate(14deg) translateY(3px)}}
+.tier{display:inline-block;font-weight:900;font-size:30px;color:var(--shu);border:3px solid var(--shu);padding:0 12px;transform:rotate(-5deg);margin:4px 8px;line-height:1.3}
+.tier.bad{color:var(--ai);border-color:var(--ai)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tier.bad{color:#8fb0d8;border-color:#8fb0d8}}
+:root[data-theme=dark] .tier.bad{color:#8fb0d8;border-color:#8fb0d8}
+.sum{font-size:18px;font-weight:900}
+
+/* cards */
+.deck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;perspective:900px;margin:6px 0 14px}
+.cd{aspect-ratio:5/8;position:relative;border:0;padding:0;background:none;transform-style:preserve-3d;transition:transform .6s;min-height:0}
+.cd.flip{transform:rotateY(180deg)}
+.cd .bk,.cd .ft{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:3px solid #2a211b;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px}
+.cd .bk{background:var(--ai) var(--wave);color:#f2e8d2;box-shadow:inset 0 0 0 4px var(--ai),inset 0 0 0 6px #d6a23a}
+.cd .bk b{background:var(--shu);color:#fff;font-size:clamp(18px,4vw,26px);padding:4px 8px;border:2px solid #2a211b;writing-mode:vertical-rl;letter-spacing:4px}
+.cd .ft{transform:rotateY(180deg);background:#f6eedb;color:#2a211b;box-shadow:inset 0 0 0 4px #f6eedb,inset 0 0 0 6px #b8a074}
+.cd .ft .gl{font-size:clamp(40px,10vw,68px);font-weight:900;line-height:1}
+.cd .ft .nm{font-weight:900;font-size:clamp(13px,2.4vw,16px);text-align:center;line-height:1.3}
+.cd .ft .lk{font-weight:900;font-size:14px;color:#fff;background:#b83a2a;padding:0 8px;border-radius:2px}
+.cd .ft .lk.bad{background:#1f3a5f}
+.cd .ft .lk.mid{background:#7a6a4a}
+.cd.dim .ft{filter:grayscale(.6) brightness(.85)}
+.cd:not(:disabled):hover .bk{box-shadow:inset 0 0 0 4px var(--ai),inset 0 0 0 6px #fff}
+
+/* opponent card */
+.opp{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.opp svg{width:96px;height:96px;flex:none;border:2px solid var(--line);border-radius:50%;background:#efe2c4}
+.opp b{font-size:22px}
+.opp .emb{width:18px;height:18px;border:0;border-radius:0;background:none}
+.count .pr{grid-template-columns:minmax(0,10em) minmax(0,1fr) 5.5em;font-size:15px;margin:7px 0}
+.count .pr .bar{height:16px}
+.stamp{display:inline-block;font-weight:900;color:var(--shu);border:4px solid var(--shu);border-radius:4px;padding:4px 14px;font-size:30px;transform:rotate(-6deg);margin:6px 0 10px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:4px;font-size:15px;max-width:min(92vw,520px);z-index:20;box-shadow:4px 4px 0 #0005}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 
-<!-- title / setup -->
 <section id="title">
  <div class="hero">
   <svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
    <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0262c"/><stop offset="1" stop-color="#a80f15"/></linearGradient>
-    <linearGradient id="tw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7c0b10"/><stop offset="1" stop-color="#5e080c"/></linearGradient>
+    <linearGradient id="tsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f4f72"/><stop offset=".32" stop-color="#efe2c4" stop-opacity="0"/></linearGradient>
+    <linearGradient id="tmt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f3a5f"/><stop offset="1" stop-color="#6f8fa6"/></linearGradient>
+    <linearGradient id="twv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d5a82"/><stop offset="1" stop-color="#16304f"/></linearGradient>
+    <filter id="tgr"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 .3  0 0 0 0 .22  0 0 0 0 .12  0 0 0 .16 0"/></filter>
    </defs>
-   <rect width="1200" height="460" fill="url(#sky)"/>
-   <circle cx="1010" cy="120" r="70" fill="#f5c400" opacity=".9"/>
-   <!-- far skyline -->
-   <path d="M0 330 h60 v-40 h40 v30 h50 v-60 h30 v70 h60 v-30 h50 v50 h70 v-80 h40 v60 h60 v-40 h50 v70 h80 v-50 h60 v40 h70 v-70 h50 v80 h90 v-40 h60 v30 h90 v-60 h40 v70 h40 V460 H0z" fill="#b8141a"/>
-   <!-- landmark tower -->
-   <g fill="url(#tw)">
-    <rect x="842" y="74" width="8" height="40"/>
-    <path d="M826 114h40l-4 36h-32z M820 150h52l-5 40h-42z M815 190h62l-5 40h-52z M810 230h72l-5 40h-62z M805 270h82l-5 40h-72z M798 310h96l-6 150h-84z"/>
+   <rect width="1200" height="460" fill="#efe2c4"/><rect width="1200" height="460" fill="url(#tsky)"/>
+   <circle cx="1060" cy="112" r="56" fill="#c0392b" stroke="#2a211b" stroke-width="3"/>
+   <path d="M560 360 Q700 170 800 150 Q860 140 900 175 Q1000 250 1200 300 V360z" fill="url(#tmt)" stroke="#2a211b" stroke-width="3"/>
+   <path d="M760 168 Q800 146 850 152 L838 180 L812 168 L790 186z" fill="#efe2c4" stroke="#2a211b" stroke-width="2"/>
+   <g fill="#3d5a4a" stroke="#2a211b" stroke-width="3">
+    <rect x="991" y="60" width="6" height="40"/>
+    <path d="M976 100h36l-4 30h-28z M970 130h48l-5 34h-38z M965 164h58l-5 34h-48z M960 198h68l-5 34h-58z M955 232h78l-5 34h-68z M948 266h92l-6 100h-80z"/>
    </g>
-   <path d="M0 380 h90 v-60 h70 v40 h60 v-90 h80 v110 h50 v-50 h90 v80 h70 v-40 h120 v-70 h60 v90 h110 v-30 h80 v40 h90 v-60 h70 v50 h70 V460 H0z" fill="#8a0c11"/>
-   <!-- campaign truck -->
-   <g transform="translate(120 330)">
-    <ellipse cx="190" cy="118" rx="200" ry="10" fill="#0004"/>
-    <rect x="0" y="20" width="270" height="80" rx="6" fill="#fff"/>
-    <rect x="0" y="20" width="270" height="18" fill="#f5c400"/>
-    <text x="135" y="82" text-anchor="middle" font-family="Noto Serif TC,serif" font-weight="900" font-size="40" fill="#c8161d">凍蒜！</text>
-    <path d="M270 40 h60 l40 30 v30 h-100z" fill="#f2f2f2"/>
-    <path d="M282 48 h44 l26 22 h-70z" fill="#4a6f8a"/>
-    <rect x="40" y="0" width="16" height="22" fill="#333"/><path d="M30 0 h36 l-6 -10 h-24z" fill="#555"/>
-    <circle cx="60" cy="104" r="16" fill="#222"/><circle cx="60" cy="104" r="6" fill="#999"/>
-    <circle cx="310" cy="104" r="16" fill="#222"/><circle cx="310" cy="104" r="6" fill="#999"/>
+   <path d="M-20 92 h330 a16 16 0 0 1 0 32 h-330z M760 54 h480 a16 16 0 0 1 0 32 h-480z M620 268 h260 a14 14 0 0 1 0 28 h-260z" fill="#e7c08a" opacity=".9"/>
+   <path d="M0 460 V300 Q80 330 160 300 Q240 220 330 200 Q430 180 470 240 Q500 290 450 300 Q420 280 400 300 Q450 340 520 330 Q600 320 650 360 Q760 420 900 380 Q1000 350 1200 390 V460z" fill="url(#twv)" stroke="#2a211b" stroke-width="4"/>
+   <path d="M180 300 Q250 240 330 230 Q400 228 430 260" fill="none" stroke="#8fb3cf" stroke-width="10" stroke-linecap="round"/>
+   <g fill="#f6eedb" stroke="#2a211b" stroke-width="2.5">
+    <path d="M330 200 q20 -14 36 -4 q-8 2 -10 10z"/><path d="M366 196 q22 -10 34 4 q-10 0 -12 8z"/><path d="M400 202 q20 -4 30 14 q-10 -4 -14 4z"/><path d="M430 220 q16 6 18 24 q-8 -8 -14 -2z"/>
+    <path d="M450 300 q-14 -16 -2 -30 q2 12 10 14z"/>
+    <circle cx="520" cy="300" r="6"/><circle cx="548" cy="288" r="5"/><circle cx="572" cy="300" r="4"/>
    </g>
-   <!-- flags -->
-   <g stroke="#3a2a00" stroke-width="3">
-    <line x1="560" y1="460" x2="560" y2="300"/><line x1="620" y1="460" x2="620" y2="320"/><line x1="680" y1="460" x2="680" y2="300"/>
+   <g transform="translate(640 330) rotate(-6)">
+    <path d="M-80 0 h170 l-24 30 h-122z" fill="#8a5a3a" stroke="#2a211b" stroke-width="3"/>
+    <line x1="-10" y1="0" x2="-10" y2="-120" stroke="#2a211b" stroke-width="4"/>
+    <path d="M-10 -118 h70 v90 h-70z" fill="#c0392b" stroke="#2a211b" stroke-width="3"/>
+    <text x="25" y="-88" text-anchor="middle" font-family="Noto Serif TC,serif" font-weight="900" font-size="26" fill="#f6eedb">凍</text>
+    <text x="25" y="-52" text-anchor="middle" font-family="Noto Serif TC,serif" font-weight="900" font-size="26" fill="#f6eedb">蒜</text>
+    <g transform="translate(50 0)"><rect x="-7" y="-22" width="6" height="22" fill="#2b2b3a" stroke="#2a211b"/><rect x="1" y="-22" width="6" height="22" fill="#2b2b3a" stroke="#2a211b"/><path d="M-12 -20 q0 -26 12 -26 q12 0 12 26z" fill="#c0392b" stroke="#2a211b" stroke-width="2"/><path d="M12 -40 l10 -17" stroke="#c0392b" stroke-width="6" stroke-linecap="round"/><circle cy="-56" r="10" fill="#f2d3b4" stroke="#2a211b" stroke-width="2"/><path d="M-10 -57 q0 -12 10 -12 q11 0 10 12 q-3 -5 -10 -5 q-7 0 -10 5z" fill="#2a1d18"/></g>
    </g>
-   <path d="M560 300 q30 10 50 0 v40 q-20 10 -50 0z" fill="#f5c400"/>
-   <path d="M620 320 q30 10 50 0 v40 q-20 10 -50 0z" fill="#fff"/>
-   <path d="M680 300 q30 10 50 0 v40 q-20 10 -50 0z" fill="#f5c400"/>
+   <rect width="1200" height="460" filter="url(#tgr)"/>
+   <g transform="translate(70 30)">
+    <rect x="0" y="0" width="84" height="356" fill="#f6eedb" stroke="#2a211b" stroke-width="4"/>
+    <rect x="6" y="6" width="72" height="344" fill="none" stroke="#2a211b" stroke-width="1.5"/>
+    <text font-family="Noto Serif TC,serif" font-weight="900" font-size="44" fill="#2a211b" text-anchor="middle"><tspan x="42" y="54">台</tspan><tspan x="42" y="101">北</tspan><tspan x="42" y="148">選</tspan><tspan x="42" y="195">舉</tspan><tspan x="42" y="242">立</tspan><tspan x="42" y="289">志</tspan><tspan x="42" y="336">傳</tspan></text>
+    <rect x="96" y="0" width="46" height="46" rx="4" fill="#c0392b" stroke="#2a211b" stroke-width="3"/>
+    <text x="119" y="32" text-anchor="middle" font-family="Noto Serif TC,serif" font-weight="900" font-size="26" fill="#f6eedb">選</text>
+    <rect x="105" y="58" width="28" height="248" fill="#f6eedb" stroke="#2a211b" stroke-width="2"/><text font-family="Noto Serif TC,serif" font-weight="700" font-size="20" fill="#2a211b" text-anchor="middle"><tspan x="119" y="80">從</tspan><tspan x="119" y="104">無</tspan><tspan x="119" y="128">名</tspan><tspan x="119" y="152">小</tspan><tspan x="119" y="176">卒</tspan><tspan x="119" y="200">到</tspan><tspan x="119" y="224">議</tspan><tspan x="119" y="248">事</tspan><tspan x="119" y="272">殿</tspan><tspan x="119" y="296">堂</tspan></text>
+   </g>
   </svg>
-  <div class="ttl"><h1>台北選舉立志傳</h1><p>從無名小卒，到議事殿堂</p></div>
  </div>
  <div class="setup">
   <div id="contRow" class="hidden" style="margin-bottom:22px"><button class="big" id="contBtn">繼續上次的選戰</button> <span class="note" id="contInfo"></span></div>
@@ -223,10 +245,9 @@ label{display:block;font-weight:700;margin-bottom:6px}
  </div>
 </section>
 
-<!-- game -->
 <section id="game" class="hidden">
  <header>
-  <h1>台北選舉立志傳</h1>
+  <h1><i>選</i>台北選舉立志傳</h1>
   <div class="meta" id="meta"></div>
   <div class="tools"><button id="helpBtn">說明</button><button id="menuBtn">選單</button></div>
  </header>
@@ -236,7 +257,7 @@ label{display:block;font-weight:700;margin-bottom:6px}
    <div class="card" style="margin-top:16px"><h3>人脈</h3><div id="npcs"></div></div>
   </aside>
   <main class="center">
-   <div class="mapwrap">
+   <div class="card">
     <div class="maphead"><h3 id="mapTitle">台北市</h3><div class="seg"><button id="vTp" aria-pressed="true">台北市</button><button id="vTw" aria-pressed="false">全台灣</button></div></div>
     <div class="mapbox"><svg id="map" role="img" aria-label="地圖"></svg></div>
     <div class="dinfo" id="dinfo"></div>
@@ -256,25 +277,17 @@ label{display:block;font-weight:700;margin-bottom:6px}
 
 <script>
 {
-// ---------- data ----------
-const PARTIES={MX:{n:'民心黨',c:'#1a4fb5',vest:'#1a4fb5',k:'藍'},XC:{n:'新潮黨',c:'#1b8a3c',vest:'#1b8a3c',k:'綠'},QL:{n:'清流黨',c:'#14a5ab',vest:'#f4f8f8',k:'白'},IND:{n:'無黨籍',c:'#5a4f4c',vest:'#c8161d',k:'無'}};
-// r/c = position on the map grid; pop = voters (萬, rounded); lean = fictional party leanings
+// ================= data =================
+const PARTIES={MX:{n:'民心黨',c:'#1a4fb5',vest:'#1a4fb5',k:'藍'},XC:{n:'新潮黨',c:'#1b8a3c',vest:'#1b8a3c',k:'綠'},QL:{n:'清流黨',c:'#14a5ab',vest:'#f4f8f8',k:'白'},IND:{n:'無黨籍',c:'#5a4f4c',vest:'#c0392b',k:'無'}};
 const D=[
- {id:'北投',pop:20,c:'觀光發展',z:1,r:1,col:1,l:{MX:.42,XC:.36,QL:.22}},
- {id:'士林',pop:22,c:'交通建設',z:1,r:1,col:2,l:{MX:.40,XC:.37,QL:.23}},
- {id:'內湖',pop:23,c:'交通建設',z:2,r:1,col:4,l:{MX:.45,XC:.30,QL:.25}},
- {id:'大同',pop:10,c:'都市更新',z:4,r:2,col:1,l:{MX:.34,XC:.45,QL:.21}},
- {id:'中山',pop:18,c:'商圈振興',z:4,r:2,col:2,l:{MX:.43,XC:.35,QL:.22}},
- {id:'松山',pop:16,c:'長期照顧',z:3,r:2,col:3,l:{MX:.47,XC:.31,QL:.22}},
- {id:'南港',pop:10,c:'都市更新',z:2,r:2,col:5,l:{MX:.42,XC:.34,QL:.24}},
- {id:'萬華',pop:15,c:'治安維護',z:5,r:3,col:1,l:{MX:.37,XC:.42,QL:.21}},
- {id:'中正',pop:13,c:'教育資源',z:5,r:3,col:2,l:{MX:.46,XC:.32,QL:.22}},
- {id:'大安',pop:25,c:'教育資源',z:6,r:3,col:3,l:{MX:.48,XC:.27,QL:.25}},
- {id:'信義',pop:18,c:'居住正義',z:3,r:3,col:4,l:{MX:.46,XC:.29,QL:.25}},
- {id:'文山',pop:22,c:'交通建設',z:6,r:4,col:3,l:{MX:.43,XC:.33,QL:.24}}];
+ {id:'北投',pop:20,c:'觀光發展',z:1,l:{MX:.42,XC:.36,QL:.22}},{id:'士林',pop:22,c:'交通建設',z:1,l:{MX:.40,XC:.37,QL:.23}},
+ {id:'內湖',pop:23,c:'交通建設',z:2,l:{MX:.45,XC:.30,QL:.25}},{id:'大同',pop:10,c:'都市更新',z:4,l:{MX:.34,XC:.45,QL:.21}},
+ {id:'中山',pop:18,c:'商圈振興',z:4,l:{MX:.43,XC:.35,QL:.22}},{id:'松山',pop:16,c:'長期照顧',z:3,l:{MX:.47,XC:.31,QL:.22}},
+ {id:'南港',pop:10,c:'都市更新',z:2,l:{MX:.42,XC:.34,QL:.24}},{id:'萬華',pop:15,c:'治安維護',z:5,l:{MX:.37,XC:.42,QL:.21}},
+ {id:'中正',pop:13,c:'教育資源',z:5,l:{MX:.46,XC:.32,QL:.22}},{id:'大安',pop:25,c:'教育資源',z:6,l:{MX:.48,XC:.27,QL:.25}},
+ {id:'信義',pop:18,c:'居住正義',z:3,l:{MX:.46,XC:.29,QL:.25}},{id:'文山',pop:22,c:'交通建設',z:6,l:{MX:.43,XC:.33,QL:.24}}];
 const DM=Object.fromEntries(D.map(d=>[d.id,d]));
-const ZONES={1:{n:'第一選區（北投、士林）',seats:6},2:{n:'第二選區（內湖、南港）',seats:4},3:{n:'第三選區（松山、信義）',seats:5},
- 4:{n:'第四選區（中山、大同）',seats:4},5:{n:'第五選區（中正、萬華）',seats:4},6:{n:'第六選區（大安、文山）',seats:6}};
+const ZONES={1:{n:'第一選區（北投、士林）',seats:6},2:{n:'第二選區（內湖、南港）',seats:4},3:{n:'第三選區（松山、信義）',seats:5},4:{n:'第四選區（中山、大同）',seats:4},5:{n:'第五選區（中正、萬華）',seats:4},6:{n:'第六選區（大安、文山）',seats:6}};
 const BGS=[
  {id:'heir',n:'里長之子',d:'父親當了三屆里長，地方人脈深厚',money:450000,st:{eloq:18,charm:25,net:35,strat:20},sup:24,fame:10,integ:60,online:5,sta:100,rel:{temple:40}},
  {id:'youth',n:'返鄉青年',d:'外商離職回鄉，網路聲量高',money:250000,st:{eloq:25,charm:30,net:10,strat:25},sup:10,fame:5,integ:78,online:28,sta:100,rel:{influencer:25}},
@@ -282,26 +295,28 @@ const BGS=[
  {id:'press',n:'地方記者',d:'跑新聞十年，熟悉政壇眉角',money:220000,st:{eloq:30,charm:16,net:25,strat:32},sup:13,fame:14,integ:70,online:10,sta:100,rel:{reporter:50}},
  {id:'tutor',n:'補習班名師',d:'口才一流，家長圈都認識你',money:380000,st:{eloq:36,charm:26,net:12,strat:20},sup:12,fame:8,integ:68,online:15,sta:100,rel:{teacher:30}}];
 const STATN={eloq:'口才',charm:'魅力',net:'人脈',strat:'謀略'};
+const PERS={gentle:'溫和派',tough:'強硬派',dirty:'奧步派'};
 const LI=['福德里','永安里','光明里','仁愛里','和平里','中興里','長春里','安和里'];
 const SUR='陳林黃張李王吳劉蔡楊許鄭謝郭洪曾邱廖賴周'.split('');
 const GIV=['志豪','淑芬','建宏','美玲','俊傑','雅婷','國華','怡君','家豪','秀琴','文雄','佩珊','明德','惠如','冠宇','欣怡','正雄','宜蓁','承恩','麗華'];
 
-// ---------- helpers ----------
+// ================= helpers =================
 const R=Math.random,rnd=(a,b)=>a+R()*(b-a),pick=a=>a[Math.floor(R()*a.length)];
 const clamp=(v,a=0,b=100)=>Math.max(a,Math.min(b,v));
 const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>(n<0?'-':'')+'$'+Math.abs(Math.round(n)).toLocaleString('zh-TW');
 const f1=n=>(Math.round(n*10)/10).toString();
+const sgn=n=>(n>=0?'+':'')+f1(n);
 const WK=7*864e5,BASE=Date.UTC(2026,5,1);
 const wdate=w=>new Date(BASE+w*WK);
 const dstr=w=>{const d=wdate(w);return `${d.getUTCFullYear()}年${d.getUTCMonth()+1}月${d.getUTCDate()}日`};
-function elecWeek(y){let d=30;while(new Date(Date.UTC(y,10,d)).getUTCDay()!==6)d--;const t=Date.UTC(y,10,d);return{w:Math.floor((t-BASE)/WK),s:`${y}年11月${d}日`,y}}
+function elecWeek(y){let d=30;while(new Date(Date.UTC(y,10,d)).getUTCDay()!==6)d--;return{w:Math.floor((Date.UTC(y,10,d)-BASE)/WK),s:`${y}年11月${d}日`}}
 const SAVE='tw-election-legend-v1';
+const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 let S=null,sel=null,Q=[],pendingElection=false;
 
-// ---------- state helpers ----------
 const left=()=>S.ew-S.week;
 const campaign=()=>left()<=12;
 const quarterly=()=>left()>26;
@@ -309,78 +324,129 @@ const regOpen=()=>left()<=12&&left()>=3;
 const cm=()=>S.target==='li'?1:3;
 const zoneOf=()=>DM[S.home].z;
 const zoneDs=()=>D.filter(d=>d.z===zoneOf()).map(d=>d.id);
+const raceDs=()=>S.target==='li'?[S.home]:zoneDs();
 const npc=id=>S.npcs.find(n=>n.id===id);
 const perk=id=>{const n=npc(id);return n&&n.rel>=60};
+const live=()=>S.opps.filter(o=>!o.out);
+const oppsHere=()=>live().filter(o=>o.at===sel);
 function addSup(d,v){const o=S.sup[d];if(v>0)v*=1-o/125;S.sup[d]=clamp(o+v);return S.sup[d]-o}
-function addStat(k,v){S.st[k]=clamp(S.st[k]+v);}
+function addStat(k,v){S.st[k]=clamp(S.st[k]+v)}
 const officeName=()=>S.office==='li'?`${S.home}區${S.li}里長`:S.office==='council'?'台北市議員':'無名小卒';
 const targetName=()=>S.target==='li'?`${S.home}區${S.li}里長`:`台北市議員 ${ZONES[zoneOf()].n}`;
 
 function makeNpcs(home,rel){
  const other=D.find(d=>d.z===DM[home].z&&d.id!==home).id;
- const L=[
+ return [
   {id:'temple',name:'林阿土',role:'福德宮主委',d:home,li:6,co:3,perk:'選舉動員：里長 +6、議員 +3'},
   {id:'shop',name:'黃董',role:'商圈理事長',d:home,li:4,co:3,perk:'每週贊助政治獻金 $6,000，選舉 +4／+3'},
   {id:'teacher',name:'張老師',role:'社區大學講師',d:home,li:2,co:2,perk:'進修效果加倍'},
   {id:'elder',name:'李桑',role:'地方派系大老',d:other,li:0,co:8,perk:'派系動員：議員選舉 +8'},
   {id:'influencer',name:'小美',role:'百萬訂閱網紅',d:'大安',li:1,co:4,perk:'網路聲量每週 +1'},
-  {id:'reporter',name:'吳記者',role:'地方新聞記者',d:'中正',li:1,co:3,perk:'名聲每週 +0.3'}];
- return L.map(n=>({...n,rel:rel[n.id]||rnd(3,12)}));
+  {id:'reporter',name:'吳記者',role:'地方新聞記者',d:'中正',li:1,co:3,perk:'名聲每週 +0.3'}].map(n=>({...n,rel:rel[n.id]||rnd(3,12)}));
 }
-function makeLiOpp(){return[{name:'陳金水',party:'IND',str:50,inc:true,note:'現任里長，連任三屆'}]}
+const ostats=()=>({eloq:Math.round(rnd(20,60)),net:Math.round(rnd(20,60)),strat:Math.round(rnd(20,60))});
+function makeLiOpps(){return[
+ {name:'陳金水',party:'IND',str:46,inc:true,note:'現任里長，連任三屆',pers:'tough',rel:45,at:S.home,...ostats(),eloq:38,net:55},
+ {name:'蔡美珠',party:'IND',str:30,inc:false,note:'社區發展協會理事長',pers:'gentle',rel:55,at:S.home,...ostats()}]}
 function makeCouncilOpps(){
- const z=ZONES[zoneOf()],used=new Set(),out=[];
+ const z=ZONES[zoneOf()],used=new Set([S.name]),out=[];
  for(let i=0;i<z.seats+4;i++){
-  let nm;do{nm=pick(SUR)+pick(GIV)}while(used.has(nm)||nm===S.name);used.add(nm);
+  let nm;do{nm=pick(SUR)+pick(GIV)}while(used.has(nm));used.add(nm);
   const party=pick(['MX','MX','MX','XC','XC','XC','QL','IND']),inc=R()<.5;
-  out.push({name:nm,party,str:rnd(50,82)+(inc?6:0),inc,note:inc?'現任議員':'新人'});
+  out.push({name:nm,party,str:rnd(50,80)+(inc?6:0),inc,note:inc?'現任議員':'新人',pers:pick(['gentle','tough','tough','dirty']),rel:party===S.party&&S.party!=='IND'?60:rnd(35,55),at:pick(zoneDs()),...ostats()});
  }
  return out;
 }
-
 function newGame(name,bgId,home){
  const b=BGS.find(x=>x.id===bgId),e=elecWeek(2026);
- S={v:1,fx:true,name,bg:bgId,home,li:pick(LI),party:'IND',st:{...b.st},staMax:b.sta,sta:b.sta,money:b.money,fame:b.fame,integ:b.integ,online:b.online,record:0,
+ S={v:2,fx:true,name,bg:bgId,home,at:home,li:pick(LI),party:'IND',st:{...b.st},staMax:b.sta,sta:b.sta,money:b.money,fame:b.fame,integ:b.integ,online:b.online,record:0,
   week:0,office:'none',target:'li',ew:e.w,edate:e.s,reg:false,cp:0,debate:0,debated:false,dirty:0,
-  sup:Object.fromEntries(D.map(d=>[d.id,d.id===home?b.sup:rnd(1,4)])),npcs:makeNpcs(home,b.rel),opps:makeLiOpp(),log:[],over:null,wins:[]};
+  sup:Object.fromEntries(D.map(d=>[d.id,d.id===home?b.sup:rnd(1,4)])),npcs:makeNpcs(home,b.rel),opps:[],log:[],over:null,wins:[]};
+ S.opps=makeLiOpps();
  log(`${name}決定投入${S.edate}的${targetName()}選舉。距離投票還有 ${left()} 週。`);
  updatePoll();
 }
+function migrate(s){ // saves from the first prototype
+ if(s.v===1){s.v=2;s.at=s.at||s.home;s.opps.forEach(o=>Object.assign(o,{pers:o.pers||pick(['gentle','tough','dirty']),rel:o.rel??50,at:o.at||(s.target==='li'?s.home:pick(D.filter(d=>d.z===DM[s.home].z).map(d=>d.id))),...ostats()}))}
+ return s;
+}
 function log(t){S.log.unshift({w:S.week,t});S.log.length=Math.min(S.log.length,60)}
 
-// ---------- scoring ----------
-function endorse(kind){return S.npcs.filter(n=>n.rel>=60).reduce((a,n)=>a+(kind==='li'?n.li:n.co),0)}
+// ================= scoring =================
+const endorse=k=>S.npcs.filter(n=>n.rel>=60).reduce((a,n)=>a+(k==='li'?n.li:n.co),0);
 function zoneSup(){const ds=zoneDs().map(i=>DM[i]),p=ds.reduce((a,d)=>a+d.pop,0);return ds.reduce((a,d)=>a+S.sup[d.id]*d.pop,0)/p}
 function zoneLean(party){const ds=zoneDs().map(i=>DM[i]),p=ds.reduce((a,d)=>a+d.pop,0);return ds.reduce((a,d)=>a+d.l[party]*d.pop,0)/p}
 function myScore(){
- const ig=(S.integ-50)*.05;
- if(S.target==='li'){
-  const pb=S.party==='IND'?2:DM[S.home].l[S.party]*10;
-  return S.sup[S.home]*.6+endorse('li')+S.cp*.6+S.fame*.15+S.online*.05+S.debate+pb+ig;
- }
- const pb=S.party==='IND'?5:zoneLean(S.party)*30;
- return zoneSup()*.55+pb+endorse('co')+S.cp*.35+S.fame*.2+S.online*.1+Math.min(25,S.record*.6)+(S.office==='li'?4:0)+S.debate+ig;
+ const ig=(S.integ-50)*.05,al=live().filter(o=>o.ally).length*3;
+ if(S.target==='li')return S.sup[S.home]*.6+endorse('li')+S.cp*.6+S.fame*.15+S.online*.05+S.debate+(S.party==='IND'?2:DM[S.home].l[S.party]*10)+ig;
+ return zoneSup()*.55+(S.party==='IND'?5:zoneLean(S.party)*30)+endorse('co')+S.cp*.35+S.fame*.2+S.online*.1+Math.min(25,S.record*.6)+(S.office==='li'?4:0)+S.debate+ig+al;
 }
 function updatePoll(){
  const err=Math.max(2,9-S.st.strat/12);
- const c=[{name:S.name,party:S.party,me:true,sc:myScore()},...S.opps.map(o=>({name:o.name,party:o.party,sc:o.str}))];
+ const c=[{name:S.name,party:S.party,me:true,sc:myScore()},...live().map(o=>({name:o.name,party:o.party,sc:o.str}))];
  c.forEach(x=>x.sc=Math.max(1,x.sc*(1+rnd(-err,err)/100)));
  const t=c.reduce((a,x)=>a+x.sc,0);
- S.poll=c.map(x=>({name:x.name,party:x.party,me:!!x.me,p:x.sc/t*100})).sort((a,b)=>b.p-a.p);
- S.pollErr=err;
+ S.poll=c.map(x=>({name:x.name,party:x.party,me:!!x.me,p:x.sc/t*100})).sort((a,b)=>b.p-a.p);S.pollErr=err;
+}
+const pollOf=name=>(S.poll.find(x=>x.name===name)||{p:0}).p;
+
+// ================= dice =================
+const mod=v=>Math.floor(v/15);
+const TIERS={fumble:{n:'大凶',m:-.5,bad:1},fail:{n:'凶',m:.4,bad:1},ok:{n:'小吉',m:1},great:{n:'吉',m:1.4},crit:{n:'大吉',m:2}};
+function roll2(md=0){const a=1+Math.floor(R()*6),b=1+Math.floor(R()*6),t=a+b+md;
+ const tier=a+b===2?'fumble':a+b===12||t>=14?'crit':t>=10?'great':t>=7?'ok':'fail';return{a,b,md,t,tier,m:TIERS[tier].m}}
+function dieSvg(n){ // red one and four, like the dice in Taiwan
+ const P={1:[[50,50]],2:[[28,28],[72,72]],3:[[26,26],[50,50],[74,74]],4:[[30,30],[70,30],[30,70],[70,70]],5:[[27,27],[73,27],[50,50],[27,73],[73,73]],6:[[30,24],[70,24],[30,50],[70,50],[30,76],[70,76]]}[n]||[];
+ const red=n===1||n===4;
+ return `<svg class="die" viewBox="0 0 100 100"><rect x="5" y="5" width="90" height="90" rx="18" fill="#f8f1df" stroke="#2a211b" stroke-width="5"/>${n?P.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${n===1?15:9}" fill="${red?'#c0392b':'#2a211b'}"/>`).join(''):'<text x="50" y="66" text-anchor="middle" font-size="46" font-weight="900" fill="#b8a074">?</text>'}</svg>`}
+// show dice in #dz, tumble, then call done
+function tumble(sides,done){
+ const box=$('dz');if(!box)return done();
+ const paint=(final)=>{box.querySelectorAll('[data-s]').forEach(p=>{const s=sides[+p.dataset.s];p.innerHTML=dieSvg(final?s.r.a:1+Math.floor(R()*6))+dieSvg(final?s.r.b:1+Math.floor(R()*6))})};
+ if(reduce()){paint(true);return done()}
+ box.classList.add('rolling');let k=0;
+ const iv=setInterval(()=>{paint(false);if(++k>9){clearInterval(iv);box.classList.remove('rolling');paint(true);done()}},70);
+}
+const diceBox=sides=>`<div class="dice" id="dz">${sides.map((s,i)=>`${i?'<span class="vs">對</span>':''}<div class="side"><span>${esc(s.who)}</span><div class="pair" data-s="${i}">${dieSvg(0)+dieSvg(0)}</div><span class="note">${esc(s.lab)} +${s.md}</span></div>`).join('')}</div>`;
+const tierHtml=r=>`<span class="tier ${TIERS[r.tier].bad?'bad':''}">${TIERS[r.tier].n}</span>`;
+
+// opens a scene + dice panel; resolve(roll) returns the result text
+function rollModal({title,sc,c={},stat,dc=7,what,resolve}){
+ const md=mod(S.st[stat]);
+ if(S.fx===false){const r=roll2(md),m=resolve(r);log(m);commit();return toast(`${r.a}+${r.b}+${md}=${r.t}【${TIERS[r.tier].n}】${m}`)}
+ const html=`<div class="roll"><p>${esc(what||'擲兩顆骰子')}：2D6 ＋ ${STATN[stat]}加成 ${md}。${dc} 以上成功，10 以上吉，14 以上大吉。</p>${diceBox([{who:S.name,lab:STATN[stat],md}])}<div id="rres"></div></div>`;
+ modal(title,html,[{t:'擲骰！',keep:true,f(){
+  const btn=$('mb').querySelector('.ch');btn.remove();
+  const r=roll2(md);
+  tumble([{r}],()=>{const m=resolve(r);log(m);commit();
+   $('rres').innerHTML=`<div>${tierHtml(r)}<span class="sum">${r.a} ＋ ${r.b} ＋ ${md} ＝ ${r.t}</span></div>`;
+   finish(m)})}}],false,scene(sc,c));
+}
+// opposed roll: me vs opponent
+function duelModal({title,sc,c={},o,stat,bonus=0,what,resolve}){
+ const md=mod(S.st[stat])+bonus,om=mod(o[stat]);
+ const run=()=>{const a=roll2(md),b=roll2(om),win=a.t>b.t||(a.t===b.t&&a.tier==='crit');return{a,b,win,m:resolve(win,a,b)}};
+ if(S.fx===false){const x=run();log(x.m);commit();return toast(`${x.a.t} 對 ${x.b.t}：${x.m}`)}
+ modal(title,`<div class="roll"><p>${esc(what)}：雙方各擲 2D6 ＋ ${STATN[stat]}加成，點數高者勝。</p>${diceBox([{who:S.name,lab:STATN[stat]+(bonus?'＋關係':''),md},{who:o.name,lab:STATN[stat],md:om}])}<div id="rres"></div></div>`,
+  [{t:'擲骰對決！',keep:true,f(){$('mb').querySelector('.ch').remove();const x=run();
+   tumble([{r:x.a},{r:x.b}],()=>{log(x.m);commit();$('rres').innerHTML=`<div><span class="tier ${x.win?'':'bad'}">${x.win?'勝':'敗'}</span><span class="sum">${x.a.t} 對 ${x.b.t}</span></div>`;finish(x.m)})}}],false,scene(sc,{opp:o,...c}));
+}
+function finish(m){
+ const d=document.createElement('div');d.innerHTML=`<div class="result">${esc(m)}</div><div class="ch"><button>繼續</button></div>`;
+ $('mb').append(d);const b=d.querySelector('button');b.onclick=()=>{closeModal();runQueue()};b.focus();
 }
 
-// ---------- map ----------
-// Boundaries: g0v/twgeojson (twTown1982), simplified. Kinmen and Lienchiang are not drawn.
+// ================= map =================
 const MAP={"tw":{"W":400,"H":552,"c":{"雲林縣":{"d":"M154.5 240.4L158.1 239.3L166.6 239.1L169.9 241.3L178.4 243.9L183.9 243.7L197.1 246.2L199.4 251.3L199.4 254.3L197.1 255.0L196.9 258.3L198.2 262.7L195.5 270.4L196.2 272.9L197.8 271.0L198.9 271.3L198.8 273.4L200.2 274.4L203.5 274.3L204.6 272.8L207.9 272.7L210.4 274.3L209.5 275.4L210.7 276.5L211.2 280.8L205.0 279.8L202.4 280.8L201.6 279.5L198.5 280.4L198.3 277.1L194.9 277.5L193.9 278.6L187.8 278.7L181.4 276.5L177.4 271.8L177.3 270.6L168.3 271.1L166.2 273.1L163.9 272.5L162.1 271.7L159.8 272.7L158.8 274.4L156.9 274.8L155.9 276.7L152.2 277.2L151.9 279.5L148.0 280.5L147.9 282.0L145.5 282.3L145.7 283.9L143.7 285.0L143.0 287.1L141.6 286.6L140.5 284.7L138.5 285.4L139.3 289.5L138.1 290.8L135.7 291.4L132.6 290.3L129.8 290.5L124.4 288.8L125.1 287.0L123.5 284.1L124.3 267.7L126.9 262.6L129.2 259.7L130.3 260.0L127.9 258.7L128.5 254.2L129.7 250.9L132.1 250.9L128.1 250.6L129.7 244.1L128.4 243.9L132.3 240.2L134.2 240.3L136.4 236.4L147.4 240.4ZM111.7 293.8L109.8 295.7L106.9 295.6L106.5 298.5L103.6 298.4L103.0 296.4L114.9 288.2L116.3 288.8Z","p":[159.7,261.7]},"桃園市":{"d":"M291.7 32.5L291.6 33.7L294.5 35.8L297.8 36.5L302.2 40.9L305.9 40.9L309.3 44.0L308.6 46.5L310.6 48.2L307.5 49.4L309.1 51.5L304.2 55.1L298.5 54.7L297.6 56.0L298.5 56.7L298.2 59.5L296.4 61.2L297.5 62.4L300.0 62.8L296.7 64.8L298.0 65.9L297.1 67.4L300.3 68.6L300.9 72.5L302.0 74.0L299.4 76.2L302.2 76.4L304.8 77.8L307.8 76.4L311.1 77.7L314.2 81.5L314.4 84.2L316.2 84.9L312.2 89.5L316.2 98.6L319.7 100.1L320.6 103.7L317.6 103.8L315.8 106.2L316.4 107.4L312.9 114.5L310.7 115.0L309.3 116.9L307.0 117.7L303.4 115.1L302.8 112.7L303.8 110.5L301.8 108.3L302.0 104.9L300.0 104.3L299.8 102.8L296.8 99.8L294.1 100.1L295.2 96.3L293.9 94.6L295.3 90.7L288.3 86.4L288.4 85.1L286.4 83.9L285.8 82.0L282.6 83.5L281.9 81.4L280.5 82.3L279.9 80.7L275.5 79.0L275.9 78.3L272.1 76.3L273.7 73.9L272.9 70.5L267.9 70.6L265.9 69.7L266.0 67.8L263.4 68.5L258.7 66.2L258.6 61.5L255.5 60.0L252.8 60.9L251.0 60.0L250.5 61.0L247.9 61.1L251.8 55.5L251.5 53.4L253.4 50.2L257.3 44.9L262.3 42.9L263.4 41.5L267.6 39.3L275.5 37.6L281.2 33.9L288.3 31.8Z","p":[288.1,67]},"台東縣":{"d":"M259.8 423.0L255.1 425.8L253.3 428.6L251.4 438.3L247.8 441.5L246.3 444.8L242.2 459.4L234.6 479.1L234.7 493.2L230.4 495.9L229.2 494.1L226.4 493.7L222.8 490.6L220.5 491.5L219.1 485.7L217.3 485.0L217.4 483.3L220.1 481.8L218.4 477.4L215.8 477.0L215.1 475.2L212.3 473.8L214.2 470.4L214.4 467.8L217.7 467.1L219.0 465.8L217.1 460.7L213.5 459.2L213.4 455.9L215.3 454.0L211.7 443.2L213.1 441.0L212.6 438.2L213.9 436.2L213.7 434.7L218.5 426.7L219.3 423.9L218.7 421.6L221.8 422.2L225.7 421.0L227.7 417.7L232.9 417.7L234.5 414.4L234.3 409.8L235.8 408.0L235.8 404.4L234.0 402.5L230.7 401.7L229.7 400.2L230.8 395.1L229.3 394.3L229.4 391.9L226.7 391.4L224.8 387.7L225.5 386.4L223.8 382.7L223.7 378.6L229.5 371.0L229.6 367.5L232.3 366.7L232.6 365.3L230.7 362.7L233.2 358.1L233.7 354.6L233.5 350.4L231.8 348.0L234.6 346.5L235.1 344.0L237.1 342.4L236.3 340.8L237.6 334.1L240.9 333.0L245.7 327.2L248.0 327.3L255.7 324.1L258.3 325.8L261.7 335.0L269.0 336.5L270.5 340.0L272.9 340.2L275.9 338.6L278.1 339.8L281.3 347.5L281.2 349.2L284.0 350.0L285.1 351.7L286.6 351.2L289.3 354.0L288.9 355.6L290.1 356.6L291.8 355.2L296.4 354.7L298.1 347.9L296.7 345.9L297.6 343.7L299.2 343.8L302.4 336.5L303.5 331.0L305.6 329.0L305.6 324.0L307.4 320.9L308.8 320.4L312.2 314.5L309.9 313.8L308.9 310.2L311.7 305.0L315.7 301.1L319.6 301.6L320.7 303.2L322.9 302.6L320.3 308.8L318.0 321.9L315.1 323.4L313.2 326.4L310.9 335.1L311.8 335.9L308.4 339.0L308.5 342.5L309.9 345.7L308.7 348.7L309.0 351.4L310.4 352.7L308.3 353.5L306.8 355.8L303.8 356.9L301.2 361.4L299.5 369.1L298.2 369.9L295.8 376.4L292.2 379.9L289.4 386.6L284.7 393.5L280.4 394.1L278.2 396.3L277.6 399.7L279.6 405.1L276.9 406.5L275.4 411.6L268.8 417.3L261.0 421.5ZM323.6 429.0L322.3 430.1L319.5 428.9L319.8 426.9L318.2 423.9L324.9 423.8L325.0 426.1ZM324.9 521.7L325.4 519.8L333.5 519.1L334.4 523.0L332.9 524.5L333.8 526.4L338.3 529.5L337.3 532.2L333.9 532.3L331.4 528.8L329.1 528.9L324.6 523.6Z","p":[254.7,392.5]},"新北市":{"d":"M345.5 15.6L348.6 18.9L351.9 18.0L350.8 20.9L351.8 22.4L354.2 23.2L349.6 26.4L342.1 28.9L344.6 30.9L346.4 36.4L352.8 40.5L354.8 40.4L357.4 42.8L362.1 42.2L364.1 40.1L362.0 38.8L361.8 35.2L360.3 33.8L362.8 33.3L363.7 32.1L367.3 33.0L366.9 31.1L368.1 29.6L370.0 30.0L371.4 31.9L373.8 30.7L380.9 32.1L385.4 31.8L385.8 34.5L384.4 37.7L384.8 39.3L386.9 41.1L387.1 46.1L389.3 48.1L393.9 47.2L398.0 49.6L392.0 54.1L388.8 53.3L382.8 55.5L381.9 56.6L374.6 57.7L373.5 60.6L375.5 63.4L372.3 66.6L369.3 66.3L366.7 67.4L365.0 69.1L365.2 71.5L364.0 73.0L359.9 74.8L357.4 74.6L351.1 79.5L351.2 80.9L342.1 82.0L341.7 84.4L337.3 85.5L337.9 87.9L336.6 90.6L337.7 91.8L337.4 94.8L336.3 96.3L329.9 98.6L328.9 101.4L320.6 103.7L319.7 100.1L316.2 98.6L312.2 89.5L316.2 84.9L314.4 84.2L314.2 81.5L311.1 77.7L307.8 76.4L304.8 77.8L302.2 76.4L299.4 76.2L302.0 74.0L300.9 72.5L300.3 68.6L297.1 67.4L298.0 65.9L296.7 64.8L300.0 62.8L297.5 62.4L296.4 61.2L298.2 59.5L298.5 56.7L297.6 56.0L298.5 54.7L304.2 55.1L309.1 51.5L307.5 49.4L310.6 48.2L308.6 46.5L309.3 44.0L305.9 40.9L302.2 40.9L297.8 36.5L294.5 35.8L291.6 33.7L291.7 32.5L294.8 31.1L298.9 31.3L306.8 28.0L310.7 24.4L309.6 22.5L314.5 16.2L315.7 12.3L319.5 10.5L320.4 8.3L329.3 4.0L332.3 4.5L334.9 3.5L341.1 7.2L343.0 9.6L343.2 12.9ZM332.2 17.6L329.8 21.0L326.7 22.6L326.4 24.2L323.9 23.6L317.5 31.6L317.5 33.3L318.0 34.8L322.2 36.1L324.2 38.9L324.1 43.4L322.0 45.1L321.8 48.8L322.6 49.9L325.3 47.9L328.2 50.0L327.5 53.4L328.4 52.6L331.3 54.5L332.5 57.0L339.6 57.1L341.2 56.3L338.2 55.0L337.8 49.1L338.8 48.3L347.7 47.6L347.9 46.6L345.6 46.9L341.9 45.3L340.6 43.2L340.6 41.1L342.4 37.5L342.1 36.0L337.6 33.0L339.4 30.5L336.7 25.1L334.8 24.5L335.8 23.0L335.7 20.0Z","p":[336.8,51.7]},"台北市":{"d":"M324.2 38.9L322.2 36.1L318.0 34.8L317.5 31.6L323.9 23.6L326.4 24.2L326.7 22.6L329.8 21.0L332.2 17.6L335.7 20.0L335.8 23.0L334.8 24.5L336.7 25.1L339.4 30.5L337.6 33.0L342.1 36.0L342.4 37.5L340.6 41.1L340.6 43.2L341.9 45.3L345.6 46.9L347.9 46.6L347.7 47.6L338.8 48.3L337.8 49.1L338.2 55.0L341.2 56.3L337.8 57.7L334.5 56.7L332.5 57.0L331.3 54.5L328.4 52.6L327.5 53.4L328.2 50.0L325.3 47.9L322.6 49.9L321.8 48.8L322.0 45.1L324.1 43.4Z","p":[331.3,38]},"台南市":{"d":"M179.7 326.2L179.5 328.7L181.2 331.3L179.3 333.9L180.4 335.2L184.5 337.4L186.1 336.9L188.0 337.9L190.8 335.6L192.6 336.6L195.3 335.5L199.0 336.3L198.8 338.9L196.6 341.8L197.1 343.0L193.6 346.2L189.5 352.5L187.5 357.7L184.3 361.4L173.9 369.8L173.3 371.8L170.6 371.8L169.6 375.8L168.4 375.6L164.2 385.7L163.0 386.4L161.6 384.8L158.9 385.2L154.6 390.3L151.8 390.1L150.6 388.3L143.8 387.7L143.9 389.0L140.0 389.1L131.2 385.0L128.7 386.5L128.8 383.3L127.0 377.9L125.8 377.9L126.4 376.7L123.3 372.9L119.0 369.2L112.2 365.4L107.6 360.5L108.2 356.1L112.0 349.3L113.1 342.9L115.1 338.6L115.0 334.6L115.8 334.1L117.0 326.7L120.0 320.5L120.3 317.7L130.0 325.7L130.7 324.0L134.2 325.5L135.4 324.8L137.9 319.8L140.6 319.2L145.1 316.1L144.8 314.0L146.0 312.1L148.7 312.1L148.7 310.4L152.0 310.4L154.3 307.9L159.8 307.4L163.0 306.0L166.2 307.1L167.4 306.0L172.6 308.4L173.5 310.1L175.8 309.2L176.4 310.1L174.2 311.4L175.6 313.0L177.2 313.1L178.8 317.2L182.4 319.7L179.8 322.3Z","p":[150.8,348.2]},"台中市":{"d":"M208.6 154.7L215.3 159.6L221.5 161.2L225.5 165.2L236.7 164.7L238.5 163.3L237.7 158.1L240.6 156.8L248.8 158.9L250.7 158.6L255.0 164.1L257.6 163.8L258.1 162.1L261.9 159.8L262.7 160.9L266.0 158.7L267.8 158.8L270.7 154.1L274.6 153.9L275.4 152.0L277.9 150.6L278.9 148.2L280.4 148.0L281.7 150.9L283.9 150.3L286.0 144.0L288.2 143.0L294.8 142.4L296.6 140.9L298.1 142.1L298.1 147.9L299.6 149.2L303.5 149.3L304.8 152.7L314.3 150.3L316.3 153.2L313.9 156.0L313.8 160.0L312.2 162.2L309.5 162.3L309.1 164.3L305.9 166.9L306.5 170.8L301.8 172.6L300.4 175.9L298.5 174.7L293.9 173.9L291.2 174.9L289.0 172.3L287.7 172.5L284.9 176.5L282.3 175.0L280.6 176.2L278.9 175.9L276.7 177.7L274.6 175.6L273.7 177.2L271.8 177.5L269.9 180.2L265.5 180.0L262.4 183.5L258.7 185.5L252.9 186.2L249.9 191.3L246.4 193.1L242.6 191.3L238.2 194.6L234.7 193.1L234.0 196.2L232.6 195.7L231.2 193.1L229.0 193.0L228.5 191.9L226.2 192.9L224.8 196.7L224.9 200.4L221.7 201.5L220.1 205.4L216.3 210.4L212.7 212.1L210.6 210.4L206.8 211.0L202.8 209.6L199.4 206.9L197.8 207.7L194.9 207.0L194.9 200.8L193.0 195.4L183.8 193.5L181.3 191.6L177.1 181.2L174.4 180.2L174.8 178.8L171.8 177.7L175.5 169.1L176.2 169.5L177.7 166.4L176.2 164.5L178.0 164.9L180.6 161.5L182.7 162.7L185.7 153.8L194.3 141.1L197.0 143.2L198.4 146.1L199.7 146.6L204.8 152.9Z","p":[234.2,173.6]},"屏東縣":{"d":"M216.8 398.3L219.5 397.8L223.9 393.9L226.0 394.1L227.6 396.1L228.4 395.2L230.1 397.5L229.7 400.2L230.7 401.7L234.0 402.5L235.8 404.4L235.8 408.0L234.3 409.8L234.5 414.4L232.9 417.7L227.7 417.7L225.7 421.0L221.8 422.2L218.7 421.6L219.3 423.9L218.5 426.7L213.7 434.7L213.9 436.2L212.6 438.2L213.1 441.0L211.7 443.2L215.3 454.0L213.4 455.9L213.5 459.2L217.1 460.7L219.0 465.8L217.7 467.1L214.4 467.8L214.2 470.4L212.3 473.8L215.1 475.2L215.8 477.0L218.4 477.4L220.1 481.8L217.4 483.3L217.3 485.0L219.1 485.7L220.5 491.5L222.8 490.6L226.4 493.7L229.2 494.1L230.4 495.9L234.7 493.2L235.2 495.2L233.9 501.8L234.0 509.0L234.8 509.7L233.2 511.5L233.7 514.2L235.3 515.8L234.0 519.0L234.4 525.1L235.4 527.3L231.9 530.9L231.6 532.8L227.3 534.7L226.6 540.9L230.4 548.7L227.7 548.7L227.5 546.8L225.7 545.8L223.8 543.3L218.0 541.7L215.6 539.4L213.8 539.8L212.3 541.7L212.8 543.4L211.7 545.7L210.1 545.9L207.6 543.4L208.2 537.2L203.8 528.5L205.2 524.7L206.9 523.7L206.1 519.0L208.4 517.8L207.4 512.9L205.6 509.9L204.9 504.3L203.5 501.0L203.9 499.7L201.5 494.9L198.6 492.2L197.5 484.3L188.9 473.1L169.4 460.9L165.3 456.2L165.1 449.6L168.7 438.8L168.5 436.7L166.9 434.4L167.1 428.2L170.0 417.5L169.8 408.9L171.9 399.5L173.0 398.3L184.3 399.9L192.0 392.7L197.8 390.7L198.4 392.1L199.8 391.8L200.2 394.8L201.9 395.4L204.5 394.0L206.7 391.4L209.6 391.5L214.0 394.0ZM155.7 481.2L154.9 480.7L156.9 476.4L159.0 475.8L160.2 477.0Z","p":[202.6,455]},"南投縣":{"d":"M222.7 275.9L221.1 276.6L213.9 273.7L210.4 274.3L207.9 272.7L204.6 272.8L203.5 274.3L200.2 274.4L198.8 273.4L198.9 271.3L197.8 271.0L196.2 272.9L195.5 270.4L198.2 262.7L196.9 258.3L197.1 255.0L199.4 254.3L199.4 251.3L197.1 246.2L203.5 243.7L202.1 240.7L198.6 241.9L195.1 237.4L193.5 237.4L195.0 235.5L194.1 233.4L196.7 223.9L195.3 222.8L196.4 222.0L195.5 218.9L196.4 219.5L198.1 217.7L198.5 214.2L196.7 212.8L197.4 210.4L201.8 210.9L202.8 209.6L206.8 211.0L210.6 210.4L212.7 212.1L216.3 210.4L220.1 205.4L221.7 201.5L224.9 200.4L224.8 196.7L226.2 192.9L228.5 191.9L229.0 193.0L231.2 193.1L232.6 195.7L234.0 196.2L234.7 193.1L238.2 194.6L242.6 191.3L246.4 193.1L249.9 191.3L252.9 186.2L258.7 185.5L262.4 183.5L265.5 180.0L269.9 180.2L271.8 177.5L273.7 177.2L274.6 175.6L276.7 177.7L278.9 175.9L280.6 176.2L282.3 175.0L284.9 176.5L285.9 176.1L287.7 172.5L289.0 172.3L291.2 174.9L293.9 173.9L298.5 174.7L300.4 175.9L301.4 179.6L297.8 180.4L295.0 182.9L292.1 183.3L292.4 186.5L291.4 190.1L298.3 193.5L296.9 196.6L297.5 198.2L291.6 203.2L292.0 205.5L288.4 212.8L288.9 215.8L290.9 217.3L290.0 221.7L290.6 226.3L288.4 227.5L289.4 230.5L289.0 232.2L287.2 233.0L285.2 237.5L283.4 242.6L283.6 246.3L280.1 248.4L280.4 249.9L283.6 252.8L285.4 258.5L284.2 263.7L284.7 266.0L281.4 276.0L278.5 275.9L276.4 277.6L272.6 278.1L272.3 280.1L273.6 280.9L273.1 282.5L271.5 283.3L272.2 284.8L271.6 287.7L269.9 289.6L267.7 288.7L263.5 289.7L260.1 289.1L259.1 292.2L255.7 296.2L258.7 298.2L257.6 300.0L252.2 302.5L252.3 299.8L251.1 298.1L242.3 297.3L237.9 296.0L233.4 296.0L232.4 297.3L229.9 296.3L226.4 296.7L224.6 294.8L223.6 288.6L221.9 286.3L224.3 278.2Z","p":[247.4,237]},"苗栗縣":{"d":"M246.6 103.7L249.6 106.8L251.5 106.5L251.2 108.4L253.7 108.9L257.8 113.1L259.2 112.1L260.5 113.3L262.2 117.1L259.2 122.4L261.8 125.0L261.5 127.0L259.8 127.9L260.6 131.8L264.5 132.1L268.2 130.0L274.9 131.2L279.9 129.6L282.9 130.6L282.2 131.9L288.6 138.8L288.2 143.0L286.0 144.0L283.9 150.3L281.7 150.9L280.4 148.0L278.9 148.2L277.9 150.6L275.4 152.0L274.6 153.9L270.7 154.1L267.8 158.8L266.0 158.7L262.7 160.9L261.9 159.8L258.1 162.1L257.6 163.8L255.0 164.1L250.7 158.6L248.8 158.9L240.6 156.8L237.7 158.1L238.5 163.3L236.7 164.7L225.5 165.2L221.5 161.2L215.3 159.6L209.5 155.0L204.8 152.9L199.7 146.6L198.4 146.1L197.0 143.2L194.3 141.1L199.0 137.6L198.4 137.2L201.0 134.1L209.8 114.2L214.6 113.3L214.9 109.2L217.7 105.8L224.9 104.0L229.2 99.5L230.2 95.7L232.1 93.8L234.0 94.4L236.2 93.0L237.6 96.2L243.4 98.8L246.2 97.6Z","p":[238.7,134.3]},"基隆市":{"d":"M618.7 -72.9L618.1 -73.8L621.0 -75.8L621.1 -73.9ZM360.7 25.7L362.5 25.1L368.1 29.6L366.9 31.1L367.3 33.0L363.7 32.1L362.8 33.3L360.3 33.8L361.8 35.2L362.0 38.8L364.1 40.1L362.1 42.2L357.1 42.5L354.8 40.4L352.8 40.5L346.4 36.4L344.6 30.9L342.1 28.9L349.6 26.4L354.2 23.2L354.8 24.9L359.1 26.1Z","p":[355.4,32.6]},"高雄市":{"d":"M243.8 297.0L251.1 298.1L252.3 299.8L252.2 302.5L254.3 304.5L253.9 307.2L248.3 312.8L248.1 314.8L250.1 315.2L251.5 316.8L252.9 316.1L253.6 317.8L257.2 320.1L256.8 322.7L248.0 327.3L245.7 327.2L240.9 333.0L237.6 334.1L236.3 340.8L237.1 342.4L235.1 344.0L234.6 346.5L231.8 348.0L233.5 350.4L233.7 354.6L233.2 358.1L230.7 362.7L232.6 365.3L232.3 366.7L229.6 367.5L229.5 371.0L223.7 378.6L223.8 382.7L225.5 386.4L224.8 387.7L226.7 391.4L229.4 391.9L229.3 394.3L230.8 395.1L230.1 397.5L228.4 395.2L227.6 396.1L226.0 394.1L223.9 393.9L219.5 397.8L216.8 398.3L214.0 394.0L209.6 391.5L206.7 391.4L204.5 394.0L201.9 395.4L200.2 394.8L199.8 391.8L198.4 392.1L197.8 390.7L192.0 392.7L184.3 399.9L173.0 398.3L171.9 399.5L169.8 408.9L170.0 417.5L167.1 428.2L166.9 434.4L168.5 436.7L168.7 438.8L165.1 449.6L165.6 452.9L165.3 456.2L161.8 455.7L155.9 451.3L149.2 445.0L149.5 444.3L140.4 433.3L141.7 432.1L139.8 427.4L143.3 423.1L143.3 419.4L140.5 417.6L134.6 403.9L132.9 403.4L133.6 401.3L128.7 386.5L131.2 385.0L140.0 389.1L143.9 389.0L143.8 387.7L150.6 388.3L151.8 390.1L154.6 390.3L158.9 385.2L161.6 384.8L163.0 386.4L164.2 385.7L168.4 375.6L169.6 375.8L170.6 371.8L173.3 371.8L173.9 369.8L184.3 361.4L187.5 357.7L189.5 352.5L193.6 346.2L197.1 343.0L196.6 341.8L198.8 338.9L199.0 336.3L197.4 331.1L197.4 325.3L199.7 324.8L204.9 326.7L206.4 325.9L206.4 324.1L207.7 322.8L210.3 322.4L213.0 320.6L216.0 317.1L218.1 317.4L221.3 312.8L223.7 312.8L227.9 304.9L233.4 302.5L235.4 299.5L239.3 299.2Z","p":[194.3,372.3]},"宜蘭縣":{"d":"M372.8 96.8L373.2 103.6L376.1 112.5L378.5 125.8L377.9 127.0L373.8 128.3L373.5 131.9L375.1 132.5L375.2 134.2L367.6 142.6L365.8 151.9L363.3 158.1L363.8 161.4L354.9 159.4L350.9 157.2L349.4 157.7L347.2 155.4L345.4 155.7L342.9 152.5L341.2 153.5L341.2 156.4L338.9 159.0L338.4 161.3L332.4 160.1L331.9 158.8L326.7 156.8L323.3 157.4L316.3 153.2L314.3 150.3L304.8 152.7L303.5 149.3L299.6 149.2L298.1 147.9L298.1 142.1L296.6 140.9L300.9 134.1L302.5 133.8L304.6 131.9L304.9 130.1L306.4 130.0L309.1 126.9L308.1 122.7L310.6 119.9L309.3 116.9L310.7 115.0L312.9 114.5L316.4 107.4L315.8 106.2L317.6 103.8L322.4 103.8L325.2 102.0L328.9 101.4L329.9 98.6L336.3 96.3L337.7 91.8L336.6 90.6L337.9 87.9L337.3 85.5L341.7 84.4L342.1 82.0L351.2 80.9L351.1 79.5L357.4 74.6L359.9 74.8L364.0 73.0L365.2 71.5L365.0 69.1L366.7 67.4L369.3 66.3L372.3 66.6L375.5 63.4L373.5 60.6L374.6 57.7L381.9 56.6L382.8 55.5L388.8 53.3L392.0 54.1L386.2 56.3L384.7 59.1L380.2 62.4L380.2 64.5L374.1 70.6L372.1 75.2L370.3 87.2L370.7 91.6ZM391.8 77.5L388.4 77.3L389.4 75.4Z","p":[344.1,120.3]},"花蓮縣":{"d":"M343.1 207.5L345.2 210.5L339.5 217.8L339.9 222.5L338.0 234.2L334.3 243.5L334.2 250.3L330.7 258.0L331.3 260.2L328.0 271.6L327.4 279.6L325.2 283.5L324.0 289.3L324.5 293.4L325.5 294.8L323.9 297.4L322.9 302.6L320.7 303.2L319.6 301.6L315.7 301.1L311.7 305.0L308.9 310.2L309.9 313.8L312.2 314.5L308.8 320.4L307.4 320.9L305.6 324.0L305.6 329.0L303.5 331.0L302.4 336.5L299.2 343.8L297.6 343.7L296.7 345.9L298.1 347.9L296.4 354.7L291.8 355.2L290.1 356.6L288.9 355.6L289.3 354.0L286.6 351.2L285.1 351.7L284.0 350.0L281.2 349.2L281.3 347.5L278.1 339.8L275.9 338.6L272.9 340.2L270.5 340.0L269.0 336.5L261.7 335.0L258.3 325.8L255.7 324.1L254.2 324.6L256.8 322.7L257.2 320.1L253.6 317.8L252.9 316.1L251.5 316.8L250.1 315.2L248.1 314.8L248.3 312.8L253.9 307.2L254.3 304.5L252.2 302.5L257.6 300.0L258.7 298.2L255.7 296.2L259.1 292.2L260.1 289.1L263.5 289.7L267.7 288.7L269.9 289.6L271.6 287.7L272.2 284.8L271.5 283.3L273.1 282.5L273.6 280.9L272.3 280.1L272.6 278.1L276.4 277.6L278.5 275.9L281.4 276.0L284.7 266.0L284.2 263.7L285.4 258.5L283.6 252.8L280.4 249.9L280.1 248.4L283.6 246.3L283.4 242.6L285.2 237.5L287.2 233.0L289.0 232.2L289.4 230.5L288.4 227.5L290.6 226.3L290.0 221.7L290.9 217.3L288.9 215.8L288.4 212.8L292.0 205.5L291.6 203.2L297.5 198.2L296.9 196.6L298.3 193.5L291.4 190.1L292.4 186.5L292.1 183.3L295.0 182.9L297.8 180.4L301.4 179.6L300.4 175.9L301.8 172.6L306.5 170.8L305.9 166.9L309.1 164.3L309.5 162.3L312.2 162.2L313.8 160.0L313.9 156.0L316.3 153.2L323.3 157.4L326.7 156.8L331.9 158.8L332.4 160.1L338.4 161.3L338.9 159.0L341.2 156.4L341.2 153.5L342.9 152.5L345.4 155.7L347.2 155.4L349.4 157.7L350.9 157.2L354.9 159.4L363.8 161.4L359.9 167.4L359.3 170.1L355.5 172.8L353.8 175.6L349.2 178.4L347.0 182.3L348.0 188.0L346.5 191.9L343.0 194.7L340.9 198.3L340.6 202.0Z","p":[305.7,251.3]},"新竹縣":{"d":"M267.9 70.6L272.9 70.5L273.7 73.9L272.1 76.3L275.9 78.3L275.5 79.0L279.9 80.7L280.5 82.3L281.9 81.4L282.6 83.5L285.8 82.0L286.4 83.9L288.4 85.1L288.3 86.4L295.3 90.7L293.9 94.6L295.2 96.3L294.1 100.1L296.8 99.8L299.8 102.8L300.0 104.3L302.0 104.9L301.8 108.3L303.8 110.5L302.8 112.7L303.4 115.1L307.0 117.7L309.3 116.9L310.6 119.9L308.1 122.7L309.1 126.9L306.4 130.0L304.9 130.1L304.6 131.9L302.5 133.8L300.9 134.1L294.8 142.4L288.2 143.0L288.6 138.8L282.2 131.9L282.9 130.6L279.9 129.6L274.9 131.2L268.2 130.0L264.5 132.1L260.6 131.8L259.8 127.9L261.5 127.0L261.8 125.0L259.2 122.4L262.2 117.1L260.5 113.3L259.2 112.1L257.8 113.1L253.7 108.9L251.2 108.4L251.5 106.5L249.6 106.8L246.6 103.7L246.2 97.6L243.4 98.8L240.5 97.5L242.1 92.2L243.9 91.6L245.6 89.0L248.1 88.5L249.0 86.6L253.9 90.2L254.8 89.5L253.1 83.1L250.0 79.9L243.4 77.9L240.2 75.0L240.3 73.4L247.2 61.1L250.5 61.0L251.0 60.0L252.8 60.9L255.5 60.0L258.6 61.5L258.7 66.2L263.4 68.5L266.0 67.8L265.9 69.7Z","p":[274.1,102.6]},"新竹市":{"d":"M243.9 91.6L242.1 92.2L240.5 97.5L237.6 96.2L236.2 93.0L234.0 94.4L232.1 93.8L235.2 89.8L234.2 88.4L234.2 85.3L236.9 79.1L239.0 75.4L240.2 75.0L243.4 77.9L250.0 79.9L253.1 83.1L254.8 89.5L253.9 90.2L249.0 86.6L248.1 88.5L245.6 89.0Z","p":[242.4,85.6]},"嘉義縣":{"d":"M171.9 271.2L177.3 270.6L177.4 271.8L181.4 276.5L187.8 278.7L193.9 278.6L194.9 277.5L198.3 277.1L198.5 280.4L201.6 279.5L202.4 280.8L205.0 279.8L211.2 280.8L210.7 276.5L209.5 275.4L210.4 274.3L213.9 273.7L221.1 276.6L222.7 275.9L224.3 278.2L221.9 286.3L223.6 288.6L224.6 294.8L226.4 296.7L229.9 296.3L232.4 297.3L233.4 296.0L237.9 296.0L242.3 297.3L243.8 297.0L239.3 299.2L235.4 299.5L233.4 302.5L227.9 304.9L223.7 312.8L221.3 312.8L218.1 317.4L216.0 317.1L213.0 320.6L210.3 322.4L207.7 322.8L206.4 324.1L206.4 325.9L204.9 326.7L199.7 324.8L197.4 325.3L197.4 331.1L199.0 336.3L195.3 335.5L192.6 336.6L190.8 335.6L188.0 337.9L186.1 336.9L184.5 337.4L180.4 335.2L179.3 333.9L181.2 331.3L179.5 328.7L180.3 325.4L179.8 322.3L182.4 319.7L178.8 317.2L177.2 313.1L175.6 313.0L174.2 311.4L176.4 310.1L175.8 309.2L173.5 310.1L172.6 308.4L167.4 306.0L166.2 307.1L163.0 306.0L159.8 307.4L154.3 307.9L152.0 310.4L148.7 310.4L148.7 312.1L146.0 312.1L144.8 314.0L145.1 316.1L140.6 319.2L137.9 319.8L135.4 324.8L134.2 325.5L130.7 324.0L130.0 325.7L120.3 317.7L124.6 310.6L126.2 310.8L127.0 309.2L126.5 307.3L124.7 305.7L124.5 302.1L125.7 300.5L124.2 296.9L125.8 293.5L121.3 293.9L120.4 289.7L121.2 288.8L124.4 288.8L135.7 291.4L138.1 290.8L139.3 289.5L138.5 285.4L140.5 284.7L141.6 286.6L143.0 287.1L143.7 285.0L145.7 283.9L145.5 282.3L147.9 282.0L148.0 280.5L151.9 279.5L152.2 277.2L155.9 276.7L156.9 274.8L158.8 274.4L159.8 272.7L162.1 271.7L166.2 273.1L168.3 271.1ZM163.1 291.0L161.0 293.5L161.7 296.7L160.9 298.1L166.1 298.3L167.6 301.8L169.5 301.0L171.9 298.2L175.8 299.6L177.9 296.2L176.7 293.7L174.7 293.4L174.0 291.2L171.2 292.2L170.0 289.5L166.9 289.3L166.0 290.6Z","p":[179.2,300.2]},"嘉義市":{"d":"M163.1 291.0L166.0 290.6L166.9 289.3L170.0 289.5L171.2 292.2L174.0 291.2L174.7 293.4L176.7 293.7L177.9 296.2L175.8 299.6L171.9 298.2L169.5 301.0L167.6 301.8L166.1 298.3L160.9 298.1L161.7 296.7L161.0 293.5Z","p":[169,295.2]},"彰化縣":{"d":"M183.8 193.5L193.0 195.4L194.9 200.8L194.9 207.0L197.8 207.7L199.4 206.9L202.8 209.6L201.8 210.9L197.4 210.4L196.7 212.8L198.5 214.2L198.1 217.7L196.4 219.5L195.5 218.9L196.4 222.0L195.3 222.8L196.7 223.9L194.1 233.4L195.0 235.5L193.5 237.4L195.1 237.4L198.6 241.9L202.1 240.7L203.5 243.7L197.1 246.2L183.9 243.7L178.4 243.9L168.7 240.6L166.6 239.1L149.5 240.7L140.5 238.5L138.6 237.1L141.2 234.0L145.2 231.8L149.9 222.1L147.7 221.4L151.5 213.7L154.3 213.4L155.7 208.5L158.0 205.4L162.6 202.6L158.5 202.5L158.5 199.6L161.3 198.1L165.6 198.3L167.1 192.4L164.4 192.4L163.5 195.3L160.9 194.8L162.1 192.0L167.5 186.4L170.5 186.3L174.4 180.2L177.1 181.2L179.9 189.4Z","p":[174.1,218.5]},"澎湖縣":{"d":"M17.7 339.6L16.2 338.0L20.6 336.8L21.0 340.2L17.9 341.4ZM45.1 278.4L44.6 275.9L45.9 275.0L42.5 272.0L43.5 270.5L39.9 266.0L38.9 267.6L37.4 266.9L36.0 268.5L37.5 265.0L41.5 263.6L43.8 264.1L45.4 265.9L45.9 268.0L44.2 268.3L44.5 271.5L46.0 272.8L46.0 275.0L49.0 276.8L51.0 275.9L53.1 277.6L56.0 278.4L56.4 281.5L57.9 283.2L55.6 283.8L55.1 282.2L50.9 282.4L45.0 287.4L45.0 290.8L43.7 290.0L40.0 290.7L40.3 288.9L44.6 285.6L42.9 283.5L40.1 284.7L41.1 281.9L38.5 278.4L40.4 278.5L43.7 281.0L43.9 278.8ZM45.0 251.7L45.8 253.3L44.6 254.9L43.5 254.0ZM28.3 311.1L29.1 309.4L30.6 309.6L30.6 313.8L28.6 313.7ZM36.0 268.5L35.3 270.5L32.0 271.7L32.8 275.7L31.3 277.3L31.6 281.8L29.1 281.1L29.9 277.8L28.2 276.3L30.7 273.9L29.4 273.1L31.1 268.4L34.0 269.8Z","p":[46.3,278.3]}}},"tp":{"c":{"北投":{"d":"M289.8 0.0L338.8 47.4L312.7 69.2L294.3 152.9L260.6 208.9L210.4 233.3L168.4 353.8L113.1 359.1L105.5 312.3L39.4 318.3L5.7 300.5L0.0 278.7L126.5 117.9L176.1 130.5L181.8 98.8L242.8 67.9Z","p":[169.9,196.8]},"士林":{"d":"M270.8 376.2L233.3 378.2L183.7 424.3L132.8 423.0L93.4 369.0L10.8 342.0L0.6 311.7L5.7 300.5L39.4 318.3L105.5 312.3L113.1 359.1L168.4 353.8L210.4 233.3L260.6 208.9L294.3 152.9L312.7 69.2L338.8 47.4L359.1 48.1L360.4 106.1L341.9 137.7L378.8 148.3L404.2 223.4L431.6 255.7L396.6 307.1L374.4 307.7Z","p":[265.3,271.6]},"內湖":{"d":"M326.1 434.2L270.8 376.2L374.4 307.7L396.6 307.1L485.0 365.7L491.9 396.0L455.7 467.8L388.3 480.4L355.3 502.1L326.1 503.4Z","p":[387.5,401.1]},"中山":{"d":"M183.7 424.3L233.3 378.2L270.8 376.2L326.1 434.2L274.6 427.6L247.9 459.3L246.0 528.5L214.8 527.1L170.3 517.3Z","p":[229.8,449.2]},"大同":{"d":"M132.8 423.0L183.7 424.3L170.3 517.3L146.8 517.9L130.3 513.3Z","p":[154.5,468.4]},"松山":{"d":"M246.0 528.5L247.9 459.3L274.6 427.6L326.1 434.2L326.1 503.4L355.3 502.1L351.5 515.3L286.7 527.8Z","p":[290,482.1]},"南港":{"d":"M455.7 467.8L456.4 510.7L480.5 551.5L554.2 583.8L600.0 576.6L594.9 597.6L526.9 597.0L474.2 616.8L420.8 611.5L401.1 626.6L345.1 628.0L384.5 575.2L351.5 515.3L355.3 502.1L388.3 480.4Z","p":[437.1,557.6]},"萬華":{"d":"M146.8 517.9L131.6 576.6L155.1 602.9L101.7 643.1L85.2 620.7L89.0 547.6L130.3 513.3Z","p":[115.3,579.3]},"中正":{"d":"M146.8 517.9L170.3 517.3L214.8 527.1L214.2 564.7L182.4 582.5L226.9 637.2L211.7 644.4L155.1 602.9L131.6 576.6Z","p":[177.1,569.9]},"信義":{"d":"M286.7 527.8L351.5 515.3L384.5 575.2L345.1 628.0L310.2 646.4L271.4 594.4Z","p":[324.7,576.4]},"大安":{"d":"M214.8 527.1L246.0 528.5L286.7 527.8L271.4 594.4L310.2 646.4L226.9 637.2L182.4 582.5L214.2 564.7Z","p":[245.6,586.5]},"文山":{"d":"M345.1 628.0L401.1 626.6L414.4 703.1L409.3 745.9L467.2 770.9L436.0 787.4L399.8 798.6L335.6 778.2L296.8 785.4L272.7 734.7L216.1 697.1L198.3 713.6L206.6 686.6L211.7 644.4L226.9 637.2L310.2 646.4Z","p":[331.8,707.4]}},"W":600,"H":799}};
 let view='tp',busy=false,heroXY=null,bubT;
+const vest=()=>PARTIES[S.party].vest;
 const spot=d=>{const p=MAP.tp.c[d].p;return[p[0],p[1]+62]};
 const HERO=()=>`<g id="hero"><g class="hf"><ellipse cx="0" cy="2" rx="13" ry="4" fill="#0004"/><g class="hb">
- <rect class="leg l1" x="-6" y="-14" width="5" height="15" rx="2" fill="#2b2b3a"/><rect class="leg l2" x="1" y="-14" width="5" height="15" rx="2" fill="#2b2b3a"/>
- <path d="M-10 -14 q0 -18 10 -18 q10 0 10 18z" fill="${vest()}" stroke="#0003"/><path d="M-9 -29 L9 -15 L6 -14 L-9 -25z" fill="#f5c400"/>
- <circle cx="0" cy="-39" r="9" fill="#f2c7a8"/><path d="M-9 -40 q0 -11 9 -11 q10 0 9 11 q-3 -5 -9 -5 q-6 0 -9 5z" fill="#2a1d18"/>
- <circle cx="-3" cy="-38" r="1.3" fill="#2a1d18"/><circle cx="3.5" cy="-38" r="1.3" fill="#2a1d18"/></g></g>
- <g id="bub" opacity="0"><rect x="-46" y="-86" width="92" height="30" rx="10" fill="#fff" stroke="#c8161d" stroke-width="2"/><path d="M-6 -57 l6 9 l6 -9z" fill="#fff"/><text id="bubt" x="0" y="-65" text-anchor="middle" font-size="16" style="stroke:none;fill:#c8161d"></text></g></g>`;
+ <rect class="leg l1" x="-6" y="-14" width="5" height="15" rx="2" fill="#2b2b3a" stroke="#2a211b"/><rect class="leg l2" x="1" y="-14" width="5" height="15" rx="2" fill="#2b2b3a" stroke="#2a211b"/>
+ <path d="M-10 -14 q0 -18 10 -18 q10 0 10 18z" fill="${vest()}" stroke="#2a211b" stroke-width="1.5"/><path d="M-9 -29 L9 -15 L6 -14 L-9 -25z" fill="#d6a23a"/>
+ <circle cx="0" cy="-39" r="9" fill="#f2d3b4" stroke="#2a211b" stroke-width="1.5"/><path d="M-9 -40 q0 -11 9 -11 q10 0 9 11 q-3 -5 -9 -5 q-6 0 -9 5z" fill="#2a1d18"/>
+ <path d="M-5 -38 h3 M2.5 -38 h3" stroke="#2a1d18" stroke-width="1.4"/></g></g>
+ <g id="bub" opacity="0"><rect x="-50" y="-86" width="100" height="30" rx="4" fill="#f6eedb" stroke="#2a211b" stroke-width="2"/><path d="M-6 -57 l6 9 l6 -9z" fill="#f6eedb"/><text id="bubt" x="0" y="-65" text-anchor="middle" font-size="16" style="stroke:none;fill:#b83a2a"></text></g></g>`;
 function drawMap(){
  const svg=$('map');
  $('vTp').setAttribute('aria-pressed',view==='tp');$('vTw').setAttribute('aria-pressed',view==='tw');
@@ -388,33 +454,37 @@ function drawMap(){
  if(view==='tw'){
   svg.setAttribute('viewBox',`-20 0 ${MAP.tw.W+40} ${MAP.tw.H}`);
   const tp=MAP.tw.c['台北市'].p;
-  svg.innerHTML=Object.entries(MAP.tw.c).map(([n,c])=>`<path class="cty ${n==='台北市'?'on':''}" d="${c.d}" data-c="${n}"><title>${n}${n==='台北市'?'：點擊進入':'：後續章節開放'}</title></path>`).join('')
+  svg.innerHTML=Object.entries(MAP.tw.c).map(([n,c])=>`<path class="cty ${n==='台北市'?'on':''}" d="${c.d}"><title>${n}${n==='台北市'?'：點擊進入':'：後續章節開放'}</title></path>`).join('')
    +Object.entries(MAP.tw.c).filter(([n])=>!['台北市','新北市','嘉義市','新竹市','基隆市'].includes(n)).map(([n,c])=>`<text x="${c.p[0]}" y="${c.p[1]}" font-size="10" text-anchor="middle" style="fill:var(--mute)">${n}</text>`).join('')
-   +`<path d="M${tp[0]} ${tp[1]} L${tp[0]+34} ${tp[1]+42}" stroke="var(--red)" stroke-width="2"/><circle cx="${tp[0]}" cy="${tp[1]}" r="3" fill="var(--gold)"/><g transform="translate(${tp[0]+34} ${tp[1]+62}) scale(.5)">${HERO()}</g><text x="${tp[0]+46}" y="${tp[1]+50}" font-size="13">你在台北市</text>`;
+   +`<path d="M${tp[0]} ${tp[1]} L${tp[0]+34} ${tp[1]+42}" stroke="#b83a2a" stroke-width="2"/><circle cx="${tp[0]}" cy="${tp[1]}" r="3" fill="#d6a23a"/><g transform="translate(${tp[0]+34} ${tp[1]+62}) scale(.5)">${HERO()}</g><text x="${tp[0]+46}" y="${tp[1]+50}" font-size="13">你在台北市</text>`;
   svg.querySelector('.cty.on').onclick=()=>{view='tp';drawMap()};
   return;
  }
  svg.setAttribute('viewBox',`0 0 ${MAP.tp.W} ${MAP.tp.H}`);
- const zd=S.target==='council'?zoneDs():[S.home];
- const tot={},cnt={};S.npcs.forEach(n=>tot[n.d]=(tot[n.d]||0)+1);
- const pins=S.npcs.map(n=>{const k=cnt[n.d]=(cnt[n.d]||0)+1,p=MAP.tp.c[n.d].p,o=[(k-1-(tot[n.d]-1)/2)*23,-32];
-  return `<g class="pin" data-n="${n.id}" transform="translate(${p[0]+o[0]} ${p[1]+o[1]})"><title>${n.name}（${n.role}）關係 ${Math.round(n.rel)}：點擊前往拜訪</title><circle r="11" fill="${n.rel>=60?'#c8161d':'#6b5f5c'}"/><text y="4" text-anchor="middle">${n.name[0]}</text></g>`}).join('');
- svg.innerHTML=D.map(d=>`<path class="dist ${zd.includes(d.id)?'zone':''} ${sel===d.id?'here':''}" d="${MAP.tp.c[d.id].d}" data-d="${d.id}" style="fill:color-mix(in srgb,var(--red) ${Math.round(S.sup[d.id]*.85)}%,var(--tile))"><title>${d.id}區 支持度 ${Math.round(S.sup[d.id])}：點擊前往</title></path>`).join('')
+ const zd=raceDs(),tot={},cnt={};
+ S.npcs.forEach(n=>tot[n.d]=(tot[n.d]||0)+1);
+ const pins=S.npcs.map(n=>{const k=cnt[n.d]=(cnt[n.d]||0)+1,p=MAP.tp.c[n.d].p,ox=(k-1-(tot[n.d]-1)/2)*23;
+  return `<g class="pin" data-n="${n.id}" transform="translate(${p[0]+ox} ${p[1]-32})"><title>${n.name}（${n.role}）關係 ${Math.round(n.rel)}：點擊前往拜訪</title><circle r="11" fill="${n.rel>=60?'#b83a2a':'#6e6052'}"/><text y="4" text-anchor="middle">${n.name[0]}</text></g>`}).join('');
+ const oc={};
+ const opins=live().map(o=>{const k=oc[o.at]=(oc[o.at]||0)+1,p=MAP.tp.c[o.at].p,ox=(k%2?-1:1)*(30+Math.floor((k-1)/2)*22);
+  return `<g class="pin" data-o="${esc(o.name)}" transform="translate(${p[0]+ox} ${p[1]+44})"><title>對手 ${esc(o.name)}（${PARTIES[o.party].n}）：點擊查看</title><rect x="-10" y="-10" width="20" height="20" rx="3" fill="${PARTIES[o.party].c}"/>${o.ally?'<circle cx="9" cy="-9" r="5" fill="#d6a23a"/>':''}<text y="4" text-anchor="middle" ${o.party==='QL'?'style="fill:#fff"':''}>${esc(o.name[0])}</text></g>`}).join('');
+ svg.innerHTML=D.map(d=>`<path class="dist ${zd.includes(d.id)?'zone':''} ${sel===d.id?'here':''}" d="${MAP.tp.c[d.id].d}" data-d="${d.id}" style="fill:color-mix(in srgb,#b83a2a ${Math.round(S.sup[d.id]*.8)}%,var(--tile))"><title>${d.id}區 支持度 ${Math.round(S.sup[d.id])}：點擊前往</title></path>`).join('')
   +D.map(d=>{const p=MAP.tp.c[d.id].p;return `<text x="${p[0]}" y="${p[1]-4}" font-size="17" text-anchor="middle">${d.id}${d.id===S.home?'·家':''}</text><text x="${p[0]}" y="${p[1]+14}" font-size="13" text-anchor="middle">支持 ${Math.round(S.sup[d.id])}</text>`}).join('')
-  +pins+HERO();
+  +pins+opins+HERO();
  if(!heroXY)heroXY=spot(sel);
  placeHero();
  svg.querySelectorAll('.dist').forEach(p=>p.onclick=()=>walkTo(p.dataset.d));
- svg.querySelectorAll('.pin').forEach(p=>p.onclick=()=>{const n=npc(p.dataset.n);walkTo(n.d,()=>visitNpc(n))});
+ svg.querySelectorAll('.pin[data-n]').forEach(p=>p.onclick=()=>{const n=npc(p.dataset.n);walkTo(n.d,()=>visitNpc(n))});
+ svg.querySelectorAll('.pin[data-o]').forEach(p=>p.onclick=()=>oppCard(S.opps.find(o=>o.name===p.dataset.o)));
 }
 function placeHero(face){const h=$('hero');if(!h)return;h.setAttribute('transform',`translate(${heroXY[0]} ${heroXY[1]})`);if(face)h.querySelector('.hf').setAttribute('transform',`scale(${face} 1)`)}
-function say(t){const b=$('bub');if(!b)return;$('bubt').textContent=t;b.setAttribute('opacity','1');clearTimeout(bubT);bubT=setTimeout(()=>$('bub')&&$('bub').setAttribute('opacity','0'),1600)}
+function say(t){const b=$('bub');if(!b||!t)return;$('bubt').textContent=t;b.setAttribute('opacity','1');clearTimeout(bubT);bubT=setTimeout(()=>$('bub')&&$('bub').setAttribute('opacity','0'),1600)}
 function walkTo(d,cb){
  if(busy||!S||S.over)return;
  if(view!=='tp'){view='tp';drawMap()}
  const from=heroXY||spot(sel),to=spot(d),dist=Math.hypot(to[0]-from[0],to[1]-from[1]);
  const arrive=()=>{busy=false;heroXY=to;sel=d;S.at=d;$('hero')?.classList.remove('walking');commit();cb&&cb()};
- if(dist<1||matchMedia('(prefers-reduced-motion: reduce)').matches){heroXY=to;return arrive()}
+ if(dist<1||reduce()){heroXY=to;return arrive()}
  busy=true;$('hero').classList.add('walking');placeHero(to[0]<from[0]?-1:1);
  const dur=Math.min(1400,Math.max(350,dist*3.2)),t0=performance.now();
  const step=now=>{const p=Math.min(1,(now-t0)/dur),e=p<.5?2*p*p:1-(-2*p+2)**2/2;
@@ -422,142 +492,161 @@ function walkTo(d,cb){
   if(p<1)requestAnimationFrame(step);else arrive()};
  requestAnimationFrame(step);
 }
-const ASC={walk:'walk',feast:'feast',social:'phone',work:'work',rest:'rest',reg:'reg',truck:'truck',board:'board',rally:'rally',service:'service',build:'build'};
-const SAY={walk:'拜託拜託！',feast:'恭喜恭喜！',social:'大家好～',work:'加班中…',train:'學習中',rest:'Zzz…',reg:'登記完成！',truck:'凍蒜！',board:'請支持！',rally:'凍蒜！凍蒜！',service:'來幫忙了',build:'爭取預算！'};
 
-// ---------- scenes ----------
-// Every scene is a 480×240 SVG drawn from a few shared parts.
-const SKIN=['#f2c7a8','#e8b48f','#d9a07a','#f5d0b5'],HAIR=['#2a1d18','#3b2a20','#1a1a1a','#bdbdbd'],SHIRT=['#4a7bd0','#d65a8a','#e0a03a','#6aa86a','#8a6cc8','#e2e2e2','#d24b3e','#3aa0a8'];
-const vest=()=>PARTIES[S.party].vest;
-let gid=0;function sky(a,b){const id=`scg${++gid}`;return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="480" height="240" fill="url(#${id})"/>`}
-const DAY=()=>sky('#7cc8ee','#dff3fb'),NIGHT=()=>sky('#141a45','#5a2c5e'),GREY=()=>sky('#4b5560','#8a949c');
+// ================= scenes (ukiyo-e) =================
+const SKIN=['#f2d3b4','#e8c09a','#dcab84','#f5dcc2'],HAIR=['#2a1d18','#3b2a20','#1a1a1a','#b9b2a6'],SHIRT=['#2e4a6b','#b8473a','#c9963a','#6f8f6a','#7a4a6a','#e8dcc0','#a0522d','#3e7a7a'];
+let gid=0;
+function sky(a,b){const id=`sk${++gid}`;return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset=".55" stop-color="${b}"/></linearGradient></defs><rect class="nk" width="480" height="240" fill="url(#${id})"/>`}
+const DAY=()=>sky('#4f7393','#efe2c4'),NIGHT=()=>sky('#141c33','#33415f'),GREY=()=>sky('#3e4650','#8d8f88'),ROOM=c=>`<rect class="nk" width="480" height="240" fill="${c}"/>`;
+const kasumi=(x,y,w,c='#e7c08a')=>`<path class="nk" d="M${x} ${y} h${w} a11 11 0 0 1 0 22 h-${w} a11 11 0 0 1 0 -22z" fill="${c}" opacity=".92"/>`;
 function ppl(x,y,o={}){
  const s=o.s||1,sh=o.shirt||SHIRT[0],sk=o.skin||SKIN[0],hr=o.hair||HAIR[0],pa=o.pants||'#2b2b3a';
- const arm={down:'M-12 -40 l-4 19 M12 -40 l4 19',up:'M-12 -40 l-4 19 M12 -40 l10 -17',both:'M-12 -40 l-10 -17 M12 -40 l10 -17',shake:'M-12 -40 l-4 19 M12 -40 l15 8',hold:'M-12 -40 l8 14 M12 -40 l-8 14'}[o.arm||'down'];
- const v=o.vest?`<path d="M-12 -20 q0 -26 12 -26 q12 0 12 26z" fill="${o.vest}"/><path d="M-6 -46 h12 l-6 10z" fill="#fff"/><path d="M-11 -42 L11 -23 L9 -20 L-11 -37z" fill="#f5c400"/>`:'';
- return `<g class="${o.cls||''}" style="${o.st||''}" transform="translate(${x} ${y}) scale(${o.flip?-s:s} ${s})"><ellipse cy="1" rx="14" ry="3.5" fill="#0003"/>
+ const arm={down:'M-12 -40 l-4 19 M12 -40 l4 19',up:'M-12 -40 l-4 19 M12 -40 l10 -17',both:'M-12 -40 l-10 -17 M12 -40 l10 -17',shake:'M-12 -40 l-4 19 M12 -40 l15 8',hold:'M-12 -40 l8 14 M12 -40 l-8 14',point:'M-12 -40 l-4 19 M12 -40 l20 -4'}[o.arm||'down'];
+ const v=o.vest?`<path d="M-12 -20 q0 -26 12 -26 q12 0 12 26z" fill="${o.vest}"/><path d="M-6 -46 h12 l-6 10z" fill="#f6eedb"/><path d="M-11 -42 L11 -23 L9 -20 L-11 -37z" fill="#d6a23a"/>`:'';
+ return `<g class="${o.cls||''}" transform="translate(${x} ${y}) scale(${o.flip?-s:s} ${s})"><ellipse class="nk" cy="1" rx="14" ry="3.5" fill="#0003"/>
  <rect x="-7" y="-22" width="6" height="22" rx="2" fill="${pa}"/><rect x="1" y="-22" width="6" height="22" rx="2" fill="${pa}"/>
  <path d="M-12 -20 q0 -26 12 -26 q12 0 12 26z" fill="${sh}"/>${v}<path d="${arm}" stroke="${o.vest||sh}" stroke-width="6" stroke-linecap="round" fill="none"/>
  <circle cy="-56" r="10" fill="${sk}"/><path d="M-10 -57 q0 -12 10 -12 q11 0 10 12 q-3 -5 -10 -5 q-7 0 -10 5z" fill="${hr}"/>
- <circle cx="-3.5" cy="-55" r="1.3" fill="#2a1d18"/><circle cx="3.5" cy="-55" r="1.3" fill="#2a1d18"/><path d="M-3 -50 q3 2.5 6 0" stroke="#a0453a" stroke-width="1.3" fill="none"/>${o.extra||''}</g>`;
+ <path d="M-6 -55 q2.5 -1.5 4 0 M2 -55 q2.5 -1.5 4 0" stroke="#2a1d18" stroke-width="1.3" fill="none"/><path d="M-2.5 -50 q2.5 1.5 5 0" stroke="#8a3a2a" stroke-width="1.3" fill="none"/>${o.mad?'<path d="M-7 -60 l5 2 M7 -60 l-5 2" stroke="#2a1d18" stroke-width="1.6"/>':''}${o.extra||''}</g>`;
 }
-const me=(x,y,o={})=>ppl(x,y,{...o,shirt:'#fff',vest:vest()});
+const me=(x,y,o={})=>ppl(x,y,{...o,shirt:'#f6eedb',vest:vest()});
+const them=(op,x,y,o={})=>ppl(x,y,{shirt:'#f6eedb',vest:PARTIES[op?.party||'IND'].vest,flip:1,hair:'#3b2a20',...o});
 const anyone=(i,x,y,o={})=>ppl(x,y,{shirt:SHIRT[i%SHIRT.length],skin:SKIN[i%4],hair:HAIR[(i*3)%4],...o});
 function crowd(n,x0,x1,y,flags){let h='';for(let i=0;i<n;i++){const x=x0+(x1-x0)*i/(n-1)+(i%2?6:-6),yy=y+(i%3)*7,c=SHIRT[(i*5)%SHIRT.length];
- h+=`<g class="bob" style="animation-delay:${(i%5)*.12}s">${flags&&i%3===0?`<line x1="${x+8}" y1="${yy-8}" x2="${x+12}" y2="${yy-58}" stroke="#555" stroke-width="2"/><path class="wav" d="M${x+12} ${yy-58} h26 v16 h-26z" fill="${flags}"/>`:''}<path d="M${x-14} ${yy+30} q0 -24 14 -24 q14 0 14 24z" fill="${c}"/><circle cx="${x}" cy="${yy-12}" r="10" fill="${SKIN[i%4]}"/><path d="M${x-10} ${yy-13} q0 -11 10 -11 q10 0 10 11 q-4 -4 -10 -4 q-6 0 -10 4z" fill="${HAIR[i%3]}"/></g>`}return h}
-const bubble=(x,y,t,c='#c8161d')=>`<g><rect x="${x-t.length*8-10}" y="${y-16}" width="${t.length*16+20}" height="30" rx="12" fill="#fff" stroke="${c}" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="16" font-weight="700" fill="${c}">${t}</text></g>`;
-const town=(c='#c9d7e0')=>[[0,60,70],[64,40,95],[108,70,60],[180,50,110],[234,80,75],[318,45,100],[366,60,65],[430,60,90]].map(([x,w,h])=>`<rect x="${x}" y="${180-h}" width="${w}" height="${h}" fill="${c}"/>${[...Array(Math.floor(h/24))].map((_,j)=>`<rect x="${x+8}" y="${190-h+j*24}" width="${w-16}" height="8" fill="#fff6"/>`).join('')}`).join('');
-const ground=(c='#cfc5bb',y=196)=>`<rect y="${y}" width="480" height="${240-y}" fill="${c}"/>`;
-const awn=(x,w,c)=>`<rect x="${x}" y="116" width="${w}" height="70" fill="#8a5a3a"/><path d="M${x-6} 100 h${w+12} l-6 22 h-${w}z" fill="${c}"/>${[...Array(Math.floor(w/20))].map((_,i)=>`<rect x="${x+i*20}" y="100" width="10" height="22" fill="#fff8"/>`).join('')}<rect x="${x}" y="160" width="${w}" height="12" fill="#d8b48a"/>${[...Array(Math.floor(w/14))].map((_,i)=>`<circle cx="${x+8+i*14}" cy="156" r="6" fill="${['#f08a24','#5cae3a','#e2382f'][i%3]}"/>`).join('')}`;
+ h+=`<g class="bob" style="animation-delay:${(i%5)*.12}s">${flags&&i%3===0?`<line x1="${x+8}" y1="${yy-8}" x2="${x+12}" y2="${yy-58}" stroke="#2a211b" stroke-width="2"/><path class="wav" d="M${x+12} ${yy-58} h26 v16 h-26z" fill="${flags}"/>`:''}<path d="M${x-14} ${yy+30} q0 -24 14 -24 q14 0 14 24z" fill="${c}"/><circle cx="${x}" cy="${yy-12}" r="10" fill="${SKIN[i%4]}"/><path d="M${x-10} ${yy-13} q0 -11 10 -11 q10 0 10 11 q-4 -4 -10 -4 q-6 0 -10 4z" fill="${HAIR[i%3]}"/></g>`}return h}
+const bubble=(x,y,t,c='#b83a2a')=>`<g><rect x="${x-t.length*8-10}" y="${y-16}" width="${t.length*16+20}" height="30" rx="3" fill="#f6eedb"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="16" font-weight="900" fill="${c}">${t}</text></g>`;
+const town=(c='#c9b896')=>[[0,60,70],[64,40,95],[108,70,60],[180,50,110],[234,80,75],[318,45,100],[366,60,65],[430,60,90]].map(([x,w,h])=>`<rect x="${x}" y="${180-h}" width="${w}" height="${h}" fill="${c}"/>${[...Array(Math.floor(h/24))].map((_,j)=>`<rect class="nk" x="${x+8}" y="${190-h+j*24}" width="${w-16}" height="7" fill="#2a211b33"/>`).join('')}`).join('');
+const ground=(c='#cdbb98',y=196)=>`<rect y="${y}" width="480" height="${240-y}" fill="${c}"/>`;
+const awn=(x,w,c)=>`<rect x="${x}" y="116" width="${w}" height="70" fill="#8a5a3a"/><path d="M${x-6} 100 h${w+12} l-6 22 h-${w}z" fill="${c}"/>${[...Array(Math.floor(w/20))].map((_,i)=>`<rect class="nk" x="${x+i*20}" y="101" width="10" height="20" fill="#f6eedb88"/>`).join('')}<rect x="${x}" y="160" width="${w}" height="12" fill="#d8b48a"/>${[...Array(Math.floor(w/14))].map((_,i)=>`<circle cx="${x+8+i*14}" cy="156" r="6" fill="${['#d9822b','#6f8f3a','#b8473a'][i%3]}"/>`).join('')}`;
+const wavesRow=(y,c='#2e4a6b')=>[...Array(9)].map((_,i)=>`<path d="M${i*60-10} ${y} q30 -26 60 0" fill="${c}"/><path d="M${i*60+4} ${y} q16 -14 32 0" fill="none" stroke="#f6eedb" stroke-width="2"/>`).join('');
 function emblem(p,r=14){
  const P=PARTIES[p];
- if(p==='MX')return `<circle r="${r}" fill="${P.c}"/><circle r="${r*.72}" fill="none" stroke="#fff" stroke-width="${r*.12}"/><path d="M0 ${r*.42} C${-r*.75} ${-r*.05} ${-r*.35} ${-r*.6} 0 ${-r*.22} C${r*.35} ${-r*.6} ${r*.75} ${-r*.05} 0 ${r*.42}z" fill="#fff"/>`;
- if(p==='XC')return `<circle r="${r}" fill="${P.c}"/>${[-.35,0,.35].map(k=>`<path d="M${-r*.62} ${r*k} q${r*.31} ${-r*.28} ${r*.62} 0 t${r*.62} 0" stroke="#fff" stroke-width="${r*.13}" fill="none" stroke-linecap="round"/>`).join('')}`;
+ if(p==='MX')return `<circle r="${r}" fill="${P.c}" stroke="#2a211b" stroke-width="${r*.08}"/><circle r="${r*.72}" fill="none" stroke="#fff" stroke-width="${r*.12}"/><path d="M0 ${r*.42} C${-r*.75} ${-r*.05} ${-r*.35} ${-r*.6} 0 ${-r*.22} C${r*.35} ${-r*.6} ${r*.75} ${-r*.05} 0 ${r*.42}z" fill="#fff"/>`;
+ if(p==='XC')return `<circle r="${r}" fill="${P.c}" stroke="#2a211b" stroke-width="${r*.08}"/>${[-.35,0,.35].map(k=>`<path d="M${-r*.62} ${r*k} q${r*.31} ${-r*.28} ${r*.62} 0 t${r*.62} 0" stroke="#fff" stroke-width="${r*.13}" fill="none" stroke-linecap="round"/>`).join('')}`;
  if(p==='QL')return `<circle r="${r}" fill="#fff" stroke="${P.c}" stroke-width="${r*.16}"/><path d="M0 ${-r*.62} C${r*.5} ${-r*.05} ${r*.42} ${r*.5} 0 ${r*.5} C${-r*.42} ${r*.5} ${-r*.5} ${-r*.05} 0 ${-r*.62}z" fill="${P.c}"/>`;
- return `<circle r="${r}" fill="${P.c}"/><text y="${r*.36}" text-anchor="middle" font-size="${r}" font-weight="700" fill="#fff">無</text>`;
+ return `<circle r="${r}" fill="${P.c}" stroke="#2a211b" stroke-width="${r*.08}"/><text y="${r*.36}" text-anchor="middle" font-size="${r}" font-weight="700" fill="#fff">無</text>`;
 }
-const emb=(p,r=10)=>`<svg class="emb" viewBox="${-r} ${-r} ${2*r} ${2*r}" width="${2*r}" height="${2*r}" aria-hidden="true">${emblem(p,r)}</svg>`;
+const emb=(p,r=8)=>`<svg class="emb" viewBox="${-r-1} ${-r-1} ${2*r+2} ${2*r+2}" width="${2*r}" height="${2*r}" aria-hidden="true">${emblem(p,r)}</svg>`;
 const SCN={
- walk:c=>DAY()+town()+awn(14,150,'#d8322f')+awn(316,150,'#2f7fd8')+ground()+`<rect x="160" y="22" width="160" height="34" rx="6" fill="#c8161d"/><text x="240" y="46" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">${c.d}區傳統市場</text>`
-  +anyone(3,70,210,{s:.8})+anyone(5,410,212,{s:.85,flip:1})+me(214,222,{arm:'shake'})+anyone(1,262,222,{arm:'shake',flip:1,hair:'#c9c9c9',shirt:'#d65a8a'})+bubble(214,82,'拜託拜託！'),
- feast:c=>NIGHT()+`<path d="M0 30 h480 v34 q-20 12 -40 0 q-20 12 -40 0 q-20 12 -40 0 q-20 12 -40 0 q-20 12 -40 0 q-20 12 -40 0 q-20 12 -40 0 q-20 12 -40 0 q-20 12 -40 0 q-20 12 -40 0 q-20 12 -40 0 q-20 12 -40 0z" fill="#d42a2a"/>`
-  +[...Array(16)].map((_,i)=>`<circle cx="${15+i*30}" cy="${74+(i%2)*4}" r="4" fill="#ffd34d"/>`).join('')+`<text x="240" y="56" text-anchor="middle" font-size="26" font-weight="900" fill="#ffd34d">囍</text>`+ground('#5a3a3a',190)
-  +[[90,'#c8161d'],[390,'#c8161d']].map(([x])=>crowd(5,x-60,x+60,160)+`<ellipse cx="${x}" cy="200" rx="78" ry="18" fill="#c8161d"/><ellipse cx="${x}" cy="196" rx="70" ry="13" fill="#e04848"/><circle cx="${x}" cy="194" r="10" fill="#f0d29a"/>`).join('')
-  +me(240,226,{arm:'up',extra:'<rect x="19" y="-66" width="7" height="10" fill="#f5c400" stroke="#fff"/>'})+bubble(240,96,'乾杯！恭喜！'),
- funeral:()=>sky('#e9eef2','#fafafa')+`<path d="M40 40 h400 l20 30 h-440z" fill="#3a5a8a"/><rect x="40" y="70" width="400" height="10" fill="#fff"/>`+ground('#d9d9d9')
-  +[70,130,350,410].map(x=>`<line x1="${x}" y1="200" x2="${x}" y2="130" stroke="#6a5a4a" stroke-width="3"/><circle cx="${x}" cy="112" r="24" fill="#fff" stroke="#e8d36a" stroke-width="5"/><circle cx="${x}" cy="112" r="8" fill="#e8d36a"/>`).join('')
-  +`<rect x="200" y="96" width="80" height="60" fill="#333"/><rect x="208" y="104" width="64" height="44" fill="#d9d9d9"/>`+me(240,226,{arm:'hold'}),
- visit:c=>`<rect width="480" height="240" fill="#f1e2c6"/><rect y="186" width="480" height="54" fill="#a8744a"/><rect x="40" y="36" width="110" height="80" fill="#9fd0ea" stroke="#fff" stroke-width="6"/><rect x="330" y="40" width="90" height="60" fill="#c8a060" stroke="#7a5a30" stroke-width="5"/><text x="375" y="76" text-anchor="middle" font-size="17" font-weight="900" fill="#7a2a1a">${{temple:'福',shop:'和氣生財',teacher:'有教無類'}[c.npc?.id]||'家和萬事興'}</text>`
-  +`<rect x="290" y="150" width="150" height="46" rx="10" fill="#7a3a2a"/><rect x="280" y="130" width="170" height="26" rx="10" fill="#8f4a36"/>`+anyone(4,364,196,{s:1.05,hair:'#9a9a9a',shirt:'#5a6a7a',flip:1})
-  +`<rect x="200" y="176" width="70" height="10" fill="#6a3a22"/><rect x="226" y="168" width="10" height="8" fill="#fff"/><rect x="242" y="168" width="10" height="8" fill="#fff"/>`
-  +me(150,226,{arm:'hold',extra:'<rect x="-9" y="-36" width="18" height="14" fill="#c8161d"/><rect x="-2" y="-36" width="4" height="14" fill="#f5c400"/>'})+bubble(364,70,'坐、坐，喝茶！','#7a3a2a'),
- phone:c=>sky('#ffd7e2','#ffeef3')+`<rect x="160" y="12" width="160" height="220" rx="22" fill="#111"/><rect x="168" y="28" width="144" height="190" rx="10" fill="#7cc8ee"/>`+me(240,250,{s:2.1,arm:'up'})+`<rect x="176" y="36" width="44" height="18" rx="4" fill="#e0262c"/><text x="198" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">LIVE</text><text x="304" y="50" text-anchor="end" font-size="12" font-weight="700" fill="#fff">${Math.round(300+S.online*80)} 人</text>`
-  +[0,1,2,3].map(i=>`<path class="fl" style="animation-delay:${i*.6}s" d="M${285+i*7} ${200} c-6 -8 -16 -2 -10 6 l10 10 l10 -10 c6 -8 -4 -14 -10 -6z" fill="${['#ff4d6d','#ffb703','#ff4d6d','#8ecae6'][i]}"/>`).join('')
-  +bubble(90,70,'加油！','#d65a8a')+bubble(96,130,'凍蒜！！','#d65a8a')+bubble(395,96,'支持你','#d65a8a')+bubble(392,160,'+1','#d65a8a'),
- work:()=>`<rect width="480" height="240" fill="#e6e9ee"/><rect x="300" y="24" width="150" height="100" fill="#9fd0ea" stroke="#fff" stroke-width="6"/>`
-  +`<circle cx="80" cy="60" r="26" fill="#fff" stroke="#555" stroke-width="4"/><path d="M80 60 v-16 M80 60 h12" stroke="#555" stroke-width="3"/>`+me(220,206,{arm:'hold'})+`<rect x="120" y="170" width="260" height="16" fill="#8a5a3a"/><rect x="130" y="186" width="12" height="54" fill="#6a4228"/><rect x="358" y="186" width="12" height="54" fill="#6a4228"/>`
-  +`<path d="M180 168 l12 -40 h62 l-8 40z" fill="#444"/><rect x="176" y="166" width="90" height="5" fill="#666"/>`+[0,1,2,3,4].map(i=>`<ellipse cx="320" cy="${164-i*6}" rx="18" ry="5" fill="#f5c400" stroke="#b38e00"/>`).join('')+bubble(240,40,'賺選舉經費！','#555'),
- train:c=>`<rect width="480" height="240" fill="#efe6d8"/><rect x="60" y="20" width="360" height="110" fill="#2f5a3e" stroke="#8a6a3a" stroke-width="8"/><text x="240" y="70" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">${c.label||'進修'}</text><text x="240" y="104" text-anchor="middle" font-size="16" fill="#dfe">知識就是選票</text>`
-  +anyone(6,420,200,{arm:'up',flip:1,shirt:'#5a6a7a'})+crowd(6,60,360,196)+me(210,240,{arm:'up'}),
- rest:()=>NIGHT()+`<circle cx="400" cy="56" r="26" fill="#fff4c2"/><circle cx="388" cy="50" r="24" fill="#1d2252"/><rect x="0" y="150" width="480" height="90" fill="#3a2f4a"/>`
-  +`<rect x="100" y="140" width="290" height="60" rx="8" fill="#8a5a3a"/><rect x="110" y="126" width="270" height="36" rx="14" fill="#f3f0ff"/><rect x="190" y="122" width="190" height="42" rx="14" fill="${vest()}"/><circle cx="160" cy="128" r="16" fill="#f2c7a8"/><path d="M144 126 q0 -14 16 -14 q16 0 16 14z" fill="#2a1d18"/>`
-  +[0,1,2].map(i=>`<text class="fl" style="animation-delay:${i*.8}s" x="${190+i*16}" y="${100-i*14}" font-size="${18+i*6}" font-weight="900" fill="#fff">Z</text>`).join(''),
- party:c=>DAY()+ground('#d8d0c4',190)+`<rect x="90" y="50" width="300" height="140" fill="#f4f1ea"/><path d="M80 50 h320 l-20 -26 h-280z" fill="#e2ddd2"/>${[110,170,290,350].map(x=>`<rect x="${x}" y="70" width="18" height="120" fill="#fff" stroke="#ddd"/>`).join('')}`
-  +`<rect x="196" y="58" width="88" height="88" fill="${PARTIES[S.party].c}"/><g transform="translate(240 96)">${emblem(S.party,30)}</g><text x="240" y="46" text-anchor="middle" font-size="16" font-weight="900" fill="#333">${PARTIES[S.party].n}黨部</text>`
-  +me(200,232,{arm:'shake'})+ppl(280,232,{arm:'shake',flip:1,shirt:'#333',hair:'#999'}),
- reg:()=>`<rect width="480" height="240" fill="#e8eef2"/><rect x="120" y="20" width="240" height="40" rx="6" fill="#1d3f6a"/><text x="240" y="48" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">候選人登記處</text>`
-  +ppl(330,190,{shirt:'#dfe6ee',hair:'#333'})+`<rect x="250" y="150" width="200" height="90" fill="#8fa3b5"/><rect x="250" y="146" width="200" height="8" fill="#5f7385"/>`+me(170,230,{arm:'shake',extra:'<rect x="16" y="-48" width="16" height="20" fill="#fff" stroke="#aaa"/>'})+bubble(170,92,'我要參選！','#1d3f6a'),
- truck:c=>DAY()+town()+ground('#9a9a9a',200)+`<rect y="196" width="480" height="6" fill="#fff"/>`
-  +`<g transform="translate(100 120)"><ellipse cx="160" cy="94" rx="170" ry="8" fill="#0003"/><rect x="0" y="20" width="230" height="66" rx="5" fill="#fff"/><rect x="0" y="20" width="230" height="14" fill="${PARTIES[S.party].c}"/><text x="115" y="72" text-anchor="middle" font-size="30" font-weight="900" fill="#c8161d">凍蒜！</text><path d="M230 34 h50 l34 26 v26 h-84z" fill="#f2f2f2"/><path d="M240 40 h38 l22 20 h-60z" fill="#4a6f8a"/><circle cx="50" cy="88" r="14" fill="#222"/><circle cx="264" cy="88" r="14" fill="#222"/></g>`
-  +me(170,140,{arm:'up',s:.9})+`<path d="M196 92 l20 -10 v26z" fill="#555"/>`+[0,1,2].map(i=>`<path class="wave" style="animation-delay:${i*.25}s" d="M${224+i*14} 80 q10 15 0 30" stroke="#c8161d" stroke-width="3" fill="none"/>`).join('')
+ walk:c=>DAY()+town()+awn(14,150,'#b8473a')+awn(316,150,'#2e4a6b')+ground()+`<rect x="160" y="52" width="160" height="34" fill="#b83a2a"/><text x="240" y="76" text-anchor="middle" font-size="20" font-weight="900" fill="#f6eedb">${c.d}區傳統市場</text>`
+  +anyone(3,70,210,{s:.8})+anyone(5,410,212,{s:.85,flip:1})+me(214,222,{arm:'shake'})+anyone(1,262,222,{arm:'shake',flip:1,hair:'#c9c9c9',shirt:'#7a4a6a'})+bubble(214,110,'拜託拜託！'),
+ feast:()=>NIGHT()+`<path d="M0 30 h480 v34${' q-20 12 -40 0'.repeat(12)}z" fill="#b83a2a"/>`
+  +[...Array(16)].map((_,i)=>`<circle cx="${15+i*30}" cy="${74+(i%2)*4}" r="4" fill="#e9c46a"/>`).join('')+`<text x="240" y="56" text-anchor="middle" font-size="26" font-weight="900" fill="#e9c46a">囍</text>`+ground('#4a3530',190)
+  +[90,390].map(x=>crowd(5,x-60,x+60,160)+`<ellipse cx="${x}" cy="200" rx="78" ry="18" fill="#b83a2a"/><ellipse cx="${x}" cy="196" rx="70" ry="13" fill="#c9574a"/><circle cx="${x}" cy="194" r="10" fill="#e9d29a"/>`).join('')
+  +me(240,226,{arm:'up',extra:'<rect x="19" y="-66" width="7" height="10" fill="#d6a23a"/>'})+bubble(240,100,'乾杯！恭喜！'),
+ funeral:()=>sky('#c9cfd2','#efeae0')+`<path d="M40 54 h400 l20 30 h-440z" fill="#2e4a6b"/><rect x="40" y="84" width="400" height="10" fill="#f6eedb"/>`+ground('#cfcac0')
+  +[70,130,350,410].map(x=>`<line x1="${x}" y1="200" x2="${x}" y2="130" stroke="#6a5a4a" stroke-width="3"/><circle cx="${x}" cy="114" r="22" fill="#f6eedb"/><circle cx="${x}" cy="114" r="8" fill="#d6a23a"/>`).join('')
+  +`<rect x="200" y="104" width="80" height="58" fill="#2a211b"/><rect x="208" y="112" width="64" height="42" fill="#cfcac0"/>`+me(240,226,{arm:'hold'}),
+ visit:c=>ROOM('#e9d6b0')+`<rect y="186" width="480" height="54" fill="#9a6a42"/><rect x="40" y="44" width="110" height="80" fill="#b9cfd4"/><path class="nk" d="M40 110 q30 -30 55 -10 q25 -30 55 0 v14 h-110z" fill="#6f8fa6"/><rect x="330" y="44" width="90" height="60" fill="#c8a060"/><text x="375" y="80" text-anchor="middle" font-size="17" font-weight="900" fill="#7a2a1a">${{temple:'福',shop:'和氣生財',teacher:'有教無類'}[c.npc?.id]||'家和萬事興'}</text>`
+  +`<rect x="290" y="150" width="150" height="46" rx="6" fill="#6a3a2a"/><rect x="280" y="130" width="170" height="26" rx="6" fill="#7f4a36"/>`+anyone(4,364,196,{s:1.05,hair:'#9a9a9a',shirt:'#3e5a6a',flip:1})
+  +`<rect x="200" y="176" width="70" height="10" fill="#5a3a22"/><rect x="226" y="168" width="10" height="8" fill="#f6eedb"/><rect x="242" y="168" width="10" height="8" fill="#f6eedb"/>`
+  +me(150,226,{arm:'hold',extra:'<rect x="-9" y="-36" width="18" height="14" fill="#b83a2a"/><rect x="-2" y="-36" width="4" height="14" fill="#d6a23a"/>'})+bubble(364,80,'坐、坐，喝茶！','#6a3a2a'),
+ phone:c=>sky('#c97a7a','#efe2c4')+wavesRow(240,'#2e4a6b')+`<rect x="160" y="12" width="160" height="220" rx="18" fill="#2a211b"/><rect x="168" y="28" width="144" height="190" rx="8" fill="#b9cfd4"/>`+me(240,250,{s:2.1,arm:'up'})
+  +`<rect x="176" y="36" width="44" height="18" rx="2" fill="#b83a2a"/><text x="198" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">LIVE</text><text x="304" y="50" text-anchor="end" font-size="12" font-weight="700" fill="#2a211b">${Math.round(300+S.online*80)} 人</text>`
+  +[0,1,2,3].map(i=>`<path class="fl" style="animation-delay:${i*.6}s" d="M${285+i*7} 200 c-6 -8 -16 -2 -10 6 l10 10 l10 -10 c6 -8 -4 -14 -10 -6z" fill="${['#b83a2a','#d6a23a','#b83a2a','#2e4a6b'][i]}"/>`).join('')
+  +bubble(90,80,c.troll?'下去吧':'加油！','#7a4a6a')+bubble(96,140,c.troll?'作秀咖':'凍蒜！！','#7a4a6a')+bubble(395,100,c.troll?'呵呵':'支持你','#7a4a6a'),
+ work:()=>ROOM('#ddd3bf')+`<rect x="300" y="24" width="150" height="100" fill="#b9cfd4"/>`+`<circle cx="80" cy="62" r="26" fill="#f6eedb"/><path d="M80 62 v-16 M80 62 h12" stroke="#2a211b" stroke-width="3"/>`
+  +me(220,206,{arm:'hold'})+`<rect x="120" y="170" width="260" height="16" fill="#8a5a3a"/><rect x="130" y="186" width="12" height="54" fill="#6a4228"/><rect x="358" y="186" width="12" height="54" fill="#6a4228"/>`
+  +`<path d="M180 168 l12 -40 h62 l-8 40z" fill="#3a3a3a"/>`+[0,1,2,3,4].map(i=>`<ellipse cx="320" cy="${164-i*6}" rx="18" ry="5" fill="#d6a23a"/>`).join('')+bubble(240,40,'賺選舉經費！','#2a211b'),
+ train:c=>ROOM('#e6dac0')+`<rect x="60" y="30" width="360" height="104" fill="#2f4a3e"/><rect x="54" y="24" width="372" height="116" fill="none" stroke="#8a6a3a" stroke-width="6"/><text x="240" y="78" text-anchor="middle" font-size="28" font-weight="900" fill="#f6eedb">${esc(c.label||'進修')}</text><text x="240" y="110" text-anchor="middle" font-size="16" fill="#cfe0cf">知識就是選票</text>`
+  +anyone(6,420,200,{arm:'point',flip:1,shirt:'#3e5a6a'})+crowd(6,60,360,196)+me(210,240,{arm:'up'}),
+ rest:()=>NIGHT()+`<circle cx="400" cy="56" r="26" fill="#f6e7b0"/><circle cx="388" cy="50" r="24" fill="#1a2440" class="nk"/><rect x="0" y="150" width="480" height="90" fill="#3a2f4a"/>`
+  +`<rect x="100" y="140" width="290" height="60" rx="6" fill="#8a5a3a"/><rect x="110" y="126" width="270" height="36" rx="10" fill="#efe2c4"/><rect x="190" y="122" width="190" height="42" rx="10" fill="${vest()}"/><circle cx="160" cy="128" r="16" fill="#f2d3b4"/><path d="M144 126 q0 -14 16 -14 q16 0 16 14z" fill="#2a1d18"/>`
+  +[0,1,2].map(i=>`<text class="fl" style="animation-delay:${i*.8}s" x="${190+i*16}" y="${100-i*14}" font-size="${18+i*6}" font-weight="900" fill="#f6eedb">Z</text>`).join(''),
+ party:()=>DAY()+ground('#d1c3a6',190)+`<rect x="90" y="56" width="300" height="134" fill="#efe6d2"/><path d="M80 56 h320 l-20 -26 h-280z" fill="#d8ccb0"/>${[110,170,290,350].map(x=>`<rect x="${x}" y="74" width="18" height="116" fill="#f6eedb"/>`).join('')}`
+  +`<rect x="196" y="64" width="88" height="84" fill="${PARTIES[S.party].c}"/><g transform="translate(240 104)">${emblem(S.party,30)}</g><text x="240" y="50" text-anchor="middle" font-size="16" font-weight="900" fill="#2a211b">${PARTIES[S.party].n}黨部</text>`
+  +me(200,232,{arm:'shake'})+ppl(280,232,{arm:'shake',flip:1,shirt:'#2a2a2a',hair:'#999'}),
+ reg:()=>ROOM('#e0e3dc')+`<rect x="120" y="22" width="240" height="40" fill="#1f3a5f"/><text x="240" y="50" text-anchor="middle" font-size="22" font-weight="900" fill="#f6eedb">候選人登記處</text>`
+  +ppl(330,190,{shirt:'#d0d6d0',hair:'#333'})+`<rect x="250" y="150" width="200" height="90" fill="#8a9a9a"/>`+me(170,230,{arm:'shake',extra:'<rect x="16" y="-48" width="16" height="20" fill="#f6eedb"/>'})+bubble(170,100,'我要參選！','#1f3a5f'),
+ truck:()=>DAY()+town()+ground('#8d8a80',200)
+  +`<g transform="translate(100 120)"><ellipse class="nk" cx="160" cy="94" rx="170" ry="8" fill="#0003"/><rect x="0" y="20" width="230" height="66" rx="3" fill="#f6eedb"/><rect x="0" y="20" width="230" height="14" fill="${PARTIES[S.party].c}"/><text x="115" y="72" text-anchor="middle" font-size="30" font-weight="900" fill="#b83a2a">凍蒜！</text><path d="M230 34 h50 l34 26 v26 h-84z" fill="#e6ddc8"/><path d="M240 40 h38 l22 20 h-60z" fill="#6f8fa6"/><circle cx="50" cy="88" r="14" fill="#2a211b"/><circle cx="264" cy="88" r="14" fill="#2a211b"/></g>`
+  +me(170,140,{arm:'up',s:.9})+`<path d="M196 92 l20 -10 v26z" fill="#555"/>`+[0,1,2].map(i=>`<path class="wave" style="animation-delay:${i*.25}s" d="M${224+i*14} 80 q10 15 0 30" stroke="#b83a2a" stroke-width="3" fill="none"/>`).join('')
   +anyone(2,40,226,{arm:'up',s:.8})+anyone(7,440,226,{arm:'up',s:.8,flip:1}),
- board:c=>DAY()+ground('#8a8a8a',204)+`<rect x="236" y="170" width="10" height="40" fill="#555"/><rect x="60" y="20" width="360" height="156" fill="#fff" stroke="#333" stroke-width="5"/><rect x="60" y="20" width="360" height="30" fill="${PARTIES[S.party].c}"/>`
-  +`<text x="240" y="42" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">${S.target==='li'?'里長候選人':'台北市議員候選人'}</text><g transform="translate(110 46)">${me(40,140,{s:1.7,arm:'up'}).replace('<ellipse cy="1" rx="14" ry="3.5" fill="#0003"/>','')}</g>`
-  +`<text x="320" y="110" text-anchor="middle" font-size="40" font-weight="900" fill="#c8161d">${esc(S.name)}</text><text x="320" y="150" text-anchor="middle" font-size="22" font-weight="900" fill="#222">拜託支持！</text><g transform="translate(396 72)">${emblem(S.party,14)}</g>`,
- rally:c=>NIGHT()+[[120,'#fff3'],[360,'#fff3']].map(([x,f])=>`<path d="M${x} 0 L${x-90} 180 h180z" fill="${f}"/>`).join('')+`<rect x="60" y="24" width="360" height="40" fill="#c8161d"/><text x="240" y="53" text-anchor="middle" font-size="24" font-weight="900" fill="#ffd34d">${esc(S.name)} 凍蒜！</text>`
-  +`<rect x="40" y="140" width="400" height="20" fill="#333"/>`+me(240,140,{arm:'up'})+`<rect x="226" y="110" width="28" height="30" fill="#5a3a2a"/>`+crowd(14,10,470,190,PARTIES[S.party].c),
- service:()=>DAY()+town('#d6e2c8')+ground()+`<line x1="330" y1="200" x2="330" y2="50" stroke="#555" stroke-width="6"/><path d="M330 50 q0 -14 26 -14" stroke="#555" stroke-width="6" fill="none"/><ellipse cx="358" cy="42" rx="14" ry="6" fill="#ffe680"/>`
-  +`<path d="M300 200 L346 70 M316 200 L360 74" stroke="#c99a3a" stroke-width="4"/>${[0,1,2,3,4].map(i=>`<line x1="${305+i*9}" y1="${186-i*26}" x2="${320+i*9}" y2="${188-i*26}" stroke="#c99a3a" stroke-width="3"/>`).join('')}`
-  +me(180,226,{arm:'shake'})+anyone(4,226,226,{flip:1,arm:'shake',hair:'#bbb'})+anyone(1,110,226,{s:.85})+bubble(200,80,'交給我！'),
- build:c=>DAY()+ground('#cfcac0',196)+`<rect x="100" y="60" width="280" height="136" fill="#eae4d6"/><path d="M90 60 h300 l-150 -40z" fill="#c9bfa8"/>${[0,1,2,3,4,5].map(i=>`<rect x="${120+i*44}" y="80" width="18" height="116" fill="#fff"/>`).join('')}<text x="240" y="54" text-anchor="middle" font-size="16" font-weight="900" fill="#333">台北市政府</text>`
-  +me(200,232,{arm:'hold',extra:'<rect x="-10" y="-40" width="20" height="16" fill="#fff" stroke="#999"/>'})+ppl(280,232,{shirt:'#333',flip:1,arm:'shake',hair:'#888'})+bubble(200,120,'預算拜託！'),
- typhoon:()=>GREY()+town('#7a8590')+ground('#4a7aa0',192)+[...Array(30)].map((_,i)=>`<line class="rain" style="animation-delay:${(i%6)*.08}s" x1="${(i*37)%480}" y1="${(i*53)%200}" x2="${(i*37)%480-8}" y2="${(i*53)%200+22}" stroke="#dde" stroke-width="2"/>`).join('')
-  +`<path d="M60 190 q-6 -60 30 -110" stroke="#4a3a2a" stroke-width="8" fill="none"/><ellipse cx="110" cy="80" rx="42" ry="22" fill="#3a6a3a"/>`+ppl(260,226,{shirt:'#f5c400',hair:'#f5c400',arm:'hold'})+bubble(260,120,'注意安全！','#1d3f6a'),
- temple:()=>DAY()+`<path d="M60 90 Q240 40 420 90 L440 70 Q240 18 40 70z" fill="#c8161d"/><rect x="90" y="90" width="300" height="100" fill="#e0462e"/><rect x="200" y="110" width="80" height="80" fill="#6a1a10"/><text x="240" y="84" text-anchor="middle" font-size="18" font-weight="900" fill="#ffd34d">福德宮</text>`+ground('#d6c8a8',190)
-  +`<rect x="170" y="130" width="140" height="10" fill="#8a5a2a"/><rect x="210" y="90" width="60" height="42" fill="#f5c400" stroke="#c8161d" stroke-width="4"/><path d="M204 90 l36 -24 l36 24z" fill="#c8161d"/>`
-  +anyone(2,180,232)+me(300,232,{arm:'both'})+[0,1,2,3].map(i=>`<circle class="fl" style="animation-delay:${i*.5}s" cx="${70+i*20}" cy="${180-i*8}" r="${10+i*3}" fill="#fff9"/>`).join(''),
- mic:()=>`<rect width="480" height="240" fill="#2c3e50"/><rect x="20" y="20" width="440" height="160" fill="#34495e"/><text x="240" y="60" text-anchor="middle" font-size="18" font-weight="700" fill="#fff8">地方新聞 專訪</text>`+ground('#1f2d3a',190)
-  +me(200,232,{arm:'shake'})+ppl(290,232,{shirt:'#7a5a9a',flip:1,arm:'shake',extra:'<rect x="14" y="-50" width="6" height="14" fill="#333"/><circle cx="17" cy="-52" r="5" fill="#555"/>'})
-  +`<rect x="380" y="120" width="56" height="34" rx="5" fill="#111"/><circle cx="380" cy="137" r="12" fill="#333"/><path d="M408 154 l-14 60 M408 154 l14 60 M408 154 v60" stroke="#666" stroke-width="3"/>`,
- studio:()=>`<rect width="480" height="240" fill="#0e2a5a"/><rect x="40" y="16" width="400" height="90" fill="#123e86"/><text x="240" y="70" text-anchor="middle" font-size="30" font-weight="900" fill="#ffd34d">政論大爆卦</text>`
-  +anyone(0,110,200,{shirt:'#333'})+me(240,200,{arm:'up'})+anyone(3,370,200,{flip:1,shirt:'#7a2a2a'})+`<path d="M40 170 h400 l-20 70 h-360z" fill="#e8e8f0"/>`,
- envelope:()=>`<rect width="480" height="240" fill="#2a1e1a"/><circle cx="240" cy="40" r="60" fill="#ffd07a33"/><rect y="170" width="480" height="70" fill="#5a3020"/>`
-  +me(130,200)+ppl(350,200,{shirt:'#111',flip:1,hair:'#111',extra:'<rect x="-9" y="-59" width="18" height="5" fill="#000"/>'})+`<rect x="200" y="168" width="80" height="50" rx="3" fill="#b8874a" class="bob"/><path d="M200 168 l40 24 l40 -24" stroke="#8a5a2a" fill="none" stroke-width="2"/>`,
- news:c=>`<rect width="480" height="240" fill="#ddd6c8"/><rect x="60" y="14" width="360" height="216" fill="#fbf8f0"/><text x="240" y="44" text-anchor="middle" font-size="18" font-weight="900" fill="#222">台北週報</text><rect x="76" y="52" width="328" height="3" fill="#222"/><text x="240" y="86" text-anchor="middle" font-size="24" font-weight="900" fill="#c8161d">${esc(c.label||'獨家')}</text>`
-  +`<g style="filter:grayscale(1)"><rect x="76" y="100" width="120" height="116" fill="#ccc"/>${me(136,226,{s:1.3}).replace('<ellipse cy="1" rx="14" ry="3.5" fill="#0003"/>','')}</g>`+[0,1,2,3,4,5].map(i=>`<rect x="210" y="${106+i*18}" width="${190-(i%3)*20}" height="8" fill="#bbb"/>`).join(''),
- debate:c=>`<rect width="480" height="240" fill="#1d3f6a"/><rect x="120" y="20" width="240" height="40" fill="#fff"/><text x="240" y="48" text-anchor="middle" font-size="20" font-weight="900" fill="#1d3f6a">候選人政見發表會</text>`
-  +me(120,180,{arm:'up'})+ppl(360,180,{shirt:'#fff',vest:PARTIES[c.opp?.party||'IND'].vest,flip:1,arm:'up'})+`<rect x="88" y="140" width="64" height="100" fill="#c9a86a"/><rect x="328" y="140" width="64" height="100" fill="#c9a86a"/>`+ppl(240,232,{shirt:'#444',s:.8}),
- market:c=>NIGHT()+awn(14,140,'#f5c400')+awn(326,140,'#d8322f')+ground('#3a3040')+[...Array(12)].map((_,i)=>`<circle cx="${20+i*40}" cy="${30+(i%2)*6}" r="5" fill="#ffd34d"/>`).join('')
-  +`<text x="240" y="60" text-anchor="middle" font-size="26" font-weight="900" fill="#ffd34d">夜市</text>`+me(240,226,{arm:'hold'})+crowd(4,170,320,200),
+ board:()=>DAY()+ground('#8d8a80',204)+`<rect x="236" y="170" width="10" height="40" fill="#555"/><rect x="60" y="34" width="360" height="146" fill="#f6eedb"/><rect x="60" y="34" width="360" height="28" fill="${PARTIES[S.party].c}"/>`
+  +`<text x="240" y="54" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">${S.target==='li'?'里長候選人':'台北市議員候選人'}</text><g transform="translate(110 54)">${me(40,128,{s:1.55,arm:'up'})}</g>`
+  +`<text x="320" y="118" text-anchor="middle" font-size="38" font-weight="900" fill="#b83a2a">${esc(S.name)}</text><text x="320" y="156" text-anchor="middle" font-size="22" font-weight="900" fill="#2a211b">拜託支持！</text><g transform="translate(398 84)">${emblem(S.party,13)}</g>`,
+ rally:()=>NIGHT()+[120,360].map(x=>`<path class="nk" d="M${x} 0 L${x-90} 180 h180z" fill="#f6eedb22"/>`).join('')+`<rect x="60" y="40" width="360" height="40" fill="#b83a2a"/><text x="240" y="69" text-anchor="middle" font-size="24" font-weight="900" fill="#e9c46a">${esc(S.name)} 凍蒜！</text>`
+  +`<rect x="40" y="140" width="400" height="20" fill="#2a211b"/>`+me(240,140,{arm:'up'})+`<rect x="226" y="110" width="28" height="30" fill="#5a3a2a"/>`+crowd(14,10,470,190,PARTIES[S.party].c),
+ service:()=>DAY()+town('#c7c09a')+ground()+`<line x1="330" y1="200" x2="330" y2="56" stroke="#2a211b" stroke-width="6"/><path d="M330 56 q0 -14 26 -14" stroke="#2a211b" stroke-width="6" fill="none"/><ellipse cx="358" cy="48" rx="14" ry="6" fill="#e9c46a"/>`
+  +`<path d="M300 200 L346 76 M316 200 L360 80" stroke="#a07a3a" stroke-width="4"/>${[0,1,2,3,4].map(i=>`<line x1="${305+i*9}" y1="${186-i*26}" x2="${320+i*9}" y2="${188-i*26}" stroke="#a07a3a" stroke-width="3"/>`).join('')}`
+  +me(180,226,{arm:'shake'})+anyone(4,226,226,{flip:1,arm:'shake',hair:'#bbb'})+anyone(1,110,226,{s:.85})+bubble(200,90,'交給我！'),
+ build:()=>DAY()+ground('#cdc3ac',196)+`<rect x="100" y="66" width="280" height="130" fill="#e6ddc8"/><path d="M90 66 h300 l-150 -36z" fill="#c9bb9a"/>${[0,1,2,3,4,5].map(i=>`<rect x="${120+i*44}" y="84" width="18" height="112" fill="#f6eedb"/>`).join('')}<text x="240" y="60" text-anchor="middle" font-size="15" font-weight="900" fill="#2a211b">台北市政府</text>`
+  +me(200,232,{arm:'hold',extra:'<rect x="-10" y="-40" width="20" height="16" fill="#f6eedb"/>'})+ppl(280,232,{shirt:'#2a2a2a',flip:1,arm:'shake',hair:'#888'})+bubble(200,124,'預算拜託！'),
+ typhoon:()=>GREY()+town('#6a7480')+ground('#2e4a6b',192)+wavesRow(200,'#3e6a8a')+[...Array(30)].map((_,i)=>`<line class="rain" style="animation-delay:${(i%6)*.08}s" x1="${(i*37)%480}" y1="${(i*53)%200}" x2="${(i*37)%480-8}" y2="${(i*53)%200+22}" stroke="#dde" stroke-width="2"/>`).join('')
+  +`<path d="M60 190 q-6 -60 30 -110" stroke="#2a211b" stroke-width="8" fill="none"/><ellipse cx="110" cy="80" rx="42" ry="22" fill="#3a5a3a"/>`+ppl(260,226,{shirt:'#d6a23a',hair:'#d6a23a',arm:'hold'})+bubble(260,120,'注意安全！','#1f3a5f'),
+ temple:()=>DAY()+`<path d="M60 96 Q240 46 420 96 L440 76 Q240 24 40 76z" fill="#b83a2a"/><rect x="90" y="96" width="300" height="94" fill="#c9574a"/><rect x="200" y="116" width="80" height="74" fill="#5a1a10"/><text x="240" y="90" text-anchor="middle" font-size="18" font-weight="900" fill="#e9c46a">福德宮</text>`+ground('#d1c3a0',190)
+  +`<rect x="170" y="134" width="140" height="10" fill="#8a5a2a"/><rect x="210" y="94" width="60" height="42" fill="#d6a23a"/><path d="M204 94 l36 -24 l36 24z" fill="#b83a2a"/>`
+  +anyone(2,180,232)+me(300,232,{arm:'both'})+[0,1,2,3].map(i=>`<circle class="fl nk" style="animation-delay:${i*.5}s" cx="${70+i*20}" cy="${180-i*8}" r="${10+i*3}" fill="#f6eedb99"/>`).join(''),
+ mic:()=>ROOM('#2a3340')+`<rect x="20" y="24" width="440" height="156" fill="#34495e"/><text x="240" y="62" text-anchor="middle" font-size="18" font-weight="700" fill="#f6eedb99">地方新聞 專訪</text>`+ground('#1f2a36',190)
+  +me(200,232,{arm:'shake'})+ppl(290,232,{shirt:'#7a4a6a',flip:1,arm:'shake',extra:'<rect x="14" y="-50" width="6" height="14" fill="#333"/><circle cx="17" cy="-52" r="5" fill="#555"/>'})
+  +`<rect x="380" y="120" width="56" height="34" rx="3" fill="#1a1a1a"/><circle cx="380" cy="137" r="12" fill="#333"/><path d="M408 154 l-14 60 M408 154 l14 60 M408 154 v60" stroke="#888" stroke-width="3"/>`,
+ studio:()=>ROOM('#13284a')+`<rect x="40" y="22" width="400" height="86" fill="#1f3a5f"/><text x="240" y="76" text-anchor="middle" font-size="30" font-weight="900" fill="#e9c46a">政論大爆卦</text>`
+  +anyone(0,110,200,{shirt:'#2a2a2a',arm:'point'})+me(240,200,{arm:'up'})+anyone(3,370,200,{flip:1,shirt:'#7a2a2a',arm:'point'})+`<path d="M40 170 h400 l-20 70 h-360z" fill="#e6ddc8"/>`,
+ envelope:()=>ROOM('#241a16')+`<circle class="nk" cx="240" cy="40" r="70" fill="#e9c46a33"/><rect y="170" width="480" height="70" fill="#5a3020"/>`
+  +me(130,200)+ppl(350,200,{shirt:'#111',flip:1,hair:'#111',extra:'<rect x="-9" y="-59" width="18" height="5" fill="#000"/>'})+`<rect x="200" y="168" width="80" height="50" rx="2" fill="#b8874a" class="bob"/><path d="M200 168 l40 24 l40 -24" stroke="#6a4a2a" fill="none" stroke-width="2"/>`,
+ news:c=>ROOM('#d9cfba')+`<rect x="60" y="14" width="360" height="216" fill="#f6eedb"/><text x="240" y="44" text-anchor="middle" font-size="18" font-weight="900" fill="#2a211b">台北週報</text><rect x="76" y="52" width="328" height="3" fill="#2a211b"/><text x="240" y="86" text-anchor="middle" font-size="24" font-weight="900" fill="#b83a2a">${esc(c.label||'獨家')}</text>`
+  +`<g style="filter:grayscale(1)"><rect x="76" y="100" width="120" height="116" fill="#ccc"/>${(c.opp?them(c.opp,136,226,{s:1.3,flip:0,mad:1}):me(136,226,{s:1.3}))}</g>`+[0,1,2,3,4,5].map(i=>`<rect class="nk" x="210" y="${106+i*18}" width="${190-(i%3)*20}" height="8" fill="#bbb"/>`).join(''),
+ debate:c=>ROOM('#1f3a5f')+`<rect x="120" y="24" width="240" height="40" fill="#f6eedb"/><text x="240" y="52" text-anchor="middle" font-size="20" font-weight="900" fill="#1f3a5f">候選人政見發表會</text>`
+  +me(120,180,{arm:'point'})+them(c.opp,360,180,{arm:'point'})+`<rect x="88" y="140" width="64" height="100" fill="#c9a86a"/><rect x="328" y="140" width="64" height="100" fill="#c9a86a"/>`+ppl(240,232,{shirt:'#444',s:.8}),
+ market:()=>NIGHT()+awn(14,140,'#d6a23a')+awn(326,140,'#b8473a')+ground('#3a3040')+[...Array(12)].map((_,i)=>`<circle cx="${20+i*40}" cy="${30+(i%2)*6}" r="5" fill="#e9c46a"/>`).join('')
+  +`<text x="240" y="66" text-anchor="middle" font-size="26" font-weight="900" fill="#e9c46a">夜市</text>`+me(240,226,{arm:'hold'})+crowd(4,170,320,200),
+ duel:c=>sky('#7a2a2a','#efe2c4')+`<circle cx="240" cy="96" r="70" fill="#b83a2a"/>`+wavesRow(240)+ground('#cdbb98',204)
+  +`<path class="nk" d="M228 40 l24 40 h-14 l20 46 l-40 -54 h16z" fill="#e9c46a"/>`+me(150,222,{arm:'point',s:1.15})+them(c.opp,330,222,{arm:'point',s:1.15,mad:1})+bubble(130,110,'你說清楚！')+bubble(350,110,'誰怕誰！','#1f3a5f'),
+ ally:c=>DAY()+ground('#cdbb98',200)+`<path d="M40 200 q20 -70 -10 -130" stroke="#3a2a1a" stroke-width="10" fill="none"/>`+[[30,70],[60,60],[10,95],[70,95],[440,80],[410,60],[460,110]].map(([x,y])=>`<circle class="nk" cx="${x}" cy="${y}" r="20" fill="#e8a0a8"/>`).join('')
+  +`<path d="M440 200 q-20 -70 10 -130" stroke="#3a2a1a" stroke-width="10" fill="none"/>`+me(212,226,{arm:'shake'})+them(c.opp,268,226,{arm:'shake'})+bubble(240,104,c.say||'攜手合作！','#1b5a3c'),
+ mrt:()=>DAY()+town()+`<rect x="0" y="150" width="480" height="14" fill="#8d8a80"/>`+[0,1,2].map(i=>`<g transform="translate(${30+i*150} 90)"><rect width="140" height="58" rx="10" fill="#f6eedb"/><rect y="38" width="140" height="8" fill="#b83a2a"/>${[0,1,2,3].map(j=>`<rect x="${12+j*32}" y="10" width="22" height="20" rx="2" fill="#6f8fa6"/>`).join('')}</g>`).join('')+ground()+crowd(8,40,440,210)+bubble(240,40,'捷運新線通車！','#1f3a5f'),
+ lucky:()=>ROOM('#b83a2a')+`<circle class="nk" cx="240" cy="120" r="96" fill="#d6a23a55"/><rect x="190" y="50" width="100" height="140" rx="6" fill="#c0392b"/><rect x="200" y="60" width="80" height="120" fill="none" stroke="#e9c46a" stroke-width="3"/><text x="240" y="140" text-anchor="middle" font-size="60" font-weight="900" fill="#e9c46a">福</text>`
+  +[0,1,2,3,4,5].map(i=>`<circle class="fl" style="animation-delay:${i*.4}s" cx="${100+i*60}" cy="220" r="9" fill="#e9c46a"/>`).join(''),
 };
-function scene(k,c={}){const f=SCN[k];if(!f||S.fx===false)return '';
- return `<svg class="scene" viewBox="0 0 480 240" role="img" aria-label="${esc(k)}">${f({d:sel,...c})}</svg>`}
-function showScene(k,title,msg,c){
+function scene(k,c={}){
+ const f=SCN[k];if(!f||S.fx===false)return '';
+ const t=(c.title||'').slice(0,6),g=++gid;
+ return `<svg class="scene" viewBox="0 0 480 240" role="img" aria-label="${esc(c.title||k)}"><defs><filter id="gr${g}"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="${g%9}"/><feColorMatrix values="0 0 0 0 .3  0 0 0 0 .22  0 0 0 0 .12  0 0 0 .14 0"/></filter></defs>`
+  +f({d:sel,...c})+kasumi(-20,10,130)+kasumi(360,16,140,'#efd5a6')+`<rect class="nk" width="480" height="240" filter="url(#gr${g})"/>`
+  +(t?`<rect x="436" y="10" width="34" height="${t.length*20+16}" fill="#f6eedb"/><rect x="440" y="14" width="26" height="${t.length*20+8}" fill="none" stroke="#2a211b" stroke-width="1" class="nk"/><text font-size="18" font-weight="900" fill="#2a211b" text-anchor="middle">${[...t].map((ch,i)=>`<tspan x="453" y="${32+i*20}">${esc(ch)}</tspan>`).join('')}</text>`:'')
+  +`<rect x="440" y="200" width="28" height="28" rx="3" fill="#b83a2a"/><text x="454" y="220" text-anchor="middle" font-size="17" font-weight="900" fill="#f6eedb">選</text><rect class="nk" x="2.5" y="2.5" width="475" height="235" fill="none" stroke="#2a211b" stroke-width="5"/></svg>`;
+}
+function showScene(k,title,msg,c={}){
  if(S.fx===false||!SCN[k])return toast(msg);
- modal(title,`<div class="result">${esc(msg)}</div>`,[{t:'繼續',f(){return null}}],false,scene(k,c));
+ modal(title,`<div class="result">${esc(msg)}</div>`,[{t:'繼續',f(){return null}}],false,scene(k,{title,...c}));
 }
 
-// ---------- actions ----------
+// ================= actions =================
 const A=[
- {g:'基本行動',id:'walk',n:'掃街拜票',d:'到選定行政區挨家挨戶握手',sta:25,usesD:1,
-  run(d){let g=2+S.st.charm/20+rnd(0,2);if(campaign())g*=1.3;const got=addSup(d,g);S.fame+=.3;addStat('charm',.3);return `你在${d}區掃街，握了上百隻手。${d}支持度 +${f1(got)}`}},
- {g:'基本行動',id:'feast',n:'跑攤',d:'婚喪喜慶、社區活動都要到',sta:20,cost:()=>6000,usesD:1,
-  run(d){const got=addSup(d,1.5+S.st.net/25+rnd(0,1));addStat('net',.5);return `一晚跑了四場喜宴、兩場告別式。${d}支持度 +${f1(got)}，人脈 +0.5`}},
+ {g:'基本行動',id:'walk',n:'掃街拜票',d:'在所在行政區挨家挨戶握手',sta:25,usesD:1,stat:'charm',sc:'walk',say:'拜託拜託！',
+  run(d,r){if(r.tier==='fumble'){addSup(d,-1);return `你在${d}區掃街，被狗追了兩條街，鞋子掉了一隻……支持度 -1`}
+   let g=(2+S.st.charm/20)*r.m;if(campaign())g*=1.3;const got=addSup(d,g);S.fame+=.3;addStat('charm',.3);
+   return r.tier==='crit'?(S.fame+=2,`阿嬤塞給你一把青菜，影片在網路上瘋傳！${d}支持度 ${sgn(got)}，名聲 +2`):`你在${d}區掃街，握了上百隻手。${d}支持度 ${sgn(got)}`}},
+ {g:'基本行動',id:'feast',n:'跑攤',d:'婚喪喜慶、社區活動都要到',sta:20,cost:()=>6000,usesD:1,stat:'net',sc:'feast',say:'恭喜恭喜！',
+  run(d,r){if(r.tier==='fumble'){addSup(d,-1.5);return '喝太多，在台上叫錯新郎的名字。全場尷尬，支持度 -1.5'}
+   const got=addSup(d,(1.5+S.st.net/25)*r.m);addStat('net',.5);return `一晚跑了四場喜宴、兩場告別式。${d}支持度 ${sgn(got)}，人脈 +0.5`}},
  {g:'基本行動',id:'visit',n:'拜訪地方人士',d:'培養關係，關係 60 以上可獲得支持',sta:15,menu:visitMenu},
- {g:'基本行動',id:'social',n:'經營社群',d:'開直播、拍短影音，累積網路聲量',sta:15,
-  run(){const g=2+S.st.eloq/25+rnd(0,1.5);S.online=clamp(S.online+g);let x='';if(S.online>40){zoneDs().forEach(d=>addSup(d,.6));x='，年輕選民開始注意到你'}addStat('eloq',.2);return `今晚的直播有 ${Math.round(300+S.online*80)} 人同時在線。網路聲量 +${f1(g)}${x}`}},
- {g:'基本行動',id:'work',n:'打工兼差',d:'賺取競選經費',sta:30,
-  run(){const g=Math.round((12000+S.st.strat*150)*rnd(.9,1.1));S.money+=g;return `接了幾個案子，賺進 ${money(g)}`}},
+ {g:'基本行動',id:'opp',n:'與對手交手',d:'寒暄、嗆聲、挖角、結盟、勸退',sta:0,menu:()=>oppMenu(),avail:()=>oppsHere().length?'':'所在行政區沒有對手（地圖上的方形圖釘）'},
+ {g:'基本行動',id:'social',n:'經營社群',d:'開直播、拍短影音，累積網路聲量',sta:15,stat:'eloq',sc:'phone',say:'大家好～',
+  run(d,r){if(r.tier==='fumble'){S.online=clamp(S.online-3);return '直播翻車，講錯話被截圖瘋傳。網路聲量 -3'}
+   const g=(2+S.st.eloq/25)*r.m;S.online=clamp(S.online+g);let x='';if(S.online>40){raceDs().forEach(d=>addSup(d,.6*r.m));x='，年輕選民開始注意到你'}addStat('eloq',.2);return `今晚的直播有 ${Math.round(300+S.online*80)} 人同時在線。網路聲量 ${sgn(g)}${x}`}},
+ {g:'基本行動',id:'work',n:'打工兼差',d:'賺取競選經費',sta:30,stat:'strat',sc:'work',say:'加班中…',
+  run(d,r){if(r.tier==='fumble'){S.money+=4000;return '案子做到一半被客戶倒帳，只拿到 $4,000'}const g=Math.round((12000+S.st.strat*150)*Math.max(.6,r.m));S.money+=g;return `接了幾個案子，賺進 ${money(g)}`}},
  {g:'基本行動',id:'train',n:'進修',d:'演講課、讀書會、形象課、社團',sta:20,cost:()=>8000,menu:trainMenu},
- {g:'基本行動',id:'rest',n:'休息',d:'回家陪家人，恢復 40 體力',sta:0,run(){S.sta=Math.min(S.staMax,S.sta+40);return '你好好睡了一覺，體力恢復了。'}},
+ {g:'基本行動',id:'rest',n:'休息',d:'回家陪家人，恢復 40 體力',sta:0,sc:'rest',say:'Zzz…',run(){S.sta=Math.min(S.staMax,S.sta+40);return '你好好睡了一覺，體力恢復了 40。'}},
  {g:'政黨與參選',id:'party',n:'政黨事務',d:'加入政黨或退黨',sta:0,menu:partyMenu,avail:()=>S.party!=='IND'||S.fame>=15?'':'名聲 15 以上才會被政黨注意'},
- {g:'政黨與參選',id:'reg',n:'參選登記',d:'繳交保證金，完成登記',sta:0,cost:()=>S.target==='li'?10000:200000,
+ {g:'政黨與參選',id:'reg',n:'參選登記',d:'繳交保證金，完成登記',sta:0,cost:()=>S.target==='li'?10000:200000,sc:'reg',say:'登記完成！',
   avail:()=>S.reg?'已完成登記':regOpen()?'':'登記期間為投票前 12 週至 3 週',
-  run(){S.reg=true;return `你到選委會完成${targetName()}的參選登記，抽到 ${Math.ceil(rnd(0,S.opps.length+1))} 號。`}},
- {g:'選戰衝刺',id:'truck',n:'宣傳車掃街',d:'大聲公沿街拜票',sta:10,cost:()=>8000*cm(),usesD:1,avail:()=>!S.reg?'需先完成參選登記':'',
-  run(d){const got=addSup(d,2);S.cp+=1;return `宣傳車在${d}區大街小巷放送「拜託拜託！」。${d}支持度 +${f1(got)}`}},
- {g:'選戰衝刺',id:'board',n:'掛看板',d:'大型看板提升知名度',sta:0,cost:()=>15000*cm(),avail:()=>!S.reg?'需先完成參選登記':'',
+  run(){S.reg=true;return `你到選委會完成${targetName()}的參選登記，抽到 ${Math.ceil(rnd(0,live().length+1))} 號。`}},
+ {g:'選戰衝刺',id:'truck',n:'宣傳車掃街',d:'大聲公沿街拜票',sta:10,cost:()=>8000*cm(),usesD:1,stat:'charm',sc:'truck',say:'凍蒜！',avail:()=>!S.reg?'需先完成參選登記':'',
+  run(d,r){if(r.tier==='fumble'){S.money-=3000;addSup(d,-.5);return '宣傳車太吵被民眾檢舉，罰款 $3,000'}const got=addSup(d,2*r.m);S.cp+=1;return `宣傳車在${d}區大街小巷放送「拜託拜託！」。${d}支持度 ${sgn(got)}`}},
+ {g:'選戰衝刺',id:'board',n:'掛看板',d:'大型看板提升知名度',sta:0,cost:()=>15000*cm(),sc:'board',say:'請支持！',avail:()=>!S.reg?'需先完成參選登記':'',
   run(){S.cp+=3;S.fame+=1;return '你的大頭照看板掛上了路口，笑容燦爛。選戰聲勢 +3'}},
- {g:'選戰衝刺',id:'rally',n:'造勢晚會',d:'大型造勢，全選區加溫',sta:40,cost:()=>60000*cm(),avail:()=>!S.reg?'需先完成參選登記':'',
-  run(){S.cp+=8;S.fame+=2;(S.target==='li'?[S.home]:zoneDs()).forEach(d=>addSup(d,2.5));return `造勢晚會湧入 ${S.target==='li'?'八百':'上萬'}名支持者，現場高喊「凍蒜！」。選戰聲勢 +8`}},
- {g:'里長職務',id:'service',n:'里民服務',d:'處理大小事，累積政績',sta:20,avail:()=>S.office==='li'?'':'需擔任里長',
-  run(){const got=addSup(S.home,2);S.record+=1;S.integ=clamp(S.integ+.5);return `你幫里民處理水溝、路燈和鄰居糾紛。政績 +1，${S.home}支持度 +${f1(got)}`}},
- {g:'里長職務',id:'build',n:'爭取建設',d:'向市府爭取預算，有機會失敗',sta:30,avail:()=>S.office==='li'?'':'需擔任里長',
-  run(){if(R()<.3+S.st.strat/150){S.record+=3;addSup(S.home,4);zoneDs().forEach(d=>d!==S.home&&addSup(d,1.5));addStat('strat',.5);return `成功爭取到${pick(['公園改建','人行道拓寬','社區活動中心','長照據點'])}預算！政績 +3`}
-   S.record+=.5;addStat('strat',.8);return '預算案在議會被刪了，只能明年再來。不過你學到了經驗（謀略 +0.8）'}},
+ {g:'選戰衝刺',id:'rally',n:'造勢晚會',d:'大型造勢，全選區加溫',sta:40,cost:()=>60000*cm(),stat:'eloq',sc:'rally',say:'凍蒜！凍蒜！',avail:()=>!S.reg?'需先完成參選登記':'',
+  run(d,r){if(r.tier==='fumble'){S.cp+=2;return '晚會當天下起大雷雨，人潮稀落。選戰聲勢只 +2'}
+   const g=8*r.m;S.cp+=g;S.fame+=2;raceDs().forEach(x=>addSup(x,2.5*r.m));return `造勢晚會湧入${S.target==='li'?'八百':'上萬'}名支持者，現場高喊「凍蒜！」。選戰聲勢 ${sgn(g)}`}},
+ {g:'里長職務',id:'service',n:'里民服務',d:'處理大小事，累積政績',sta:20,stat:'net',sc:'service',say:'來幫忙了',avail:()=>S.office==='li'?'':'需擔任里長',
+  run(d,r){if(r.tier==='fumble'){addSup(S.home,-1);return '幫忙修水管反而把水管弄爆了。支持度 -1'}const got=addSup(S.home,2*r.m);S.record+=r.m;S.integ=clamp(S.integ+.5);return `你幫里民處理水溝、路燈和鄰居糾紛。政績 ${sgn(r.m)}，${S.home}支持度 ${sgn(got)}`}},
+ {g:'里長職務',id:'build',n:'爭取建設',d:'向市府爭取預算，擲骰 7 以上成功',sta:30,stat:'strat',sc:'build',say:'爭取預算！',avail:()=>S.office==='li'?'':'需擔任里長',
+  run(d,r){if(r.m>=1){const g={ok:3,great:4,crit:6}[r.tier];S.record+=g;addSup(S.home,g+1);zoneDs().forEach(x=>x!==S.home&&addSup(x,g/2));addStat('strat',.5);return `成功爭取到${pick(['公園改建','人行道拓寬','社區活動中心','長照據點'])}預算！政績 +${g}`}
+   S.record+=.5;addStat('strat',.8);return '預算案在議會被刪了，只能明年再來。（謀略 +0.8）'}},
 ];
-
-function costOf(a){return a.cost?a.cost():0}
+const costOf=a=>a.cost?a.cost():0;
 function reason(a){
  if(S.over)return '遊戲已結束';
  const r=a.avail?a.avail():'';if(r)return r;
@@ -569,103 +658,183 @@ function doAct(id){
  const a=A.find(x=>x.id===id),r=reason(a);if(r)return toast(r);
  if(busy)return;
  if(a.menu)return a.menu(a);
- spend(a);const msg=a.run(sel);log(msg);commit();say(SAY[a.id]||'');showScene(ASC[a.id],a.n,msg);
+ S.sta-=a.sta;S.money-=costOf(a);say(a.say);
+ if(a.stat)return rollModal({title:a.n,sc:a.sc,c:{title:a.n},stat:a.stat,what:a.n,resolve:r=>a.run(sel,r)});
+ const msg=a.run(sel);log(msg);commit();showScene(a.sc,a.n,msg);
 }
-function spend(a){S.sta-=a.sta;S.money-=costOf(a)}
 
 const visitCost=n=>({sta:15+(n.d!==S.home?5:0),gift:n.id==='elder'?8000:n.id==='shop'?5000:3000});
 function visitMenu(){
- modal('拜訪地方人士',`<p>帶點伴手禮登門拜訪，你會走到對方所在的行政區。不在戶籍區的人，要多花 5 點體力。也可以直接點地圖上的人物圖釘。</p>`,S.npcs.map(n=>{
-  const c=visitCost(n);
-  return{t:`${n.name}（${n.role}·${n.d}）`,sub:`關係 ${Math.round(n.rel)} · 體力 ${c.sta} · 伴手禮 ${money(c.gift)}`,dis:S.sta<c.sta||S.money<c.gift,keep:true,
-   f(){closeModal();walkTo(n.d,()=>visitNpc(n))}}
- }),true);
+ modal('拜訪地方人士',`<p>帶伴手禮登門拜訪，你會走到對方所在的行政區。不在戶籍區的人，要多花 5 點體力。也可以直接點地圖上的圓形人物圖釘。</p>`,S.npcs.map(n=>{const c=visitCost(n);
+  return{t:`${n.name}（${n.role}·${n.d}）`,sub:`關係 ${Math.round(n.rel)} · 體力 ${c.sta} · 伴手禮 ${money(c.gift)}`,dis:S.sta<c.sta||S.money<c.gift,keep:true,f(){closeModal();walkTo(n.d,()=>visitNpc(n))}}}),true);
 }
 function visitNpc(n){
- const c=visitCost(n);
- if(S.over)return;
+ const c=visitCost(n);if(S.over)return;
  if(S.sta<c.sta)return toast(`體力不足，拜訪${n.name}需要 ${c.sta} 體力`);
  if(S.money<c.gift)return toast('資金不足，買不起伴手禮');
- S.sta-=c.sta;S.money-=c.gift;const g=5+S.st.net/12+rnd(0,3),was=n.rel;n.rel=clamp(n.rel+g);addStat('net',.3);
- let m=`你拜訪了${n.role}${n.name}，相談甚歡。關係 +${f1(g)}`;if(was<60&&n.rel>=60)m+=`。${n.name}表示會全力支持你！（${n.perk}）`;
- log(m);commit();say('打擾了！');showScene('visit',`拜訪${n.name}`,m,{npc:n});
+ S.sta-=c.sta;S.money-=c.gift;say('打擾了！');
+ rollModal({title:`拜訪${n.name}`,sc:'visit',c:{npc:n,title:`拜訪${n.name}`},stat:'net',what:`和${n.role}${n.name}搏感情`,resolve(r){
+  if(r.tier==='fumble'){n.rel=clamp(n.rel-4);return `你不小心聊到${n.name}最討厭的話題，氣氛很僵。關係 -4`}
+  const g=(5+S.st.net/12)*r.m,was=n.rel;n.rel=clamp(n.rel+g);addStat('net',.3);
+  let m=`你拜訪了${n.role}${n.name}，相談甚歡。關係 ${sgn(g)}`;if(was<60&&n.rel>=60)m+=`。${n.name}表示會全力支持你！（${n.perk}）`;return m}});
 }
 function trainMenu(a){
  const mult=perk('teacher')?2:1;
- const L=[['eloq','演講課'],['strat','政策讀書會'],['charm','形象穿搭課'],['net','參加扶輪社']];
- modal('進修',`<p>花費 ${money(8000)}、體力 20。${mult>1?'張老師親自指導，效果加倍。':''}</p>`,L.map(([k,n])=>({t:`${n}`,sub:`${STATN[k]} 目前 ${Math.round(S.st[k])}`,
-  keep:true,f(){spend(a);const g=(2+rnd(0,2))*mult;addStat(k,g);const m=`你參加了${n}，${STATN[k]} +${f1(g)}`;log(m);commit();showScene('train','進修',m,{label:n})}})),true);
+ modal('進修',`<p>花費 ${money(8000)}、體力 20，擲骰決定學習成果。${mult>1?'張老師親自指導，效果加倍。':''}</p>`,[['eloq','演講課'],['strat','政策讀書會'],['charm','形象穿搭課'],['net','參加扶輪社']].map(([k,n])=>({t:n,sub:`${STATN[k]} 目前 ${Math.round(S.st[k])}`,keep:true,
+  f(){S.sta-=a.sta;S.money-=8000;rollModal({title:'進修',sc:'train',c:{label:n,title:n},stat:k,what:n,resolve(r){const g=Math.max(.5,(2+rnd(0,1))*Math.max(.3,r.m)*mult);addStat(k,g);return `你參加了${n}，${STATN[k]} +${f1(g)}`}})}})),true);
 }
 function partyMenu(){
- if(S.party!=='IND'){
-  return modal('政黨事務',`<p>你目前是${PARTIES[S.party].n}黨員。退黨會被批評「背骨」，名聲 -4。</p>`,[
-   {t:'退黨，以無黨籍參選',f(){S.fame=clamp(S.fame-4);const m=`你宣布退出${PARTIES[S.party].n}。`;S.party='IND';log(m);commit();return m}}],true);
- }
- const z=S.target==='li'?[S.home]:zoneDs();
- modal('加入政黨',`<div class="pcards">${['MX','XC','QL'].map(p=>`<div style="background:${PARTIES[p].c}">${emb(p,18)}<br>${PARTIES[p].n}<small>${PARTIES[p].k}色陣營</small></div>`).join('')}</div><p>政黨能帶來基本盤，里長選舉影響較小，議員選舉影響很大。你的選區傾向：</p>`,['MX','XC','QL'].map(p=>({
-  t:`加入${PARTIES[p].n}`,sub:`選區基本盤約 ${Math.round(z.reduce((a,d)=>a+DM[d].l[p],0)/z.length*100)}%（遊戲設定）`,
-  keep:true,f(){S.party=p;const m=`你正式加入${PARTIES[p].n}，黨部主委親自頒發黨證。競選背心換成了${PARTIES[p].k}色！`;log(m);commit();showScene('party','加入政黨',m)}})),true);
+ if(S.party!=='IND')return modal('政黨事務',`<p>你目前是${PARTIES[S.party].n}黨員。退黨會被批評「背骨」，名聲 -4，同黨對手關係 -20。</p>`,[
+  {t:'退黨，以無黨籍參選',f(){S.fame=clamp(S.fame-4);live().forEach(o=>o.party===S.party&&(o.rel=clamp(o.rel-20)));const m=`你宣布退出${PARTIES[S.party].n}。`;S.party='IND';log(m);commit();return m}}],true);
+ const z=raceDs();
+ modal('加入政黨',`<div class="deck" style="perspective:none">${['MX','XC','QL'].map(p=>`<div style="background:${PARTIES[p].c};color:#fff;border:2px solid var(--line);padding:10px;text-align:center;font-weight:900">${emb(p,18)}<br>${PARTIES[p].n}<br><small style="font-weight:400">${PARTIES[p].k}色陣營</small></div>`).join('')}</div><p>政黨能帶來基本盤，里長選舉影響較小，議員選舉影響很大。同黨對手會比較友善。</p>`,
+  ['MX','XC','QL'].map(p=>({t:`加入${PARTIES[p].n}`,sub:`選區基本盤約 ${Math.round(z.reduce((a,d)=>a+DM[d].l[p],0)/z.length*100)}%（遊戲設定）`,keep:true,
+   f(){S.party=p;live().forEach(o=>o.party===p&&(o.rel=clamp(o.rel+15)));const m=`你正式加入${PARTIES[p].n}，競選背心換成了${PARTIES[p].k}色！`;log(m);commit();showScene('party','加入政黨',m)}})),true);
 }
 
-// ---------- events ----------
+// ================= opponents =================
+function oppPortrait(o){return `<svg viewBox="0 0 120 120" aria-hidden="true">${ppl(60,190,{s:2.3,shirt:'#f6eedb',vest:PARTIES[o.party].vest,hair:'#3b2a20',mad:o.pers==='dirty'})}</svg>`}
+function oppCard(o){
+ if(!o)return;
+ const here=o.at===sel,p=PARTIES[o.party];
+ modal(`對手 ${o.name}`,`<div class="opp">${oppPortrait(o)}<div><b>${esc(o.name)}</b><br>${emb(o.party,9)} ${p.n}·${PERS[o.pers]}<br><span class="note">${esc(o.note)}${o.ally?'·已結盟':''}</span></div></div>
+  <div class="stat"><span>對你態度</span><span class="bar g"><i style="width:${o.rel}%"></i></span><em>${Math.round(o.rel)}</em></div>
+  <p class="note">口才 ${o.eloq}　人脈 ${o.net}　謀略 ${o.strat}　民調約 ${f1(pollOf(o.name))}%　目前在 <b>${o.at}區</b></p>`,
+  here?oppChoices(o):[{t:`前往${o.at}區找他`,sub:'走到對手所在地，就能交手',keep:true,f(){closeModal();walkTo(o.at,()=>oppCard(o))}}],true);
+}
+function oppMenu(){const os=oppsHere();if(os.length===1)return oppCard(os[0]);
+ modal('與對手交手',`<p>${sel}區目前有這些對手：</p>`,os.map(o=>({t:`${o.name}（${PARTIES[o.party].n}·${PERS[o.pers]}）`,sub:`態度 ${Math.round(o.rel)}`,keep:true,f(){oppCard(o)}})),true)}
+function oppChoices(o){
+ const myP=pollOf(S.name),theirP=pollOf(o.name),council=S.target==='council';
+ const L=[
+  {t:'寒暄交流',sub:'體力 10 · 擲人脈，改善關係',need:10,f:()=>rollModal({title:`與${o.name}寒暄`,sc:'ally',c:{opp:o,title:'寒暄交流',say:'幸會幸會！'},stat:'net',what:`和${o.name}喝咖啡`,resolve(r){
+    if(r.tier==='fumble'){o.rel=clamp(o.rel-6);return `你不小心提到他上次落選的事，${o.name}臉色一沉。態度 -6`}const g=(3+S.st.net/20)*r.m;o.rel=clamp(o.rel+g);return `你和${o.name}聊得還不錯。態度 ${sgn(g)}`}})},
+  {t:'公開嗆聲',sub:'體力 15 · 口才對決，贏了打擊對方聲勢',need:15,f:()=>duelModal({title:`嗆聲${o.name}`,sc:'duel',c:{title:'公開嗆聲'},o,stat:'eloq',what:`在${sel}區街頭跟${o.name}隔空交火`,resolve(win,a){
+    o.rel=clamp(o.rel-10);if(win){const k=a.tier==='crit'?1.6:1;o.str-=3*k;S.fame+=2;addSup(sel,2*k);return `你一句「${pick(['政見請拿出來','不要只會喊口號','請說清楚錢從哪來'])}」被媒體大篇幅報導，${o.name}招架不住！對手聲勢下滑，名聲 +2`}
+    addSup(sel,-2);S.fame=clamp(S.fame-1);o.str+=1;return `${o.name}反應比你快，你被嗆得說不出話。${sel}支持度 -2`}})},
+  {t:'挖角樁腳',sub:`體力 20 · ${money(20000*cm())} · 人脈對決，清廉 -3`,need:20,cost:20000*cm(),f:()=>duelModal({title:`挖角${o.name}的樁腳`,sc:'envelope',c:{title:'挖角樁腳'},o,stat:'net',what:`遊說${o.name}陣營的里長和樁腳`,resolve(win){
+    S.money-=20000*cm();o.rel=clamp(o.rel-20);S.integ=clamp(S.integ-3);if(win){o.str-=4;addSup(sel,2);return `幾位樁腳改投你的陣營！對手聲勢 -4，${sel}支持度 +2`}
+    S.integ=clamp(S.integ-3);addSup(sel,-1);return `挖角被抓包，${o.name}開記者會痛批你「奧步」。清廉 -6`}})},
+ ];
+ if(council)L.push({t:o.ally?'已結盟':'結盟合作',sub:o.ally?'你們已是盟友：選舉各自 +3、不會互相攻擊':'態度 60 以上 · 體力 15 · 謀略對決（關係加成）',need:15,dis:o.ally||o.rel<60,f:()=>duelModal({title:`與${o.name}結盟`,sc:'ally',c:{title:'結盟合作'},o,stat:'strat',bonus:Math.floor((o.rel-60)/10),what:`和${o.name}談聯合競選`,resolve(win){
+   if(win){o.ally=true;o.str+=2;return `你和${o.name}宣布聯合競選，互相站台！議員選舉 +3`}o.rel=clamp(o.rel-5);return `${o.name}覺得條件談不攏，婉拒了。`}})});
+ L.push({t:'勸退整合',sub:'選戰期 · 態度 65 以上 · 民調贏他 · 體力 25 · 謀略對決',need:25,dis:!campaign()||o.rel<65||myP<=theirP,f:()=>duelModal({title:`勸退${o.name}`,sc:'ally',c:{title:'勸退整合',say:'以大局為重！'},o,stat:'strat',bonus:Math.floor((o.rel-65)/10)+(myP>theirP*2?1:0),what:`說服${o.name}退選支持你`,resolve(win){
+   if(win){o.out=true;S.cp+=4;addSup(o.at,3);return `${o.name}召開記者會宣布退選，並表態支持你！選戰聲勢 +4`}o.rel=clamp(o.rel-15);return `${o.name}大怒：「我選到底！」態度 -15`}})});
+ return L.map(x=>({t:x.t,sub:x.sub,dis:x.dis||S.over||S.sta<x.need||(x.cost&&S.money<x.cost),keep:true,f(){S.sta-=x.need;x.f()}}));
+}
+function oppTurn(step){
+ let met=null;
+ live().forEach(o=>{
+  o.at=S.target==='li'?S.home:pick(zoneDs());
+  o.rel=clamp(o.rel+(50-o.rel)*.03*step);
+  o.str+=step*(campaign()?.32:.08)*(o.pers==='tough'?1.15:1);
+  if(!met&&o.at===sel&&R()<(S.target==='li'?.22:.4))met=o;
+ });
+ const foes=live().filter(o=>!o.ally&&o.rel<45&&campaign());
+ const atk=foes.find(o=>R()<{dirty:.3,tough:.18,gentle:.05}[o.pers]);
+ if(atk)Q.push(attackCard(atk));
+ else if(met)Q.push(encounterCard(met));
+ // a dirty rival may poach one of your contacts
+ const poach=live().find(o=>o.pers==='dirty'&&!o.ally&&R()<.08*step);
+ if(poach){const n=pick(S.npcs.filter(n=>n.rel>20));if(n){n.rel=clamp(n.rel-6);log(`${poach.name}陣營去找${n.name}搏感情，你們的關係 -6`)}}
+}
+const attackCard=o=>({t:`${o.name}出招`,g:'攻',luck:'bad',sc:'news',lab:`${o.name}：「${pick(['空降選區','只會作秀','背後有財團','政見抄襲'])}」`,opp:o,x:()=>`${o.name}（${PARTIES[o.party].n}·${PERS[o.pers]}）召開記者會，猛烈攻擊你。`,ch:[
+ {t:'開記者會反擊',sub:'口才對決',duel:{o,stat:'eloq',sc:'duel',win:()=>{o.str-=3;S.fame+=2;return `你逐條反駁，${o.name}啞口無言。對手聲勢 -3，名聲 +2`},lose:()=>{raceDs().forEach(d=>addSup(d,-2));return '記者會火力不足，反而讓話題延燒。支持度 -2'}}},
+ {t:'冷處理',f(){raceDs().forEach(d=>addSup(d,-1.2));return '話題慢慢冷卻，但還是造成一些傷害。支持度 -1.2'}},
+ {t:'提告（30,000）',dis:()=>S.money<30000,f(){S.money-=30000;S.integ=clamp(S.integ+2);S.fame+=1;o.rel=clamp(o.rel-10);return '你委託律師提告，展現清白的決心。'}}]});
+const encounterCard=o=>({t:'狹路相逢',g:'逢',luck:'mid',sc:'duel',lab:'',opp:o,x:()=>`你在${sel}區掃街時，迎面碰上${o.name}（${PARTIES[o.party].n}·${PERS[o.pers]}）的車隊。`,ch:[
+ {t:'上前握手寒暄',f(){const g=4+S.st.charm/20;o.rel=clamp(o.rel+g);addSup(sel,.8);return `你們握手的照片上了地方新聞，選民覺得你有風度。對手態度 ${sgn(g)}`}},
+ {t:'當場嗆聲',sub:'口才對決',duel:{o,stat:'eloq',sc:'duel',win:()=>{o.str-=2.5;addSup(sel,2);o.rel=clamp(o.rel-8);return `圍觀民眾為你鼓掌！${o.name}聲勢 -2.5`},lose:()=>{addSup(sel,-2);o.rel=clamp(o.rel-8);return `你被${o.name}當眾反嗆，影片被瘋傳。支持度 -2`}}},
+ {t:'繞道避開',f(){return '你默默轉進小巷。'}}]});
+
+// ================= event cards =================
 const month=()=>wdate(S.week).getUTCMonth()+1;
-const chk=(v,dc)=>v+rnd(0,45)>=dc;
+const chk=(v,dc)=>{const r=roll2(mod(v));lastRoll=r;return r.t>=Math.round((dc-40)/8)+7};
+let lastRoll=null;
+const topOpp=()=>live().reduce((a,o)=>!a||o.str>a.str?o:a,null);
 const E=[
- {cond:()=>month()>=6&&month()<=10,t:'颱風來襲',sc:'typhoon',x:()=>`強烈颱風逼近，${S.home}區低窪地帶傳出積水。`,ch:[
-  {t:'穿雨衣冒雨巡視',sub:'體力 -30',f(){S.sta=Math.max(0,S.sta-30);const g=addSup(S.home,5);S.fame+=3;return `你在風雨中幫忙清水溝的照片被大量轉傳。${S.home}支持度 +${f1(g)}，名聲 +3`}},
+ {cond:()=>month()>=6&&month()<=10,t:'颱風來襲',g:'颱',luck:'mid',sc:'typhoon',x:()=>`強烈颱風逼近，${S.home}區低窪地帶傳出積水。`,ch:[
+  {t:'穿雨衣冒雨巡視',sub:'體力 -30',f(){S.sta=Math.max(0,S.sta-30);const g=addSup(S.home,5);S.fame+=3;return `你在風雨中幫忙清水溝的照片被大量轉傳。${S.home}支持度 ${sgn(g)}，名聲 +3`}},
   {t:'發文提醒大家防颱',f(){S.online=clamp(S.online+2);return '貼文獲得不少讚，但也有人留言「只會出一張嘴」。網路聲量 +2'}},
   {t:'待在家裡',f(){addSup(S.home,-3);return '颱風過後，有里民抱怨根本沒看到你。支持度 -3'}}]},
- {t:'喜宴邀請',sc:'feast',x:()=>`地方上的${pick(['王','陳','林','張'])}家娶媳婦，席開五十桌，主人特別請你上台致詞。`,ch:[
-  {t:'包 6,600 紅包並上台致詞',dis:()=>S.money<6600,f(){S.money-=6600;const g=addSup(S.home,2+S.st.eloq/30);addStat('net',1);return `你的致詞逗得全場大笑。支持度 +${f1(g)}，人脈 +1`}},
-  {t:'禮到人不到（3,600）',dis:()=>S.money<3600,f(){S.money-=3600;const g=addSup(S.home,.8);return `主人收到紅包，客氣地道謝。支持度 +${f1(g)}`}},
+ {t:'喜宴邀請',g:'囍',luck:'good',sc:'feast',x:()=>`地方上的${pick(['王','陳','林','張'])}家娶媳婦，席開五十桌，主人特別請你上台致詞。`,ch:[
+  {t:'包 6,600 紅包並上台致詞',sub:'考驗口才',dis:()=>S.money<6600,f(){S.money-=6600;if(chk(S.st.eloq,50)){const g=addSup(S.home,3);addStat('net',1);return `你的致詞逗得全場大笑。支持度 ${sgn(g)}，人脈 +1`}const g=addSup(S.home,1);return `致詞有點冷場，但紅包很有誠意。支持度 ${sgn(g)}`}},
+  {t:'禮到人不到（3,600）',dis:()=>S.money<3600,f(){S.money-=3600;const g=addSup(S.home,.8);return `主人收到紅包，客氣地道謝。支持度 ${sgn(g)}`}},
   {t:'婉拒',f(){addSup(S.home,-1);return '主人有點不是滋味。支持度 -1'}}]},
- {t:'告別式',sc:'funeral',x:()=>`里內德高望重的${pick(['蔡','許','郭'])}阿公過世，家屬希望你能來上香。`,ch:[
-  {t:'親自到場致意',sub:'體力 -10',f(){S.sta=Math.max(0,S.sta-10);const g=addSup(S.home,2);return `家屬很感動，握著你的手說謝謝。支持度 +${f1(g)}`}},
-  {t:'送花籃（3,000）',dis:()=>S.money<3000,f(){S.money-=3000;const g=addSup(S.home,1);return `花籃擺在靈堂門口，寫著你的名字。支持度 +${f1(g)}`}},
+ {t:'告別式',g:'奠',luck:'mid',sc:'funeral',x:()=>`里內德高望重的${pick(['蔡','許','郭'])}阿公過世，家屬希望你能來上香。`,ch:[
+  {t:'親自到場致意',sub:'體力 -10',f(){S.sta=Math.max(0,S.sta-10);const g=addSup(S.home,2);return `家屬很感動，握著你的手說謝謝。支持度 ${sgn(g)}`}},
+  {t:'送花籃（3,000）',dis:()=>S.money<3000,f(){S.money-=3000;const g=addSup(S.home,1);return `花籃擺在靈堂門口，寫著你的名字。支持度 ${sgn(g)}`}},
   {t:'不去',f(){return '沒有人特別注意，但你心裡有點過意不去。'}}]},
- {t:'宮廟遶境',sc:'temple',x:()=>`福德宮年度遶境，主委${npc('temple').name}問你要不要一起扛轎。`,ch:[
-  {t:'下去扛轎',sub:'體力 -30',f(){S.sta=Math.max(0,S.sta-30);const g=addSup(S.home,4);npc('temple').rel=clamp(npc('temple').rel+10);return `你扛了一整天，肩膀都紅了。支持度 +${f1(g)}，林主委關係 +10`}},
+ {t:'宮廟遶境',g:'廟',luck:'good',sc:'temple',x:()=>`福德宮年度遶境，主委${npc('temple').name}問你要不要一起扛轎。`,ch:[
+  {t:'下去扛轎',sub:'體力 -30',f(){S.sta=Math.max(0,S.sta-30);const g=addSup(S.home,4);npc('temple').rel=clamp(npc('temple').rel+10);return `你扛了一整天，肩膀都紅了。支持度 ${sgn(g)}，林主委關係 +10`}},
   {t:'捐香油錢（12,000）',dis:()=>S.money<12000,f(){S.money-=12000;npc('temple').rel=clamp(npc('temple').rel+6);addSup(S.home,1);return '香油錢名單上出現你的名字。林主委關係 +6'}},
   {t:'不參加',f(){npc('temple').rel=clamp(npc('temple').rel-5);return '林主委有點失望。關係 -5'}}]},
- {cond:()=>campaign()&&S.reg,t:'神祕的牛皮紙袋',sc:'envelope',x:()=>`有人塞給你一個信封，裡面是對手${topOpp().name}的「黑資料」。`,ch:[
-  {t:'召開記者會爆料',f(){S.integ=clamp(S.integ-12);S.dirty+=1;if(R()<.3){S.fame=clamp(S.fame-6);addSup(S.home,-4);return '資料被證實是造假的！你被反咬一口。名聲 -6，清廉 -12'}topOpp().str-=7;return `媒體大幅報導，${topOpp().name}聲勢重挫。但有人覺得你手段不乾淨。清廉 -12`}},
-  {t:'交給記者查證',f(){if(chk(S.st.strat,50)){topOpp().str-=4;S.integ=clamp(S.integ+2);return '記者查證後披露部分屬實，你沒有沾到一點腥。對手聲勢下滑'}return '記者查不出結果，事情不了了之。'}},
+ {cond:()=>campaign()&&S.reg&&live().length,t:'神祕的牛皮紙袋',g:'黑',luck:'mid',sc:'envelope',x:()=>`有人塞給你一個信封，裡面是對手${topOpp().name}的「黑資料」。`,ch:[
+  {t:'召開記者會爆料',sub:'考驗謀略，失敗會被反咬',f(){const o=topOpp();S.integ=clamp(S.integ-12);S.dirty+=1;o.rel=clamp(o.rel-30);if(!chk(S.st.strat,45)){S.fame=clamp(S.fame-6);addSup(S.home,-4);return '資料被證實是造假的！你被反咬一口。名聲 -6，清廉 -12'}o.str-=7;return `媒體大幅報導，${o.name}聲勢重挫。但有人覺得你手段不乾淨。清廉 -12`}},
+  {t:'交給記者查證',sub:'考驗謀略',f(){if(chk(S.st.strat,50)){topOpp().str-=4;S.integ=clamp(S.integ+2);return '記者查證後披露部分屬實，你沒有沾到一點腥。對手聲勢下滑'}return '記者查不出結果，事情不了了之。'}},
   {t:'丟進碎紙機',f(){S.integ=clamp(S.integ+5);return '你決定打一場乾淨的選戰。清廉 +5'}}]},
- {t:'意外爆紅',sc:'phone',x:()=>`你在市場跟阿嬤殺價的影片被做成迷因，一天內轉傳十萬次。`,ch:[
-  {t:'順勢拍續集',f(){S.online=clamp(S.online+8);S.fame+=2;return '續集比第一集還紅。網路聲量 +8，名聲 +2'}},
+ {t:'意外爆紅',g:'紅',luck:'good',sc:'phone',x:()=>`你在市場跟阿嬤殺價的影片被做成迷因，一天內轉傳十萬次。`,ch:[
+  {t:'順勢拍續集',sub:'考驗魅力',f(){if(chk(S.st.charm,45)){S.online=clamp(S.online+8);S.fame+=2;return '續集比第一集還紅。網路聲量 +8，名聲 +2'}S.online=clamp(S.online+2);return '續集太刻意，被說「蹭流量」。網路聲量 +2'}},
   {t:'低調不回應',f(){S.online=clamp(S.online+3);return '熱度慢慢退去。網路聲量 +3'}}]},
- {t:'記者專訪',sc:'mic',x:()=>'地方報想做一篇你的人物專訪。',ch:[
+ {t:'記者專訪',g:'訪',luck:'good',sc:'mic',x:()=>'地方報想做一篇你的人物專訪。',ch:[
   {t:'談政策理念',sub:'考驗口才',f(){if(chk(S.st.eloq,55)){S.fame+=4;addSup(S.home,2);return '專訪刊出後反應熱烈，有人說你「有料」。名聲 +4'}S.fame+=1;return '內容有點太硬，讀者反應普通。名聲 +1'}},
   {t:'談成長故事',sub:'考驗魅力',f(){if(chk(S.st.charm,55)){S.fame+=3;S.online=clamp(S.online+3);return '感人的故事在網路上被轉傳。名聲 +3，網路聲量 +3'}S.fame+=1;return '故事有點平淡。名聲 +1'}},
   {t:'婉拒',f(){return '你推掉了採訪。'}}]},
- {t:'檯面下的「贊助」',sc:'envelope',x:()=>'一位建商約你吃飯，飯後遞上一個沉甸甸的紙袋：「一點心意，不用開收據。」',ch:[
+ {t:'檯面下的「贊助」',g:'金',luck:'bad',sc:'envelope',x:()=>'一位建商約你吃飯，飯後遞上一個沉甸甸的紙袋：「一點心意，不用開收據。」',ch:[
   {t:'收下 20 萬',f(){S.money+=200000;S.integ=clamp(S.integ-20);S.dirty+=2;return '你收下了紙袋。資金 +20 萬，清廉 -20。希望不會出事……'}},
-  {t:'請他依法捐政治獻金',f(){if(chk(S.st.strat,40)){S.money+=50000;return '建商面有難色，最後開了 5 萬元的收據。'}return '建商笑笑說「那就算了」，離開了。'}},
+  {t:'請他依法捐政治獻金',sub:'考驗謀略',f(){if(chk(S.st.strat,40)){S.money+=50000;return '建商面有難色，最後開了 5 萬元的收據。'}return '建商笑笑說「那就算了」，離開了。'}},
   {t:'當場拒絕',f(){S.integ=clamp(S.integ+6);return '你把紙袋推了回去。清廉 +6'}}]},
- {cond:()=>S.office==='li',t:'里民陳情',sc:'service',x:()=>`里民反映${pick(['巷口路燈壞了一個月','公園流浪狗太多','違停占用消防通道','鄰居半夜唱卡拉OK'])}。`,ch:[
+ {cond:()=>S.office==='li',t:'里民陳情',g:'情',luck:'mid',sc:'service',x:()=>`里民反映${pick(['巷口路燈壞了一個月','公園流浪狗太多','違停占用消防通道','鄰居半夜唱卡拉OK'])}。`,ch:[
   {t:'親自處理',sub:'體力 -15',f(){S.sta=Math.max(0,S.sta-15);S.record+=1;addSup(S.home,2);return '問題當天就解決了。政績 +1'}},
   {t:'轉給區公所',f(){S.record+=.4;return '區公所兩週後才來處理。'}},
   {t:'先放著',f(){addSup(S.home,-2);return '里民在臉書社團抱怨你。支持度 -2'}}]},
- {cond:()=>S.fame>=25,t:'政論節目邀約',sc:'studio',x:()=>'收視率很高的政論節目邀你上通告，跟名嘴同台。',ch:[
+ {cond:()=>S.fame>=25,t:'政論節目邀約',g:'嘴',luck:'mid',sc:'studio',x:()=>'收視率很高的政論節目邀你上通告，跟名嘴同台。',ch:[
   {t:'上節目',sub:'考驗口才',f(){if(chk(S.st.eloq,60)){S.fame+=6;S.online=clamp(S.online+4);return '你的金句被剪成短影音瘋傳。名聲 +6，網路聲量 +4'}S.fame=clamp(S.fame-2);S.online=clamp(S.online+1);return '你被名嘴電得很慘。名聲 -2'}},
   {t:'婉拒',f(){return '你決定專心經營地方。'}}]},
- {cond:()=>campaign()&&S.reg,t:'對手抹黑',sc:'news',lab:'選戰煙硝味濃',x:()=>`${topOpp().name}陣營指控你「${pick(['空降選區','只會作秀','背後有財團','政見抄襲'])}」。`,ch:[
-  {t:'開記者會反擊',sub:'考驗口才',f(){if(chk(S.st.eloq,55)){topOpp().str-=3;S.fame+=2;return '你逐條反駁，對方啞口無言。對手聲勢下滑'}addSup(S.home,-2);return '記者會火力不足，反而讓話題延燒。支持度 -2'}},
-  {t:'冷處理',f(){addSup(S.home,-1.5);return '話題慢慢冷卻，但還是造成一些傷害。支持度 -1.5'}},
-  {t:'提告（30,000）',dis:()=>S.money<30000,f(){S.money-=30000;S.integ=clamp(S.integ+2);S.fame+=1;return '你委託律師提告，展現清白的決心。'}}]},
- {t:'夜市擺攤',sc:'market',x:()=>'夜市自治會邀你來擺攤賣雞排做公益。',ch:[
-  {t:'親自下場炸雞排',sub:'體力 -15',f(){S.sta=Math.max(0,S.sta-15);const g=addSup(S.home,2);S.online=clamp(S.online+2);return `排隊人潮不斷，你炸到手都起水泡。支持度 +${f1(g)}`}},
+ {t:'夜市擺攤',g:'夜',luck:'good',sc:'market',x:()=>'夜市自治會邀你來擺攤賣雞排做公益。',ch:[
+  {t:'親自下場炸雞排',sub:'體力 -15',f(){S.sta=Math.max(0,S.sta-15);const g=addSup(S.home,2);S.online=clamp(S.online+2);return `排隊人潮不斷，你炸到手都起水泡。支持度 ${sgn(g)}`}},
   {t:'婉拒',f(){return '你沒有去。'}}]},
+ // instant cards
+ {t:'貴人相助',g:'福',luck:'good',sc:'lucky',x:()=>'一位默默支持你的老鄰居，寄來一筆小額捐款和一張手寫卡片：「少年仔，加油！」',ch:[{t:'收下並親筆回信',f(){S.money+=30000;S.integ=clamp(S.integ+1);return '資金 +$30,000'}}]},
+ {t:'老鄉相挺',g:'鄉',luck:'good',sc:'walk',x:()=>`${S.home}區的同鄉會決定集體支持你。`,ch:[{t:'謝謝鄉親！',f(){const g=addSup(S.home,3);return `${S.home}支持度 ${sgn(g)}`}}]},
+ {t:'家人打氣',g:'家',luck:'good',sc:'rest',x:()=>'家人煮了一桌你最愛吃的菜，要你好好休息。',ch:[{t:'大吃一頓',f(){S.sta=S.staMax;return '體力全滿！'}}]},
+ {t:'網路酸民出征',g:'酸',luck:'bad',sc:'phone',troll:1,x:()=>'一群酸民湧進你的粉專留言洗版。',ch:[
+  {t:'幽默回應',sub:'考驗口才',f(){if(chk(S.st.eloq,50)){S.online=clamp(S.online+4);return '你的回覆被讚爆，酸民反而成了你的宣傳。網路聲量 +4'}S.online=clamp(S.online-4);return '回應被斷章取義，戰火更大。網路聲量 -4'}},
+  {t:'關閉留言',f(){S.online=clamp(S.online-2);return '耳根清靜了，但也被說「玻璃心」。網路聲量 -2'}}]},
+ {cond:()=>live().length,t:'對手失言',g:'失',luck:'good',sc:'news',lab:'候選人失言風波',x:()=>`${topOpp().name}在專訪中失言，引發輿論撻伐。`,ch:[
+  {t:'趁勢批評',f(){const o=topOpp();o.str-=3;o.rel=clamp(o.rel-10);return `你的批評被各大媒體引用。${o.name}聲勢 -3`}},
+  {t:'展現風度不追打',f(){const o=topOpp();o.str-=1.5;o.rel=clamp(o.rel+8);S.integ=clamp(S.integ+2);return `選民覺得你很有風度。${o.name}對你態度 +8`}}]},
+ {t:'捷運新線通車',g:'通',luck:'good',sc:'mrt',x:()=>'捷運新線剪綵，沿線行政區人潮湧現。你要到哪裡發傳單？',ch:null},
+ {t:'媒體寒冬',g:'寒',luck:'bad',sc:'mic',x:()=>'選舉新聞被國際大事蓋過，沒人在意地方選舉。',ch:[{t:'只好認了',f(){S.fame=clamp(S.fame-2);S.cp=Math.max(0,S.cp-1);return '名聲 -2'}}]},
+ {cond:()=>S.party!=='IND',t:'黨中央輔選',g:'黨',luck:'good',sc:'party',x:()=>`${PARTIES[S.party].n}黨主席南下……不，是北上來幫你站台！`,ch:[{t:'熱烈歡迎',f(){S.fame+=3;S.cp+=2;return '名聲 +3，選戰聲勢 +2'}}]},
+ {cond:()=>S.office==='li',t:'市府補助到位',g:'補',luck:'good',sc:'build',x:()=>'你之前申請的社區營造補助終於核准了。',ch:[{t:'開記者會宣布',f(){S.record+=2;addSup(S.home,2);return '政績 +2'}}]},
 ];
-const SCANDAL={t:'醜聞爆發',sc:'news',lab:'候選人涉收不明款項？',x:()=>'週刊封面大標：「'+S.name+'收受不明款項？」記者在你家門口守候。',ch:[
+// the MRT card lets you pick a district in your race
+function mrtChoices(){return raceDs().concat(raceDs().length<2?[pick(D.filter(d=>d.id!==S.home)).id]:[]).map(d=>({t:`去${d}區的捷運站`,f(){const g=addSup(d,3);return `你在捷運站口發了一千份傳單。${d}支持度 ${sgn(g)}`}}))}
+const SCANDAL={t:'醜聞爆發',g:'醜',luck:'bad',sc:'news',lab:'候選人涉收不明款項？',x:()=>'週刊封面大標：「'+S.name+'收受不明款項？」記者在你家門口守候。',ch:[
  {t:'公開道歉',f(){S.fame=clamp(S.fame-5);addSup(S.home,-5);S.integ=clamp(S.integ+5);S.dirty=Math.max(0,S.dirty-1);return '你鞠躬道歉。傷害控制住了，但形象受損。'}},
  {t:'全盤否認',sub:'考驗口才',f(){if(chk(S.st.eloq,65))return '你的說法暫時說服了大眾，但風險還在。';S.fame=clamp(S.fame-10);addSup(S.home,-12);zoneDs().forEach(d=>addSup(d,-4));return '更多證據曝光，你被罵翻了。支持度大跌'}},
  {t:'推給助理',sub:'考驗謀略',f(){S.integ=clamp(S.integ-10);if(chk(S.st.strat,55)){S.dirty=Math.max(0,S.dirty-1);return '助理扛下責任，風波暫時平息。清廉 -10'}S.fame=clamp(S.fame-8);addSup(S.home,-8);return '助理接受採訪全盤托出。雪上加霜！'}}]};
-function topOpp(){return S.opps.reduce((a,o)=>o.str>a.str?o:a,S.opps[0])}
 
-// ---------- turn ----------
+const LUCK={good:'吉',bad:'凶',mid:'？'};
+function cardFace(e){return `<span class="lk ${e.luck==='bad'?'bad':e.luck==='mid'?'mid':''}">${LUCK[e.luck]||'？'}</span><span class="gl">${esc(e.g)}</span><span class="nm">${esc(e.t)}</span>`}
+function drawCards(){
+ const pool=E.filter(e=>!e.cond||e.cond()),hand=[];
+ while(hand.length<3&&pool.length)hand.push(pool.splice(Math.floor(R()*pool.length),1)[0]);
+ modal('抽時事卡',`<p>選一張蓋著的卡。命運就在你手上！</p><div class="deck">${hand.map((e,i)=>`<button class="cd" data-i="${i}" aria-label="第 ${i+1} 張卡"><span class="bk"><b>時事</b></span><span class="ft">${cardFace(e)}</span></button>`).join('')}</div><div id="cdn"></div>`,[]);
+ const cs=[...$('mb').querySelectorAll('.cd')];
+ cs.forEach(b=>b.onclick=()=>{
+  cs.forEach(x=>x.disabled=true);
+  const i=+b.dataset.i;b.classList.add('flip');
+  setTimeout(()=>{cs.forEach((x,j)=>{if(j!==i){x.classList.add('flip','dim')}});
+   $('cdn').innerHTML=`<div class="ch"><button>翻開「${esc(hand[i].t)}」</button></div>`;
+   const go=$('cdn').querySelector('button');go.focus();go.onclick=()=>{closeModal();Q.unshift(hand[i]);runQueue()}},reduce()?0:650);
+ });
+}
+
+// ================= turn =================
 function endTurn(){
- if(S.over||!$('ov').classList.contains('hidden'))return;
+ if(S.over||busy||!$('ov').classList.contains('hidden'))return;
  const step=quarterly()?Math.min(13,left()-26):1;
  S.week+=step;
  let inc=(S.office==='li'?11000:0)-4000;if(perk('shop'))inc+=6000;S.money+=inc*step;
@@ -675,129 +844,131 @@ function endTurn(){
  S.online=clamp(S.online-.3*step+(perk('influencer')?step:0));
  if(perk('reporter'))S.fame+=.3*step;
  S.fame=clamp(S.fame);
- S.opps.forEach(o=>o.str+=step*(campaign()?.32:.08));
  log(step>1?`三個月過去了。收支 ${money(inc*step)}`:`新的一週開始。收支 ${money(inc)}`);
- // events
- const n=step>1?2:R()<.6?1:0,pool=E.filter(e=>!e.cond||e.cond());
- for(let i=0;i<n&&pool.length;i++)Q.push(pool.splice(Math.floor(R()*pool.length),1)[0]);
+ oppTurn(step);
  if(S.dirty>0&&R()<S.dirty*.04*step+(S.integ<30?.05:0))Q.unshift(SCANDAL);
+ Q.push({draw:true});if(step>1)Q.push({draw:true});
  if(left()<=2&&left()>0&&S.reg&&!S.debated){S.debated=true;Q.push({debate:true})}
- if(left()===12)Q.push({t:'選戰開跑',sc:'truck',x:()=>`距離${S.edate}投票只剩 12 週！參選登記開始，宣傳車、看板、造勢晚會等選戰行動解鎖。從現在起每回合為一週。`,ch:[{t:'衝了！',f(){return '選戰正式開打。'}}]});
- if(left()===26&&S.week>26)Q.push({t:'選舉年',sc:'board',x:()=>'離選舉剩下半年，從現在起每回合為一週。',ch:[{t:'知道了',f(){return '倒數開始。'}}]});
- if(left()<=0)pendingElection=true;
- if(S.money<-100000){S.over='broke'}
+ if(left()===12)Q.unshift({t:'選戰開跑',g:'戰',luck:'mid',sc:'truck',x:()=>`距離${S.edate}投票只剩 12 週！參選登記開始，宣傳車、看板、造勢晚會等選戰行動解鎖。從現在起每回合為一週。`,ch:[{t:'衝了！',f(){return '選戰正式開打。'}}]});
+ if(left()===26&&S.week>26)Q.unshift({t:'選舉年',g:'選',luck:'mid',sc:'board',x:()=>'離選舉剩下半年，從現在起每回合為一週。',ch:[{t:'知道了',f(){return '倒數開始。'}}]});
+ if(left()<=0){pendingElection=true;Q.length=0}
+ if(S.money<-100000)S.over='broke';
  updatePoll();commit();runQueue();
 }
 function runQueue(){
  if(S.over==='broke')return ending();
  const e=Q.shift();
- if(e){if(e.debate)return debate();return modal(e.t,`<p>${esc(e.x())}</p>`,e.ch.map(c=>({t:c.t,sub:c.sub,dis:c.dis&&c.dis(),f(){const m=c.f();log(`【${e.t}】${m}`);return m}})),false,scene(e.sc,{label:e.lab}))}
+ if(e){
+  if(e.debate)return debate();
+  if(e.draw)return drawCards();
+  const chs=e.g==='通'?mrtChoices():e.ch;
+  return modal(e.t,`<p>${esc(e.x())}</p>`,chs.map(c=>({t:c.t,sub:c.sub,dis:c.dis&&c.dis(),keep:!!c.duel,f(){
+   if(c.duel){const d=c.duel;return duelModal({title:e.t,sc:d.sc,c:{title:e.t},o:d.o,stat:d.stat,what:c.t,resolve:w=>w?d.win():d.lose()})}
+   lastRoll=null;const m=c.f();log(`【${e.t}】${m}`);
+   return lastRoll?{m,r:lastRoll}:m}})),false,scene(e.sc,{label:e.lab,title:e.t,opp:e.opp,troll:e.troll}));
+ }
  if(pendingElection){pendingElection=false;election()}
 }
 
-// ---------- debate ----------
+// ================= debate =================
 const MOVES={policy:'提出具體政策',attack:'攻擊對手弱點',emotion:'打感情牌'};
 const BEATS={policy:'attack',attack:'emotion',emotion:'policy'};
 function debate(){
- const opp=topOpp(),topics=[...new Set((S.target==='li'?[S.home]:zoneDs()).map(d=>DM[d].c)),'清廉與誠信','未來願景'];
- const st={round:0,score:0,opp,topics:topics.slice(0,3),style:pick(['policy','attack','emotion'])};
- const next=(msg)=>{
+ const opp=topOpp();if(!opp)return runQueue();
+ const topics=[...new Set(raceDs().map(d=>DM[d].c)),'清廉與誠信','未來願景'];
+ const st={round:0,score:0,style:pick(Object.keys(MOVES))};
+ const next=msg=>{
   if(st.round>=3){S.debate=Math.max(-4,st.score);const m=`政見發表會結束，你的整體表現${st.score>=6?'大獲好評':st.score>=2?'中規中矩':'不太理想'}。選戰加分 ${f1(S.debate)}`;log(m);commit();
-   return modal('政見發表會',`${msg?`<div class="result">${esc(msg)}</div>`:''}<p>${esc(m)}</p>`,[{t:'繼續',f(){return null}}])}
+   return modal('政見發表會',`${msg?`<div class="result">${esc(msg)}</div>`:''}<p>${esc(m)}</p>`,[{t:'繼續',f(){return null}}],false,scene('debate',{opp,title:'政見發表會'}))}
   const om=R()<.55?st.style:pick(Object.keys(MOVES));
-  let hint='';if(S.st.strat>=35){const right=R()<.45+S.st.strat/200;hint=`幕僚分析：對手這一輪可能會「${MOVES[right?om:pick(Object.keys(MOVES).filter(k=>k!==om))]}」。`}
-  const topic=st.topics[st.round%st.topics.length];
-  modal(`政見發表會 第 ${st.round+1} 輪`,`${msg?`<div class="result">${esc(msg)}</div>`:''}<p>題目：<b>${esc(topic)}</b>。對手是${esc(opp.name)}（${PARTIES[opp.party].n}）。</p><p class="note">政策勝攻擊，攻擊勝感情，感情勝政策。${esc(hint)}</p>`,
+  let hint='';if(S.st.strat>=35){const ok=R()<.45+S.st.strat/200;hint=`幕僚分析：對手這一輪可能會「${MOVES[ok?om:pick(Object.keys(MOVES).filter(k=>k!==om))]}」。`}
+  modal(`政見發表會 第 ${st.round+1} 輪`,`${msg?`<div class="result">${esc(msg)}</div>`:''}<p>題目：<b>${esc(topics[st.round%topics.length])}</b>。對手是${esc(opp.name)}（${PARTIES[opp.party].n}）。</p><p class="note">政策勝攻擊，攻擊勝感情，感情勝政策。平手時擲骰比口才。${esc(hint)}</p>`,
    Object.entries(MOVES).map(([k,t])=>({t,keep:true,f(){
     st.round++;let r;
     if(BEATS[k]===om){const g=3+S.st.eloq/25;st.score+=g;r=`對手選擇「${MOVES[om]}」，你完勝這一輪！（+${f1(g)}）`;addStat('eloq',.5)}
     else if(BEATS[om]===k){st.score-=1.5;r=`對手選擇「${MOVES[om]}」，你被壓著打。（-1.5）`}
-    else{st.score+=1;r=`雙方都「${MOVES[om]}」，平分秋色。（+1）`}
-    next(r)}})),false,scene('debate',{opp}));
+    else{const a=roll2(mod(S.st.eloq)),b=roll2(mod(opp.eloq));if(a.t>=b.t){st.score+=2;r=`雙方都「${MOVES[om]}」，擲骰比口才 ${a.t} 對 ${b.t}，你略勝一籌。（+2）`}else{r=`雙方都「${MOVES[om]}」，擲骰比口才 ${a.t} 對 ${b.t}，對手略勝。（+0）`}}
+    next(r)}})),false,scene('debate',{opp,title:'政見發表會'}));
  };
  next('');
 }
 
-// ---------- election ----------
+// ================= election =================
 function election(){
  if(!S.reg){const m=`你沒有登記參選，只能眼睜睜看著${S.edate}的選舉落幕。`;log(m);nextCycle(false);
   return modal('選舉日',`<p>${esc(m)}</p><p>四年後再來吧。</p>`,[{t:'繼續',f(){return null}}])}
  const li=S.target==='li',z=ZONES[zoneOf()];
  const voters=li?Math.round(rnd(2600,3400)):Math.round(zoneDs().reduce((a,d)=>a+DM[d].pop,0)*10000*.62);
- const c=[{name:S.name,party:S.party,me:true,sc:Math.max(1,myScore()*rnd(.92,1.08))},...S.opps.map(o=>({name:o.name,party:o.party,sc:Math.max(1,o.str*rnd(.9,1.1))}))];
+ const c=[{name:S.name,party:S.party,me:true,sc:Math.max(1,myScore()*rnd(.92,1.08))},...live().map(o=>({name:o.name,party:o.party,sc:Math.max(1,o.str*rnd(.9,1.1))}))];
  const t=c.reduce((a,x)=>a+x.sc,0);c.forEach(x=>x.v=Math.round(voters*x.sc/t));
  const rank=[...c].sort((a,b)=>b.v-a.v),seats=li?1:z.seats;rank.forEach((x,i)=>x.win=i<seats);
- const me=c[0],share=me.v/voters*100;
+ const meC=c[0],share=meC.v/voters*100;
  if(share>=10)S.money+=li?10000:200000;
  const order=[...c].sort(()=>R()-.5),max=rank[0].v;
- const html=`<p>${esc(targetName())}　應選 ${seats} 席，投票數 ${voters.toLocaleString('zh-TW')} 票</p><div class="count" id="cnt">${order.map((x,i)=>`<div class="pr ${x.me?'me':''}" data-i="${i}"><span>${esc(x.name)}<small style="color:${PARTIES[x.party].c}"> ${PARTIES[x.party].n}</small></span><span class="bar"><i style="width:0"></i></span><em>0</em></div>`).join('')}</div><div id="cres"></div>`;
- modal('開票夜',html,[]);
- const curves=order.map(()=>rnd(.75,1.3)),rows=[...document.querySelectorAll('#cnt .pr')],dur=matchMedia('(prefers-reduced-motion: reduce)').matches?1:5200,t0=performance.now();
+ modal('開票夜',`<p>${esc(targetName())}　應選 ${seats} 席，投票數 ${voters.toLocaleString('zh-TW')} 票</p><div class="count" id="cnt">${order.map(x=>`<div class="pr ${x.me?'me':''}"><span>${emb(x.party,8)}${esc(x.name)}</span><span class="bar"><i style="width:0;background:${x.me?'var(--ki)':PARTIES[x.party].c}"></i></span><em>0</em></div>`).join('')}</div><div id="cres"></div>`,[]);
+ const curves=order.map(()=>rnd(.75,1.3)),rows=[...document.querySelectorAll('#cnt .pr')],dur=reduce()?1:5200,t0=performance.now();
  const frame=now=>{const p=Math.min(1,(now-t0)/dur);
   order.forEach((x,i)=>{const v=Math.round(x.v*p**curves[i]);rows[i].querySelector('i').style.width=v/max*100+'%';rows[i].querySelector('em').textContent=v.toLocaleString('zh-TW')});
   if(p<1)return requestAnimationFrame(frame);
-  order.forEach((x,i)=>x.win&&rows[i].classList.add('win'));
-  finishElection(me,rank,share);
- };
+  finishElection(meC,rank,share)};
  requestAnimationFrame(frame);
 }
-function finishElection(me,rank,share){
- const li=S.target==='li',pos=rank.indexOf(me)+1,tn=targetName();
- let msg,stamp;
- if(me.win){stamp='當選';msg=li?`恭喜！你以 ${me.v.toLocaleString('zh-TW')} 票（${f1(share)}%）擊敗現任里長，當選${tn}！接下來四年，目標是台北市議員。`
-  :`恭喜！你以第 ${pos} 高票當選台北市議員！`;S.wins.push(tn)}
- else{stamp='落選';msg=`你獲得 ${me.v.toLocaleString('zh-TW')} 票（${f1(share)}%），排名第 ${pos}，可惜落選了。${share>=10?'保證金已退還。':'得票未達 10%，保證金被沒收。'}`}
+function finishElection(meC,rank,share){
+ const li=S.target==='li',pos=rank.indexOf(meC)+1,tn=targetName();let msg,stamp;
+ if(meC.win){stamp='當選';msg=li?`恭喜！你以 ${meC.v.toLocaleString('zh-TW')} 票（${f1(share)}%）當選${tn}！接下來四年，目標是台北市議員。`:`恭喜！你以第 ${pos} 高票當選台北市議員！`;S.wins.push(tn)}
+ else{stamp='落選';msg=`你獲得 ${meC.v.toLocaleString('zh-TW')} 票（${f1(share)}%），排名第 ${pos}，可惜落選了。${share>=10?'保證金已退還。':'得票未達 10%，保證金被沒收。'}`}
  log(`【開票】${msg}`);
  $('cres').innerHTML=`<div class="stamp">${stamp}</div><p>${esc(msg)}</p>`;
  const btn=document.createElement('div');btn.className='ch';btn.innerHTML='<button>繼續</button>';
  btn.firstChild.onclick=()=>{
-  if(me.win&&!li){S.office='council';S.over='win';commit();return ending()}
-  if(me.win){S.office='li';S.target='council';nextCycle(true)}
-  else{if(!li)S.office=S.office==='li'?'none':S.office;S.opps.forEach(o=>o.str+=2);nextCycle(false)}
-  closeModal();commit();
-  toast(`下一場選舉：${S.edate}`);
- };
+  if(meC.win&&!li){S.office='council';S.over='win';commit();return ending()}
+  if(meC.win){S.office='li';S.target='council';nextCycle(true)}
+  else{if(!li&&S.office==='li')S.office='none';live().forEach(o=>o.str+=2);nextCycle(false)}
+  closeModal();commit();toast(`下一場選舉：${S.edate}`)};
  $('cres').append(btn);
 }
 function nextCycle(won){
  const e=elecWeek(wdate(S.ew).getUTCFullYear()+4);S.ew=e.w;S.edate=e.s;
  S.reg=false;S.cp=0;S.debate=0;S.debated=false;S.dirty=Math.max(0,S.dirty-1);
- if(S.target==='council'&&(won||S.opps.length<2))S.opps=makeCouncilOpps();
+ if(S.target==='council'&&(won||S.opps.length<3))S.opps=makeCouncilOpps();
+ else S.opps.forEach(o=>{o.out=false;o.ally=false});
  log(`下一個目標：${S.edate} ${targetName()}選舉。`);updatePoll();
 }
 function ending(){
  const win=S.over==='win';
- modal(win?'第一章完':'選戰結束',`${win?'<div class="stamp">當選</div>':''}<p>${win?`${esc(S.name)}從無名小卒一路打拚，成為台北市議員。立法委員、市長之路，就在前方（下一章開發中）。`:'競選資金周轉不靈，負債累累，你只好退出政壇。'}</p>
+ modal(win?'第一章完':'選戰結束',`${win?scene('rally',{title:'當選'})+'<div class="stamp">當選</div>':''}<p>${win?`${esc(S.name)}從無名小卒一路打拚，成為台北市議員。立法委員、市長之路，就在前方（下一章開發中）。`:'競選資金周轉不靈，負債累累，你只好退出政壇。'}</p>
  <p>經歷：${esc(S.wins.join('、')||'無')}<br>名聲 ${Math.round(S.fame)}　清廉 ${Math.round(S.integ)}　政績 ${f1(S.record)}</p>`,
  [{t:'重新開始',keep:true,f(){try{localStorage.removeItem(SAVE)}catch(e){}location.reload()}}]);
 }
 
-// ---------- ui ----------
+// ================= ui =================
 function modal(title,html,choices,cancel,scn=''){
- $('mt').textContent=title;$('mb').innerHTML=scn+html+(choices.length||cancel?`<div class="ch">${choices.map((c,i)=>`<button data-i="${i}" ${c.dis?'disabled':''}>${esc(c.t)}${c.sub?`<small>${esc(c.sub)}</small>`:''}</button>`).join('')}${cancel?'<button data-x>取消</button>':''}</div>`:'');
+ $('mt').textContent=title;$('mb').innerHTML=scn+html+(choices.length||cancel?`<div class="ch">${choices.map((c,i)=>`<button data-i="${i}" ${c.dis?'disabled':''}>${esc(c.t)}${c.sub?`<small>${esc(c.sub)}</small>`:''}</button>`).join('')}${cancel?'<button data-x>關閉</button>':''}</div>`:'');
  $('ov').classList.remove('hidden');
  $('mb').querySelectorAll('.ch button').forEach(b=>b.onclick=()=>{
   if(b.hasAttribute('data-x')){closeModal();return runQueue()}
-  const c=choices[+b.dataset.i],m=c.f();
+  const c=choices[+b.dataset.i],res=c.f();
   if(c.keep)return;
-  if(m){commit();$('mb').innerHTML=`${scn}<div class="result">${esc(m)}</div><div class="ch"><button>繼續</button></div>`;$('mb').querySelector('button').onclick=()=>{closeModal();runQueue()};$('mb').querySelector('button').focus()}
+  if(res){commit();const m=res.m||res,r=res.r;
+   $('mb').innerHTML=`${scn}${r?`<div class="roll"><div class="dice" id="dz"><div class="pair" data-s="0">${dieSvg(0)+dieSvg(0)}</div></div><div>${tierHtml(r)}<span class="sum">${r.a} ＋ ${r.b} ＋ ${r.md} ＝ ${r.t}</span></div></div>`:''}<div class="result">${esc(m)}</div><div class="ch"><button>繼續</button></div>`;
+   const nb=$('mb').querySelector('.ch button');nb.onclick=()=>{closeModal();runQueue()};
+   if(r)tumble([{r}],()=>nb.focus());else nb.focus()}
   else{closeModal();runQueue()}
  });
  $('mb').querySelector('button')?.focus();
 }
 function closeModal(){$('ov').classList.add('hidden');render()}
-let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.remove('hidden');clearTimeout(tt);tt=setTimeout(()=>t.classList.add('hidden'),2600)}
-
-function bar(v,cls=''){return `<span class="bar ${cls}"><i style="width:${clamp(v)}%"></i></span>`}
-function portrait(){return `<svg viewBox="0 0 72 72" aria-hidden="true"><path d="M10 72c2-16 12-22 26-22s24 6 26 22z" fill="${vest()}" stroke="#0002"/><path d="M30 50h12l-6 10z" fill="#fff"/><path d="M14 58 L52 72 h-10 L14 62z" fill="#f5c400" opacity=".95"/><rect x="31" y="40" width="10" height="10" fill="#e9b99a"/><ellipse cx="36" cy="30" rx="13" ry="15" fill="#f2c7a8"/><path d="M22 28c0-12 7-17 14-17s15 5 14 17c-3-6-8-8-14-8s-11 2-14 8z" fill="#2a1d18"/><circle cx="31" cy="31" r="1.6" fill="#2a1d18"/><circle cx="41" cy="31" r="1.6" fill="#2a1d18"/><path d="M31 38q5 4 10 0" stroke="#a0453a" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>`}
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.remove('hidden');clearTimeout(tt);tt=setTimeout(()=>t.classList.add('hidden'),2800)}
+const bar=(v,cls='')=>`<span class="bar ${cls}"><i style="width:${clamp(v)}%"></i></span>`;
+function portrait(){return `<svg class="pt" viewBox="0 0 72 72" aria-hidden="true"><path d="M10 72c2-16 12-22 26-22s24 6 26 22z" fill="${vest()}" stroke="#2a211b" stroke-width="1.5"/><path d="M30 50h12l-6 10z" fill="#f6eedb"/><path d="M14 58 L52 72 h-10 L14 62z" fill="#d6a23a"/><rect x="31" y="40" width="10" height="10" fill="#e8c09a"/><ellipse cx="36" cy="30" rx="13" ry="15" fill="#f2d3b4" stroke="#2a211b" stroke-width="1.5"/><path d="M22 28c0-12 7-17 14-17s15 5 14 17c-3-6-8-8-14-8s-11 2-14 8z" fill="#2a1d18"/><path d="M28 31 q3 -2 5 0 M39 31 q3 -2 5 0" stroke="#2a1d18" stroke-width="1.6" fill="none"/><path d="M32 38q4 3 8 0" stroke="#8a3a2a" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`}
 
 function render(){
  if(!S)return;
- const L=left(),q=quarterly();
+ const L=left();
  $('meta').innerHTML=`<span>${dstr(S.week)}</span><span>投票日 <b>${S.edate}</b></span><span>倒數 <b>${L}</b> 週</span>`;
- $('endBtn').textContent=q?'結束本季（三個月）':'結束本週';
+ $('endBtn').textContent=quarterly()?'結束本季（三個月）':'結束本週';
  const p=PARTIES[S.party];
- $('profile').innerHTML=`<div class="who">${portrait()}<div><b>${esc(S.name)}</b><span>${esc(officeName())}</span><br><span class="tag" style="background:${p.c}">${emb(S.party,8)}${p.n}</span></div></div>
+ $('profile').innerHTML=`<div class="who">${portrait()}<div><b>${esc(S.name)}</b><span>${esc(officeName())}</span><br><span class="tag" style="background:${p.c}">${emb(S.party,7)}${p.n}</span></div></div>
   <div class="money">${money(S.money)}</div><div class="note" style="margin-bottom:8px">競選資金</div>
   <div class="stat"><span>體力</span>${bar(S.sta/S.staMax*100,'g')}<em>${Math.round(S.sta)}</em></div>
   ${Object.entries(STATN).map(([k,n])=>`<div class="stat"><span>${n}</span>${bar(S.st[k])}<em>${Math.round(S.st[k])}</em></div>`).join('')}
@@ -805,56 +976,56 @@ function render(){
   <div class="stat"><span>清廉</span>${bar(S.integ)}<em>${Math.round(S.integ)}</em></div>
   <div class="stat"><span>網路聲量</span>${bar(S.online)}<em>${Math.round(S.online)}</em></div>
   <div class="stat"><span>政績</span>${bar(S.record*3)}<em>${f1(S.record)}</em></div>`;
- $('npcs').innerHTML=S.npcs.map(n=>`<div class="stat" title="${esc(n.perk)}"><span style="width:auto">${esc(n.name)}</span>${bar(n.rel,n.rel>=60?'g':'')}<em>${Math.round(n.rel)}</em></div><div class="note" style="margin:-4px 0 6px">${esc(n.role)}·${n.d}${n.rel>=60?'　支持中':''}</div>`).join('');
+ $('npcs').innerHTML=S.npcs.map(n=>`<div class="stat" title="${esc(n.perk)}"><span>${esc(n.name)}</span>${bar(n.rel,n.rel>=60?'g':'')}<em>${Math.round(n.rel)}</em></div><div class="note" style="margin:-4px 0 6px">${esc(n.role)}·${n.d}${n.rel>=60?'　支持中':''}</div>`).join('');
  drawMap();
- if(sel){const d=DM[sel];$('dinfo').innerHTML=`你在 <b>${sel}區</b>　選民約 ${d.pop} 萬　關心議題：<b>${d.c}</b>　${ZONES[d.z].n}　基本盤（遊戲設定）：${['MX','XC','QL'].map(k=>`${PARTIES[k].n} ${Math.round(d.l[k]*100)}%`).join('、')}`}
- else $('dinfo').textContent=S.target==='li'?`你的戰場是${S.home}區${S.li}。粗框為選區範圍。`:`你的戰場是${ZONES[zoneOf()].n}。粗框為選區範圍。`;
+ const d=DM[sel];
+ $('dinfo').innerHTML=`你在 <b>${sel}區</b>　選民約 ${d.pop} 萬　關心議題：<b>${d.c}</b>　${ZONES[d.z].n}${oppsHere().length?`　<b style="color:var(--shu)">對手在此：${oppsHere().map(o=>esc(o.name)).join('、')}</b>`:''}`;
  const seats=S.target==='li'?1:ZONES[zoneOf()].seats;
  $('goal').innerHTML=`<h3>目標：${esc(targetName())}</h3>
-  <p>${L>12?`參選登記將於投票前 12 週開始。`:S.reg?'<b>已完成參選登記。</b>':regOpen()?'<b style="color:var(--red2)">參選登記進行中，請盡快完成登記！</b>':'已過登記期限。'}　應選 ${seats} 席，候選人 ${S.opps.length+1} 人。選戰聲勢 ${Math.round(S.cp)}${S.debate?`，政見會 ${f1(S.debate)}`:''}</p>
-  <div class="poll"><div class="note">最新民調（誤差 ±${f1(S.pollErr||5)}%，謀略越高越準）</div>
-  ${S.poll.map((x,i)=>`<div class="pr ${x.me?'me':''} ${i===seats?'cut':''}"><span>${emb(x.party,8)}${esc(x.name)} <small style="color:${PARTIES[x.party].c}">${PARTIES[x.party].n}</small></span><span class="bar"><i style="width:${x.p/S.poll[0].p*100}%;background:${x.me?'var(--gold)':PARTIES[x.party].c}"></i></span><em>${f1(x.p)}%</em></div>`).join('')}</div>`;
+  <p>${L>12?'參選登記將於投票前 12 週開始。':S.reg?'<b>已完成參選登記。</b>':regOpen()?'<b style="color:var(--shu)">參選登記進行中，請盡快完成登記！</b>':'已過登記期限。'}　應選 ${seats} 席，候選人 ${live().length+1} 人。選戰聲勢 ${Math.round(S.cp)}${S.debate?`，政見會 ${f1(S.debate)}`:''}</p>
+  <div class="poll"><div class="note">最新民調（誤差 ±${f1(S.pollErr||5)}%）。點對手可查看與交手。</div>
+  ${S.poll.map((x,i)=>{const o=S.opps.find(o=>o.name===x.name&&!x.me);return `<${x.me?'div':'button'} class="pr ${x.me?'me':''} ${i===seats?'cut':''}" ${o?`data-o="${esc(o.name)}"`:''}><span>${emb(x.party,8)}${esc(x.name)}${o?.ally?' ·盟':''}</span><span class="bar"><i style="width:${x.p/S.poll[0].p*100}%;background:${x.me?'var(--ki)':PARTIES[x.party].c}"></i></span><em>${f1(x.p)}%</em></${x.me?'div':'button'}>`}).join('')}
+  ${S.opps.filter(o=>o.out).map(o=>`<div class="pr out"><span>${esc(o.name)}</span><span>已退選</span><em></em></div>`).join('')}</div>`;
+ $('goal').querySelectorAll('button.pr').forEach(b=>b.onclick=()=>oppCard(S.opps.find(o=>o.name===b.dataset.o)));
  const groups=[...new Set(A.map(a=>a.g))];
  $('acts').innerHTML=groups.map(g=>{
   const items=A.filter(a=>a.g===g&&(g!=='選戰衝刺'||campaign())&&(g!=='里長職務'||S.office==='li'));
   if(!items.length)return '';
-  return `<h4>${g}</h4>`+items.map(a=>{const r=reason(a),c=costOf(a);return `<button class="act" data-a="${a.id}" ${r?'disabled':''}><span><b>${a.n}</b><small>${r||a.d}${a.usesD&&!r?`（在${sel}）`:''}</small></span><span class="cost">${a.sta?`體力 ${a.sta}`:''}${c?`<br>${money(c)}`:''}</span></button>`}).join('');
+  return `<h4>${g}</h4>`+items.map(a=>{const r=reason(a),c=costOf(a);return `<button class="act" data-a="${a.id}" ${r?'disabled':''}><span><b>${a.n}</b><small>${r||a.d}${a.usesD&&!r?`（在${sel}）`:''}</small></span><span class="cost">${a.stat?`<span class="dz">擲骰·${STATN[a.stat]}</span><br>`:''}${a.sta?`體力 ${a.sta}`:''}${c?`<br>${money(c)}`:''}</span></button>`}).join('');
  }).join('');
  $('acts').querySelectorAll('.act').forEach(b=>b.onclick=()=>doAct(b.dataset.a));
- $('log').innerHTML=S.log.slice(0,30).map(l=>{const d=wdate(l.w);return `<li><time>${d.getUTCFullYear()}/${d.getUTCMonth()+1}/${d.getUTCDate()}</time>${esc(l.t)}</li>`}).join('');
+ $('log').innerHTML=S.log.slice(0,30).map(l=>{const dd=wdate(l.w);return `<li><time>${dd.getUTCFullYear()}/${dd.getUTCMonth()+1}/${dd.getUTCDate()}</time>${esc(l.t)}</li>`}).join('');
  $('endBtn').disabled=!!S.over;
 }
 function commit(){S.fame=clamp(S.fame);try{localStorage.setItem(SAVE,JSON.stringify(S))}catch(e){}render()}
 
-// ---------- boot ----------
+// ================= boot =================
 let bgSel='youth';
 function setup(){
  $('phome').innerHTML=D.map(d=>`<option ${d.id==='萬華'?'selected':''}>${d.id}</option>`).join('');
  const drawBgs=()=>{$('bgs').innerHTML=BGS.map(b=>`<button aria-pressed="${b.id===bgSel}" data-b="${b.id}"><b>${b.n}</b><small>${b.d}<br>資金 ${money(b.money)}</small></button>`).join('');
   $('bgs').querySelectorAll('button').forEach(x=>x.onclick=()=>{bgSel=x.dataset.b;drawBgs()})};
  drawBgs();
- $('startBtn').onclick=()=>{const n=$('pname').value.trim()||'林志明';newGame(n,bgSel,$('phome').value);sel=S.at=S.home;heroXY=null;show()};
- $('endBtn').onclick=()=>{if(!busy)endTurn()};
+ $('startBtn').onclick=()=>{newGame($('pname').value.trim()||'林志明',bgSel,$('phome').value);sel=S.home;heroXY=null;show()};
+ $('endBtn').onclick=endTurn;
  $('vTp').onclick=()=>{view='tp';drawMap()};
  $('vTw').onclick=()=>{view='tw';drawMap()};
- $('helpBtn').onclick=()=>modal('遊戲說明',`<p>你的目標：先當選里長，再挑戰台北市議員。</p>
-  <p><b>每回合</b>可以做數個行動，消耗體力與資金，然後按「結束本週」。平時每回合為一季，選前半年改為一週。</p>
-  <p><b>移動</b>：點地圖上的行政區，你的候選人會走過去；掃街、跑攤、宣傳車都在你所在的區進行。點人物圖釘可以直接前往拜訪。</p><p><b>支持度</b>：里長選舉只看你的戶籍區；議員選舉看整個選區（粗框）。</p>
-  <p><b>人脈</b>：地方人士關係達 60 會支持你，帶來選票或特殊效果。</p>
-  <p><b>參選登記</b>：投票前 12 週到 3 週之間，記得去登記，否則白忙一場。選前兩週會有政見發表會。</p>
+ $('helpBtn').onclick=()=>modal('遊戲說明',`<p>目標：先當選里長，再挑戰台北市議員。</p>
+  <p><b>擲骰</b>：大部分行動都要擲兩顆骰子，加上能力加成（能力值 ÷ 15）。7 以上小吉、10 以上吉、14 以上或雙六大吉；雙一是大凶，會出包。</p>
+  <p><b>時事卡</b>：每回合結束抽一張卡，三選一，翻開後觸發事件。</p>
+  <p><b>移動</b>：點地圖行政區，候選人會走過去。圓形圖釘是地方人士，方形圖釘是對手。</p>
+  <p><b>對手</b>：對手會移動、累積聲勢、放話攻擊你。走到對手所在的區，就能寒暄、嗆聲、挖角樁腳；議員選舉還能結盟，選前可以勸退。</p>
+  <p><b>參選登記</b>：投票前 12 週到 3 週之間要去登記。選前兩週有政見發表會。</p>
   <p><b>清廉</b>：收黑錢、爆黑料雖然有效，但可能引爆醜聞。</p>`,[{t:'了解',f(){return null}}]);
  $('menuBtn').onclick=()=>modal('選單','<p>遊戲每個行動後會自動存檔在這台裝置的瀏覽器。</p>',[
-  {t:S.fx===false?'開啟行動插畫':'關閉行動插畫（加快節奏）',f(){S.fx=S.fx===false;commit();return S.fx?'已開啟行動插畫。':'已關閉行動插畫，結果改用提示訊息顯示。'}},
+  {t:S.fx===false?'開啟插畫與擲骰畫面':'關閉插畫與擲骰畫面（加快節奏）',f(){S.fx=S.fx===false;commit();return S.fx?'已開啟插畫與擲骰畫面。':'已關閉，結果改用提示訊息顯示。'}},
   {t:'回到標題畫面',keep:true,f(){location.reload()}},
   {t:'刪除存檔並重新開始',keep:true,f(){try{localStorage.removeItem(SAVE)}catch(e){}location.reload()}}],true);
  let saved=null;try{saved=JSON.parse(localStorage.getItem(SAVE)||'null')}catch(e){}
- if(saved&&saved.v===1){$('contRow').classList.remove('hidden');$('contInfo').textContent=`${saved.name}·${dstr(saved.week)}`;$('contBtn').onclick=()=>{S=saved;sel=S.at||S.home;show();if(S.over)ending()}}
+ if(saved&&saved.v>=1){$('contRow').classList.remove('hidden');$('contInfo').textContent=`${saved.name}·${dstr(saved.week)}`;$('contBtn').onclick=()=>{S=migrate(saved);sel=S.at||S.home;show();if(S.over)ending()}}
 }
 function show(){$('title').classList.add('hidden');$('game').classList.remove('hidden');commit();window.scrollTo(0,0)}
-function start(data){
- setup();
- if(data&&data.v===1&&!data.over){S=data;sel=S.at||S.home;show()}
-}
+function start(data){setup();if(data&&data.v>=1&&!data.over){S=migrate(data);sel=S.at||S.home;show()}}
 window.claude?.hot?.snapshot?.(()=>S||{});
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
