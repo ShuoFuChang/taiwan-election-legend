@@ -75,3 +75,14 @@
 
 ## 存檔搬移
 - 選單或標題畫面的「匯出存檔／匯入存檔」：用存檔碼或下載的 .txt 檔，在線上版、離線檔、不同瀏覽器或裝置間搬移進度
+
+## 手機離線玩（加入主畫面）
+
+遊戲可以當成手機 App 離線玩，但需要放在 HTTPS 網址上（例如 GitHub Pages）：
+
+1. repo 的 Settings → Pages → Source 選 `Deploy from a branch`，分支 `main`、資料夾 `/ (root)`，按 Save。
+2. 等一兩分鐘，用 iPhone 的 Safari 打開 Pages 網址（`https://<帳號>.github.io/taiwan-election-legend/`）。
+3. 按「分享」→「加入主畫面」。
+4. **在有網路時先從主畫面圖示打開一次**，之後就能在飛航模式下玩。
+
+主畫面 App 的存檔跟 Safari 分開；要搬進度請用「選單 → 匯出存檔／匯入存檔」。

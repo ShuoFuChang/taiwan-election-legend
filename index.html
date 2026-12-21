@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>台灣凍蒜風雲誌</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f3a5f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="凍蒜風雲誌">
+<link rel="apple-touch-icon" href="icon-180.png">
 <meta name="claude:search" content="浮世繪風格的台灣選舉策略遊戲《台灣凍蒜風雲誌》，可以從全台 22 縣市出發，當候選人或幕僚。玩家在真實邊界的台北十二區地圖上走動，擲骰子決定掃街、跑攤、造勢等行動成敗，每回合抽一張時事卡觸發突發事件，並與在地圖上移動的對手寒暄、嗆聲、挖角、結盟或勸退，還能拜會黨主席、市長、名嘴等虛構的政壇大咖，請他們站台、金援或喬事。先選里長，再挑戰市議員，政黨分藍、綠、白三色陣營。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&display=swap">
@@ -2304,6 +2311,7 @@ function importSave(){
 }
 
 // ================= boot =================
+try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 let bgSel='youth';
 function setup(){
  $('pcty').innerHTML=countyOpts().map(c=>`<option>${c}</option>`).join('');$('pcty').onchange=fillHome;fillHome();$('pboss').innerHTML=BIG.filter(b=>!b.tycoon&&!b.pundit).map(b=>`<option value="${b.id}">${b.name}（${PARTIES[b.party].n}・${b.title}）</option>`).join('');$('ppath').onchange=()=>$('pbossRow').classList.toggle('hidden',$('ppath').value!=='aide');
