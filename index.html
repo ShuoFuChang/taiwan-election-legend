@@ -358,6 +358,7 @@ header.hud .tools .endturn{width:auto;margin:0;background:var(--shu);border:2px 
 @keyframes fxC2{from{transform:rotate(0)}to{transform:translateX(-6px) rotate(-18deg)}}
 @keyframes fxF{0%{opacity:0;transform:translateY(12px)}12%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(-36px)}}
 @media(prefers-reduced-motion:reduce){.fxf{animation:none}}
+.era ul{list-style:none;margin:4px 0;padding:0}.era li{display:flex;gap:8px;align-items:baseline;padding:3px 0;border-bottom:1px dotted var(--line)}.era li span{min-width:5em;color:var(--mute,#6e6052)}.era li small{margin-left:auto;opacity:.75}
 </style>
 </head>
 <body>
@@ -415,6 +416,7 @@ header.hud .tools .endturn{width:auto;margin:0;background:var(--shu);border:2px 
    <div><label for="pcty">出身縣市</label><select id="pcty"></select></div>
    <div><label for="phome">戶籍鄉鎮市區</label><select id="phome"></select></div>
    <div><label for="pera">開局年代</label><select id="pera"><option value="1983">1983 戒嚴時期（黨外運動）</option><option value="1994">1994 民主化（首屆市長直選）</option><option value="2026" selected>2026 現代</option></select></div>
+   <div><label for="preal">歷史人物</label><select id="preal"><option value="1" selected>登場（依真實任期與選舉）</option><option value="0">不登場（全虛構）</option></select></div>
    <div><label for="pdiff">難度</label><select id="pdiff"><option value="0">輕鬆（收入多、對手弱）</option><option value="1" selected>普通</option><option value="2">困難（對手強、醜聞多）</option></select></div>
    <div><label for="ppath">起手路線</label><select id="ppath"><option value="cand">參選人（從里長選起）</option><option value="aide">幕僚（跟著大咖做起）</option></select></div>
    <div id="pbossRow" class="hidden"><label for="pboss">跟隨的老闆</label><select id="pboss"></select></div>
@@ -938,13 +940,13 @@ function oppPortrait(o){return `<svg viewBox="0 0 120 120" aria-hidden="true">${
 function oppCard(o){
  if(!o)return;
  const here=o.at===sel,p=PARTIES[o.party];
- modal(`對手 ${o.name}`,`<div class="opp">${oppPortrait(o)}<div><b>${esc(o.name)}</b><br>${emb(o.party,9)} ${p.n}·${PERS[o.pers]}<br><span class="note">${esc(o.note)}${o.ally?'·已結盟':''}</span></div></div>
+ modal(`對手 ${o.name}`,`<div class="opp">${oppPortrait(o)}<div><b>${esc(o.name)}</b><br>${emb(o.party,9)} ${o.pn||p.n}·${PERS[o.pers]}${o.real?'·歷史人物':''}<br><span class="note">${esc(o.note)}${o.ally?'·已結盟':''}</span></div></div>
   <div class="stat"><span>對你態度</span><span class="bar g"><i style="width:${o.rel}%"></i></span><em>${Math.round(o.rel)}</em></div>
   <p class="note">口才 ${o.eloq}　人脈 ${o.net}　謀略 ${o.strat}　民調約 ${f1(pollOf(o.name))}%　目前在 <b>${placeName(o.at)}</b></p>`,
   here?oppChoices(o):[{t:`前往${placeName(o.at)}找他`,sub:isCty(o.at)?'搭車前往（行動力 1、旅費 $3,000）':'走到對手所在地，就能交手',keep:true,f(){closeModal();if(isCty(o.at)||isCty(sel)){if(isCty(o.at)){view='tw';travelTo(o.at)}else walkTo(o.at)}else walkTo(o.at,()=>oppCard(o))}}],true);
 }
 function oppMenu(){const os=oppsHere();if(os.length===1)return oppCard(os[0]);
- modal('與對手交手',`<p>${townName(sel)}目前有這些對手：</p>`,os.map(o=>({t:`${o.name}（${PARTIES[o.party].n}·${PERS[o.pers]}）`,sub:`態度 ${Math.round(o.rel)}`,keep:true,f(){oppCard(o)}})),true)}
+ modal('與對手交手',`<p>${townName(sel)}目前有這些對手：</p>`,os.map(o=>({t:`${o.name}（${o.pn||PARTIES[o.party].n}·${PERS[o.pers]}）`,sub:`態度 ${Math.round(o.rel)}`,keep:true,f(){oppCard(o)}})),true)}
 function oppChoices(o){
  const myP=pollOf(S.name),theirP=pollOf(o.name),council=S.target!=='li';
  const L=[
@@ -972,7 +974,7 @@ function oppTurn(step){
   if(!met&&o.at===sel&&R()<(S.target==='li'?.22:.4))met=o;
  });
  const foes=live().filter(o=>!o.ally&&o.rel<45&&campaign());
- const atk=foes.find(o=>R()<{dirty:.3,tough:.18,gentle:.05}[o.pers]);
+ const atk=foes.find(o=>!o.real&&R()<{dirty:.3,tough:.18,gentle:.05}[o.pers]);
  if(atk)Q.push(attackCard(atk));
  else if(met)Q.push(encounterCard(met));
  // a dirty rival may poach one of your contacts
@@ -983,7 +985,7 @@ const attackCard=o=>({t:`${o.name}出招`,g:'攻',luck:'bad',sc:'news',lab:`${o.
  {t:'開記者會反擊',sub:'口才對決',duel:{o,stat:'eloq',sc:'duel',win:()=>{o.str-=3;S.fame+=2;return `你逐條反駁，${o.name}啞口無言。對手聲勢 -3，名聲 +2`},lose:()=>{raceDs().forEach(d=>addSup(d,-2));return '記者會火力不足，反而讓話題延燒。支持度 -2'}}},
  {t:'冷處理',f(){raceDs().forEach(d=>addSup(d,-1.2));return '話題慢慢冷卻，但還是造成一些傷害。支持度 -1.2'}},
  {t:'提告（30,000）',dis:()=>S.money<30000,f(){S.money-=30000;S.integ=clamp(S.integ+2);S.fame+=1;o.rel=clamp(o.rel-10);return '你委託律師提告，展現清白的決心。'}}]});
-const encounterCard=o=>({t:'狹路相逢',g:'逢',luck:'mid',sc:'duel',lab:'',opp:o,x:()=>`你在${townName(sel)}掃街時，迎面碰上${o.name}（${PARTIES[o.party].n}·${PERS[o.pers]}）的車隊。`,ch:[
+const encounterCard=o=>({t:'狹路相逢',g:'逢',luck:'mid',sc:'duel',lab:'',opp:o,x:()=>`你在${townName(sel)}掃街時，迎面碰上${o.name}（${o.pn||PARTIES[o.party].n}·${PERS[o.pers]}）的車隊。`,ch:[
  {t:'上前握手寒暄',f(){const g=4+S.st.charm/20;o.rel=clamp(o.rel+g);addSup(sel,.8);return `你們握手的照片上了地方新聞，選民覺得你有風度。對手態度 ${sgn(g)}`}},
  {t:'當場嗆聲',sub:'口才對決',duel:{o,stat:'eloq',sc:'duel',win:()=>{o.str-=2.5;addSup(sel,2);o.rel=clamp(o.rel-8);return `圍觀民眾為你鼓掌！${o.name}聲勢 -2.5`},lose:()=>{addSup(sel,-2);o.rel=clamp(o.rel-8);return `你被${o.name}當眾反嗆，影片被瘋傳。支持度 -2`}}},
  {t:'繞道避開',f(){return '你默默轉進小巷。'}}]});
@@ -1064,9 +1066,9 @@ const E=[
   {t:'下去扛轎',sub:'體力 -30',f(){S.sta=Math.max(0,S.sta-30);const g=addSup(S.home,4);npc('temple').rel=clamp(npc('temple').rel+10);return `你扛了一整天，肩膀都紅了。支持度 ${sgn(g)}，林主委關係 +10`}},
   {t:'捐香油錢（12,000）',dis:()=>S.money<12000,f(){S.money-=12000;npc('temple').rel=clamp(npc('temple').rel+6);addSup(S.home,1);return '香油錢名單上出現你的名字。林主委關係 +6'}},
   {t:'不參加',f(){npc('temple').rel=clamp(npc('temple').rel-5);return '林主委有點失望。關係 -5'}}]},
- {cond:()=>campaign()&&S.reg&&live().length,t:'神祕的牛皮紙袋',g:'黑',luck:'mid',sc:'envelope',x:()=>`有人塞給你一個信封，裡面是對手${topOpp().name}的「黑資料」。`,ch:[
-  {t:'召開記者會爆料',sub:'考驗謀略，失敗會被反咬',f(){const o=topOpp();S.integ=clamp(S.integ-12);S.dirty+=1;o.rel=clamp(o.rel-30);if(!chk(S.st.strat,45)){S.fame=clamp(S.fame-6);addSup(S.home,-4);return '資料被證實是造假的！你被反咬一口。名聲 -6，清廉 -12'}o.str-=7;return `媒體大幅報導，${o.name}聲勢重挫。但有人覺得你手段不乾淨。清廉 -12`}},
-  {t:'交給記者查證',sub:'考驗謀略',f(){if(chk(S.st.strat,50)){topOpp().str-=4;S.integ=clamp(S.integ+2);return '記者查證後披露部分屬實，你沒有沾到一點腥。對手聲勢下滑'}return '記者查不出結果，事情不了了之。'}},
+ {cond:()=>campaign()&&S.reg&&topFic(),t:'神祕的牛皮紙袋',g:'黑',luck:'mid',sc:'envelope',x:()=>`有人塞給你一個信封，裡面是對手${topFic().name}的「黑資料」。`,ch:[
+  {t:'召開記者會爆料',sub:'考驗謀略，失敗會被反咬',f(){const o=topFic();S.integ=clamp(S.integ-12);S.dirty+=1;o.rel=clamp(o.rel-30);if(!chk(S.st.strat,45)){S.fame=clamp(S.fame-6);addSup(S.home,-4);return '資料被證實是造假的！你被反咬一口。名聲 -6，清廉 -12'}o.str-=7;return `媒體大幅報導，${o.name}聲勢重挫。但有人覺得你手段不乾淨。清廉 -12`}},
+  {t:'交給記者查證',sub:'考驗謀略',f(){if(chk(S.st.strat,50)){topFic().str-=4;S.integ=clamp(S.integ+2);return '記者查證後披露部分屬實，你沒有沾到一點腥。對手聲勢下滑'}return '記者查不出結果，事情不了了之。'}},
   {t:'丟進碎紙機',f(){S.integ=clamp(S.integ+5);return '你決定打一場乾淨的選戰。清廉 +5'}}]},
  {t:'意外爆紅',g:'紅',luck:'good',sc:'phone',x:()=>`你在市場跟阿嬤殺價的影片被做成迷因，一天內轉傳十萬次。`,ch:[
   {t:'順勢拍續集',sub:'考驗魅力',f(){if(chk(S.st.charm,45)){S.online=clamp(S.online+8);S.fame+=2;return '續集比第一集還紅。網路聲量 +8，名聲 +2'}S.online=clamp(S.online+2);return '續集太刻意，被說「蹭流量」。網路聲量 +2'}},
@@ -1096,9 +1098,9 @@ const E=[
  {cond:()=>after(1998),t:'網路酸民出征',g:'酸',luck:'bad',sc:'phone',troll:1,x:()=>'一群酸民湧進你的粉專留言洗版。',ch:[
   {t:'幽默回應',sub:'考驗口才',f(){if(chk(S.st.eloq,50)){S.online=clamp(S.online+4);return '你的回覆被讚爆，酸民反而成了你的宣傳。網路聲量 +4'}S.online=clamp(S.online-4);return '回應被斷章取義，戰火更大。網路聲量 -4'}},
   {t:'關閉留言',f(){S.online=clamp(S.online-2);return '耳根清靜了，但也被說「玻璃心」。網路聲量 -2'}}]},
- {cond:()=>live().length,t:'對手失言',g:'失',luck:'good',sc:'news',lab:'候選人失言風波',x:()=>`${topOpp().name}在專訪中失言，引發輿論撻伐。`,ch:[
-  {t:'趁勢批評',f(){const o=topOpp();o.str-=3;o.rel=clamp(o.rel-10);return `你的批評被各大媒體引用。${o.name}聲勢 -3`}},
-  {t:'展現風度不追打',f(){const o=topOpp();o.str-=1.5;o.rel=clamp(o.rel+8);S.integ=clamp(S.integ+2);return `選民覺得你很有風度。${o.name}對你態度 +8`}}]},
+ {cond:()=>!!topFic(),t:'對手失言',g:'失',luck:'good',sc:'news',lab:'候選人失言風波',x:()=>`${topFic().name}在專訪中失言，引發輿論撻伐。`,ch:[
+  {t:'趁勢批評',f(){const o=topFic();o.str-=3;o.rel=clamp(o.rel-10);return `你的批評被各大媒體引用。${o.name}聲勢 -3`}},
+  {t:'展現風度不追打',f(){const o=topFic();o.str-=1.5;o.rel=clamp(o.rel+8);S.integ=clamp(S.integ+2);return `選民覺得你很有風度。${o.name}對你態度 +8`}}]},
  {cond:()=>after(1996,3,28),t:'捷運新線通車',g:'通',luck:'good',sc:'mrt',x:()=>'捷運新線剪綵，沿線行政區人潮湧現。你要到哪裡發傳單？',ch:null},
  {t:'媒體寒冬',g:'寒',luck:'bad',sc:'mic',x:()=>'選舉新聞被國際大事蓋過，沒人在意地方選舉。',ch:[{t:'只好認了',f(){S.fame=clamp(S.fame-2);S.cp=Math.max(0,S.cp-1);return '名聲 -2'}}]},
  {cond:()=>S.party!=='IND',t:'黨中央輔選',g:'黨',luck:'good',sc:'party',x:()=>`${PARTIES[S.party].n}黨主席南下……不，是北上來幫你站台！`,ch:[{t:'熱烈歡迎',f(){S.fame+=3;S.cp+=2;return '名聲 +3，選戰聲勢 +2'}}]},
@@ -1119,7 +1121,7 @@ E.push(
   {t:'力挺到底',f(){fav(S._lb,10);S.online=clamp(S.online-3);return `${S._lb.name}很感動，但網路上一片罵聲。器重度 +10，網路聲量 -3`}},
   {t:'切割表態',f(){fav(S._lb,-15);S.integ=clamp(S.integ+3);S.fame+=1;return `中間選民覺得你有原則，但${S._lb.name}記住了。器重度 -15`}},
   {t:'打太極',sub:'考驗口才',f(){if(chk(S.st.eloq,50))return '你的回答滴水不漏，記者問不出東西。';fav(S._lb,-5);S.online=clamp(S.online-2);return '你支支吾吾，被剪成迷因。'}}]},
- {cond:()=>S.office==='li',t:'市長視察',g:'視',luck:'good',sc:'boss',get boss(){return BM.mx2},x:()=>`${BM.mx2.name}市長要來${S.li}視察，一行人已經到巷口了。`,ch:[
+ {cond:()=>S.office==='li',t:'市長視察',g:'視',luck:'good',sc:'boss',get boss(){return BM.mx2},x:()=>`${rMayor()||BM.mx2.name}市長要來${S.li}視察，一行人已經到巷口了。`,ch:[
   {t:'熱情陪同',f(){fav(BM.mx2,8);S.record+=1.5;addSup(S.home,2);return `市長拍拍你的肩說「做得不錯」。政績 +1.5，市長器重度 +8`}},
   {t:'趁機要預算',sub:'考驗謀略',f(){if(chk(S.st.strat,50)){S.record+=3;fav(BM.mx2,3);return '市長當場答應補助你的社區改善計畫！政績 +3'}fav(BM.mx2,-5);return '市長面有難色：「再研究看看。」器重度 -5'}}]},
  {cond:()=>S.target!=='li'&&S.party!=='IND'&&campaign()&&!S.reg&&sameOpps().some(o=>!o.ally),t:'大佬要你讓路',g:'讓',luck:'bad',sc:'boss',get boss(){return chairOf(S.party)},x:()=>`${chairOf(S.party).name}希望你和同黨的${sameOpps()[0].name}協調配票，別互搶票源。`,ch:[
@@ -1250,6 +1252,7 @@ function finishElection(meC,rank,share){
  $('cres').innerHTML=`<div class="stamp">${stamp}</div><p>${esc(msg)}</p>`;
  const btn=document.createElement('div');btn.className='ch';btn.innerHTML='<button>繼續</button>';
  btn.firstChild.onclick=()=>{
+  if(S.hk){const w=rank[0],y=+S.hk.slice(-4);if(w.name!==S.hkReal){const wo=S.opps.find(o=>o.name===w.name);(S.alt=S.alt||{})[S.hk]={n:w.name,pn:w.me?'你':(wo&&wo.pn)||PARTIES[w.party].n,from:S.hk[0]==='p'?T0(y,5,20):T0(y,12,25)}}S.hk=null}
   if(meC.win){S.office=k;if(k==='pres')S.presTerms=(S.presTerms||0)+1}else live().forEach(o=>o.str+=2);
   closeModal();commit();careerModal(meC.win)};
  $('cres').append(btn);
@@ -1620,7 +1623,7 @@ Object.defineProperty(PARTIES.IND,'n',{get(){return S&&!partyOpen('XC')?'黨外'
 const MEDIA=()=>after(2030)?{n:'AI 分身直播',on:'AI 聲量',army:'AI 網軍',shop:'AI 工作室'}:after(2010)?{n:'經營社群',on:'網路聲量',army:'社群網軍',shop:'咖啡廳'}:after(2000)?{n:'經營部落格',on:'網路聲量',army:'BBS 寫手群',shop:'網咖'}:after(1987,7,15)?{n:'主持地下電台',on:'媒體聲量',army:'地下電台聯播網',shop:'地下電台'}:{n:'發行黨外雜誌',on:'媒體聲量',army:'雜誌寫手群',shop:'印刷行'};
 const ERA=()=>after(2030)?'未來（虛構）':after(2008)?'網路時代':after(2000)?'政黨輪替':after(1987,7,15)?'民主化':'戒嚴時期';
 const reach=()=>after(2000)?`今晚有 ${Math.round(300+S.online*80)} 人在線`:after(1987,7,15)?`這週有 ${Math.round(2000+S.online*150)} 人收聽`:`這期賣出 ${Math.round(800+S.online*120)} 本`;
-const eraTitle=(b,t)=>{if(!S)return t;if(b.party==='XC'&&!partyOpen('XC'))return '黨外運動人士';if(b.mayor)return !after(1994,12,25)&&['台北市','高雄市'].includes(HOMEC())?`官派${CN()}長`:CN()+'長';return t};
+const eraTitle=(b,t)=>{if(!S)return t;if(b.party==='XC'&&!partyOpen('XC'))return '黨外運動人士';if(b.mayor&&rMayor())return '資深市府官員';if(b.mayor)return !after(1994,12,25)&&['台北市','高雄市'].includes(HOMEC())?`官派${CN()}長`:CN()+'長';return t};
 BIG.forEach(b=>{const t=b.title;Object.defineProperty(b,'title',{get(){return eraTitle(b,t)},configurable:true})});
 const bigOn=b=>b.party!=='QL'||partyOpen('QL');
 const infRole=()=>after(2012)?'百萬訂閱網紅':after(2003)?'人氣部落客':after(1987,7,15)?'地下電台主持人':'黨外雜誌主編';
@@ -1710,9 +1713,9 @@ const HIST=[
  {d:'1986-09-28',t:'突破黨禁',g:'黨',sc:'rally',x:()=>'黨外人士在戒嚴令下宣布組成新政黨「新潮黨」（遊戲虛構政黨）。執政當局沒有強力取締，台灣的政黨政治即將改寫。',ch:[
   {t:'加入新潮黨',dis:()=>S.party!=='IND',f(){S.party='XC';myBigs().forEach(b=>fav(b,15));return '你成為新潮黨的創黨黨員之一！競選背心換成了綠色。'}},
   {t:'繼續觀望',f(){return '你決定先看看局勢再說。'}}]},
- {d:'1987-07-15',t:'解除戒嚴',g:'解',sc:'rally',x:()=>'政府宣布解除實施長達 38 年的戒嚴。集會、結社、出版的限制大幅鬆綁，街頭運動百花齊放。',ch:[{t:'走上街頭',f(){S.heat=0;S.fame+=2;S.online=clamp(S.online+3);return '一個新時代開始了。名聲 +2，媒體聲量 +3'}}]},
+ {d:'1987-07-15',t:'解除戒嚴',g:'解',sc:'rally',x:()=>(realOn()?'蔣經國總統說：「時代在變，環境在變，潮流也在變。」':'')+'政府宣布解除實施長達 38 年的戒嚴。集會、結社、出版的限制大幅鬆綁，街頭運動百花齊放。',ch:[{t:'走上街頭',f(){S.heat=0;S.fame+=2;S.online=clamp(S.online+3);return '一個新時代開始了。名聲 +2，媒體聲量 +3'}}]},
  {d:'1988-01-01',t:'報禁解除',g:'報',sc:'news',x:()=>'報紙登記與張數的限制解除，新報紙一家家創刊，媒體版圖大洗牌。',ch:[{t:'把握曝光機會',f(){S.online=clamp(S.online+4);S.fame+=1;return '你的投書登上了新創刊的報紙。媒體聲量 +4'}}]},
- {d:'1990-03-16',t:'野百合學運',g:'學',sc:'rally',x:()=>'數千名大學生在中正紀念堂廣場靜坐，要求解散國民大會、廢除臨時條款、召開國是會議、訂定政經改革時間表。',ch:[
+ {d:'1990-03-16',t:'野百合學運',g:'學',sc:'rally',x:()=>'數千名大學生在中正紀念堂廣場靜坐，要求解散國民大會、廢除臨時條款、召開國是會議、訂定政經改革時間表。'+(realOn()?'李登輝總統接見學生代表，承諾召開國是會議。':''),ch:[
   {t:'到廣場聲援學生',f(){S.fame+=3;S.online=clamp(S.online+3);BIG.filter(b=>b.party==='XC').forEach(b=>fav(b,5));BIG.filter(b=>b.party==='MX').forEach(b=>fav(b,-3));return '你在廣場上和學生一起熬夜。名聲 +3'}},
   {t:'保持距離',f(){BIG.filter(b=>b.party==='MX').forEach(b=>fav(b,2));return '你選擇低調觀察。'}}]},
  {d:'1991-05-01',t:'終止動員戡亂',g:'憲',sc:'news',x:()=>'政府宣布終止動員戡亂時期，廢止臨時條款。資深中央民代將在年底全數退職。',ch:[{t:'研究新局勢',f(){addStat('strat',1);return '國會全面改選指日可待。謀略 +1'}}]},
@@ -1724,7 +1727,7 @@ const HIST=[
  {d:'1999-09-21',t:'九二一大地震',g:'震',sc:'typhoon',x:()=>'凌晨 1 點 47 分，台灣中部發生規模 7.3 強震，死傷慘重，大範圍停電。',ch:[
   {t:'南下救災',sub:'體力 -40、資金 -5 萬',f(){S.sta=Math.max(0,S.sta-40);S.money-=50000;S.fame+=4;S.integ=clamp(S.integ+3);return '你在災區搬了一個禮拜的物資。名聲 +4，清廉 +3'}},
   {t:'在台北發起募款',f(){addStat('net',1);S.fame+=2;return '你號召鄉親捐款捐物資。名聲 +2，人脈 +1'}}]},
- {d:'2000-03-18',t:'首次政黨輪替',g:'輪',sc:'news',x:()=>'總統大選結果揭曉，中央政權首度和平移轉給在野黨。',ch:[{t:'民主又往前一步',f(){return '政治版圖重新洗牌。'}}]},
+ {d:'2000-03-18',cond:()=>!(S.alt&&S.alt.pres2000),t:'首次政黨輪替',g:'輪',sc:'news',x:()=>'總統大選結果揭曉，中央政權首度和平移轉給在野黨。',ch:[{t:'民主又往前一步',f(){return '政治版圖重新洗牌。'}}]},
  {d:'2003-04-24',t:'SARS 疫情',g:'疫',sc:'news',x:()=>'SARS 疫情延燒，台北一家市立醫院緊急封院，人心惶惶，大型活動紛紛取消。',ch:[
   {t:'發送口罩與酒精',sub:'資金 -3 萬',f(){S.money-=30000;raceDs().forEach(d=>addSup(d,1));return '鄉親很感謝你。支持度 +1'}},{t:'暫停所有活動',f(){S.sta=S.staMax;return '你在家休養，體力全滿。'}}]},
  {d:'2005-06-07',t:'第七次修憲',g:'憲',sc:'news',x:()=>'修憲案通過：立法委員席次減半為 113 席、任期改為 4 年，並改採單一選區兩票制。',ch:[{t:'研究新選制',f(){addStat('strat',1);return '2008 年起，立委選區只選一席。謀略 +1'}}]},
@@ -1741,7 +1744,7 @@ const HIST=[
  {d:'2038-09-01',fut:1,t:'超高齡社會',g:'老',sc:'service',x:()=>'65 歲以上人口突破三成，長照與年金成為所有選舉的第一議題。',ch:[{t:'提出長照政見',f(){raceDs().forEach(d=>addSup(d,1.5));addStat('strat',1);return '長輩們對你點頭稱讚。支持度 +1.5'}}]},
  {d:'2042-07-01',fut:1,t:'極端氣候',g:'災',sc:'typhoon',x:()=>'超級颱風帶來破紀錄的雨量，台北盆地多處淹水，防災成為最大議題。',ch:[{t:'穿雨鞋勘災',f(){S.sta=Math.max(0,S.sta-30);S.fame+=3;return '你的勘災照片登上頭版。名聲 +3'}}]},
 ].map(h=>{const [y,m,d]=h.d.split('-').map(Number);return{...h,T:T0(y,m,d),luck:'mid',lab:h.fut?'未來（虛構）':'歷史',t:`${h.fut?'【未來】':'【歷史】'}${h.t}`}});
-function histCheck(t0){HIST.filter(h=>h.T>t0&&h.T<=nowT()).forEach(h=>Q.push(h))}
+function histCheck(t0){[...HIST,...HIST2].sort((a,b)=>a.T-b.T).filter(h=>h.T>t0&&h.T<=nowT()&&(!h.cond||h.cond())).forEach(h=>Q.push(h))}
 function eraTick(){
  if(!martial())S.heat=0;
  const inf=npc('influencer');if(inf)inf.role=infRole();
@@ -1789,9 +1792,9 @@ const FOREIGN=[
   {t:'召開記者會澄清',sub:'考驗口才',f(){if(chk(S.st.eloq,50)){S.fame+=1;return '你拿出證據逐條打臉，反而讓大家注意到你。名聲 +1'}raceDs().forEach(d=>addSup(d,-2));S.fog=(S.fog||0)+2;return '澄清的聲量比不上謠言。支持度 -2'}},
   {t:'動員網軍闢謠',dis:()=>!S.army,sub:'需要網軍',f(){const g=.3*S.army;raceDs().forEach(d=>addSup(d,g));return `${MEDIA().army}把澄清懶人包洗到各大群組，傷害控制住了。支持度 +${f1(g)}`}},
   {t:'交給查核機構',f(){if(after(2018)){raceDs().forEach(d=>addSup(d,-.5));S.integ=clamp(S.integ+1);return '事實查核報告出爐，謠言熱度下降。支持度 -0.5'}raceDs().forEach(d=>addSup(d,-1.5));return '當時還沒有專業的查核機構，謠言傳了好一陣子。支持度 -1.5'}}]},
- {cond:()=>after(2008)&&S.target!=='li'&&campaign()&&live().length>=2,t:'境外網軍介入',g:'介',luck:'mid',sc:'phone',x:()=>{const o=topOpp();return `資安團隊發現大量境外帳號同時在幫${o?o.name:'某候選人'}護航、攻擊其他候選人，帳號都是最近才註冊的。`},ch:[
-  {t:'公開資安報告',sub:'考驗謀略',f(){const o=topOpp();if(chk(S.st.strat,55)&&o){o.str=Math.max(5,o.str-4);S.fame+=2;return `報告引起軒然大波，${o.name}急忙切割。對手聲勢 -4，名聲 +2`}S.fame+=1;return '報告被批評證據不足，但也提醒了選民。名聲 +1'}},
-  {t:'按兵不動',f(){const o=topOpp();if(o)o.str+=2;return `${o?o.name:'對手'}的聲量繼續被灌高。`}}]},
+ {cond:()=>after(2008)&&S.target!=='li'&&campaign()&&live().length>=2&&topFic(),t:'境外網軍介入',g:'介',luck:'mid',sc:'phone',x:()=>{const o=topFic();return `資安團隊發現大量境外帳號同時在幫${o?o.name:'某候選人'}護航、攻擊其他候選人，帳號都是最近才註冊的。`},ch:[
+  {t:'公開資安報告',sub:'考驗謀略',f(){const o=topFic();if(chk(S.st.strat,55)&&o){o.str=Math.max(5,o.str-4);S.fame+=2;return `報告引起軒然大波，${o.name}急忙切割。對手聲勢 -4，名聲 +2`}S.fame+=1;return '報告被批評證據不足，但也提醒了選民。名聲 +1'}},
+  {t:'按兵不動',f(){const o=topFic();if(o)o.str+=2;return `${o?o.name:'對手'}的聲量繼續被灌高。`}}]},
 ];
 const FOREIGN_BUST={t:'境外金流曝光',g:'查',luck:'bad',sc:'news',x:()=>`檢調查出你的競選經費有一筆來自境外的資金，${after(2020,1,15)?'依《反滲透法》偵辦':'媒體大幅報導'}。`,ch:[
  {t:'鞠躬道歉，退還款項',f(){const g=after(2020,1,15)?2:1;S.integ=clamp(S.integ-15*g);S.fame=clamp(S.fame-6*g);raceDs().forEach(d=>addSup(d,-3*g));S.foreign=0;S.money-=300000;return `你退還款項並道歉，但形象重創。清廉 -${15*g}，名聲 -${6*g}，支持度 -${3*g}`}},
@@ -1841,7 +1844,7 @@ function drawQuests(){
  const qs=S.quests||[];if(!qs.length)return;
  $('goal').insertAdjacentHTML('beforeend',`<div class="quests"><h3>大咖請託</h3><ul>${qs.map(q=>{const b=BM[q.b],cur=questCur(q);return `<li><b>${esc(b.name)}</b>：${esc(q.txt)}（目前 ${Math.round(cur)}）<span class="qd">剩 ${Math.max(0,q.due-S.week)} 週</span></li>`}).join('')}</ul></div>`);
 }
-function v7Render(){v8Init();aideGoal();drawHud();drawActs();drawQuests();v8Pane();syncStage();syncPane()}
+function v7Render(){v8Init();aideGoal();drawHud();drawActs();drawQuests();drawEra();v8Pane();syncStage();syncPane()}
 
 // ---------- action animations ----------
 const fxT=(x,inner)=>`<g transform="translate(${Math.max(80,Math.min(880,x)).toFixed(0)} 244) scale(1.35)">${inner}</g>`;
@@ -2197,7 +2200,7 @@ function gangMenu(){v8Init();const k=Math.max(1,cm()/3);
  modal('角頭',`<p>${GANGN}在地方很有勢力，能幫你綁樁、圍事，但一旦沾上就很難脫身。關係 ${Math.round(S.gang)}。檢調掃黑時，你和角頭越近越危險。</p>`,[
   {t:'到他的茶行喝茶（拜碼頭）',sub:`行動 1・${money(20000)}・關係 +12・清廉 -2`,dis:S.ap<1||S.money<20000,f(){S.ap--;S.money-=20000;S.gang=clamp(S.gang+12);S.integ=clamp(S.integ-2);return '阿豹泡了一壺高山茶：「有事說一聲。」關係 +12'}},
   {t:'請他動員綁樁',sub:`選戰期・關係 40・${money(100000*k)}・各區支持 +3・清廉 -8，可能被查賄`,dis:!campaign()||S.gang<40||S.ap<1||S.money<100000*k,f(){S.ap--;S.money-=100000*k;raceDs().forEach(d=>addSup(d,3));S.integ=clamp(S.integ-8);S.gangUse+=2;S.dirty+=1;return '投票前幾天，宮廟和社區突然多了很多「熱心人士」。各區支持度 +3'}},
-  {t:'請他「關照」對手',sub:'選戰期・關係 60・對手聲勢大減・清廉 -12，風險極高',dis:!campaign()||S.gang<60||S.ap<1||!live().length,f(){S.ap--;const o=topOpp();o.str-=7;S.integ=clamp(S.integ-12);S.gangUse+=3;S.dirty+=2;return `${o.name}的服務處半夜被潑漆，樁腳紛紛不敢出面。對手聲勢 -7`}},
+  {t:'請他「關照」對手',sub:'選戰期・關係 60・對手聲勢大減・清廉 -12，風險極高',dis:!campaign()||S.gang<60||S.ap<1||!topFic(),f(){S.ap--;const o=topFic();o.str-=7;S.integ=clamp(S.integ-12);S.gangUse+=3;S.dirty+=2;return `${o.name}的服務處半夜被潑漆，樁腳紛紛不敢出面。對手聲勢 -7`}},
   {t:'跟他保持距離',sub:'關係 -15・清廉 +2',dis:S.gang<=0,f(){S.gang=clamp(S.gang-15);S.integ=clamp(S.integ+2);return '你婉拒了阿豹的飯局。'}}],true);
 }
 // ---------- cross-strait ----------
@@ -2310,6 +2313,110 @@ function importSave(){
  $('svfile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('svin').value=r.result;$('svmsg').textContent='已讀取檔案，按「匯入並開始」。'};r.readAsText(f)};
 }
 
+// ================= real historical figures (real terms and races up to 2026; the game decides the future) =================
+const realOn=()=>!!S&&S.real!==false;
+const TD=s=>{const [y,m,d]=s.split('-').map(Number);return T0(y,m,d)};
+// [name, real party, from, to]
+const HOLD={
+ pres:[['蔣經國','國民黨','1978-05-20','1988-01-13'],['李登輝','國民黨','1988-01-13','2000-05-20'],['陳水扁','民進黨','2000-05-20','2008-05-20'],['馬英九','國民黨','2008-05-20','2016-05-20'],['蔡英文','民進黨','2016-05-20','2024-05-20'],['賴清德','民進黨','2024-05-20','2028-05-20']],
+ vp:[['謝東閔','國民黨','1978-05-20','1984-05-20'],['李登輝','國民黨','1984-05-20','1988-01-13'],['李元簇','國民黨','1990-05-20','1996-05-20'],['連戰','國民黨','1996-05-20','2000-05-20'],['呂秀蓮','民進黨','2000-05-20','2008-05-20'],['蕭萬長','國民黨','2008-05-20','2012-05-20'],['吳敦義','國民黨','2012-05-20','2016-05-20'],['陳建仁','民進黨','2016-05-20','2020-05-20'],['賴清德','民進黨','2020-05-20','2024-05-20'],['蕭美琴','民進黨','2024-05-20','2028-05-20']],
+ tpe:[['楊金欉','國民黨','1982-04-01','1985-06-01'],['許水德','國民黨','1985-06-01','1988-07-01'],['吳伯雄','國民黨','1988-07-01','1990-06-01'],['黃大洲','國民黨','1990-06-01','1994-12-25'],['陳水扁','民進黨','1994-12-25','1998-12-25'],['馬英九','國民黨','1998-12-25','2006-12-25'],['郝龍斌','國民黨','2006-12-25','2014-12-25'],['柯文哲','無黨籍','2014-12-25','2022-12-25'],['蔣萬安','國民黨','2022-12-25','2026-12-25']],
+};
+// races: [name, game party key for colour, real party, note, real vote share]
+const RACE={
+ mayor:{1994:[['陳水扁','XC','民進黨','立法委員',43.7],['趙少康','IND','新黨','前環保署長',30.2],['黃大洲','MX','國民黨','現任市長（官派）',25.9]],
+  1998:[['馬英九','MX','國民黨','前法務部長',51.1],['陳水扁','XC','民進黨','現任市長',45.9],['王建煊','IND','新黨','前財政部長',3.0]],
+  2002:[['馬英九','MX','國民黨','現任市長',64.1],['李應元','XC','民進黨','前勞委會主委',35.9]],
+  2006:[['郝龍斌','MX','國民黨','前環保署長',53.8],['謝長廷','XC','民進黨','前行政院長',40.9],['宋楚瑜','IND','親民黨','親民黨主席',4.1]],
+  2010:[['郝龍斌','MX','國民黨','現任市長',55.7],['蘇貞昌','XC','民進黨','前行政院長',43.8]],
+  2014:[['柯文哲','IND','無黨籍','台大醫師',57.2],['連勝文','MX','國民黨','企業家',40.8]],
+  2018:[['柯文哲','IND','無黨籍','現任市長',41.1],['丁守中','MX','國民黨','前立法委員',40.8],['姚文智','XC','民進黨','立法委員',17.3]],
+  2022:[['蔣萬安','MX','國民黨','立法委員',42.3],['陳時中','XC','民進黨','前衛福部長',31.9],['黃珊珊','IND','無黨籍','前副市長',25.1]]},
+ pres:{1996:[['李登輝','MX','國民黨','現任總統｜搭檔 連戰',54.0],['彭明敏','XC','民進黨','學者｜搭檔 謝長廷',21.1],['林洋港','IND','無黨籍','前司法院長｜搭檔 郝柏村',14.9],['陳履安','IND','無黨籍','前監察院長｜搭檔 王清峰',10.0]],
+  2000:[['陳水扁','XC','民進黨','前台北市長｜搭檔 呂秀蓮',39.3],['宋楚瑜','IND','無黨籍','前台灣省長｜搭檔 張昭雄',36.8],['連戰','MX','國民黨','現任副總統｜搭檔 蕭萬長',23.1]],
+  2004:[['陳水扁','XC','民進黨','現任總統｜搭檔 呂秀蓮',50.1],['連戰','MX','國民黨','國民黨主席｜搭檔 宋楚瑜',49.9]],
+  2008:[['馬英九','MX','國民黨','前台北市長｜搭檔 蕭萬長',58.4],['謝長廷','XC','民進黨','前行政院長｜搭檔 蘇貞昌',41.6]],
+  2012:[['馬英九','MX','國民黨','現任總統｜搭檔 吳敦義',51.6],['蔡英文','XC','民進黨','民進黨主席｜搭檔 蘇嘉全',45.6],['宋楚瑜','IND','親民黨','親民黨主席｜搭檔 林瑞雄',2.8]],
+  2016:[['蔡英文','XC','民進黨','民進黨主席｜搭檔 陳建仁',56.1],['朱立倫','MX','國民黨','新北市長｜搭檔 王如玄',31.0],['宋楚瑜','IND','親民黨','親民黨主席｜搭檔 徐欣瑩',12.8]],
+  2020:[['蔡英文','XC','民進黨','現任總統｜搭檔 賴清德',57.1],['韓國瑜','MX','國民黨','高雄市長｜搭檔 張善政',38.6],['宋楚瑜','IND','親民黨','親民黨主席｜搭檔 余湘',4.3]],
+  2024:[['賴清德','XC','民進黨','副總統｜搭檔 蕭美琴',40.1],['侯友宜','MX','國民黨','新北市長｜搭檔 趙少康',33.5],['柯文哲','QL','民眾黨','民眾黨主席｜搭檔 吳欣盈',26.5]]},
+};
+const hkey=(k,y)=>k+y;
+// who holds an office now: the player, a race the player changed, or the real record
+function holder(o,t=nowT()){
+ if(o==='pres'&&S.office==='pres')return{n:S.name,pn:'你'};
+ if(o==='tpe'&&S.office==='mayor'&&HOMEC()==='台北市')return{n:S.name,pn:'你'};
+ const alt=Object.entries(S.alt||{}).filter(([k,v])=>k.startsWith(o==='tpe'?'mayor':'pres')&&v.from<=t);
+ if(alt.length&&o!=='vp'){const a=alt.sort((x,y)=>y[1].from-x[1].from)[0][1];if(t<a.from+4*52*WK)return{n:a.n,pn:a.pn||'',alt:1};return null}
+ if(o==='vp'&&Object.keys(S.alt||{}).some(k=>k.startsWith('pres')))return null;
+ const h=HOLD[o].find(x=>TD(x[2])<=t&&t<TD(x[3]));return h?{n:h[0],pn:h[1]}:null;
+}
+const rMayor=()=>realOn()&&HOMEC()==='台北市'&&(()=>{const h=holder('tpe');return h&&!h.alt&&h.pn!=='你'?h.n:null})();
+const altered=k=>!!(S.alt&&S.alt[k]);
+
+// swap in the real candidates when the player enters a race that really happened
+{const _mo=makeOpps;makeOpps=function(k){
+ const L=_mo(k);S.hk=null;
+ if(!realOn()||!(k==='pres'||(k==='mayor'&&HOMEC()==='台北市')))return L;
+ const y=new Date(BASE+S.ew*WK).getUTCFullYear(),R0=(RACE[k]||{})[y];
+ if(Object.keys(S.alt||{}).some(x=>x.startsWith(k))){S.hk=hkey(k,y);S.hkReal=null;return L}
+ if(!R0)return L;
+ let rs=R0.filter(r=>S.party==='IND'||r[1]!==S.party);
+ const replaced=R0.filter(r=>!rs.includes(r));
+ const strs=L.map(o=>o.str).sort((a,b)=>b-a),hi=strs[0]||50,lo=strs[strs.length-1]||30,top=rs[0][4];
+ S.hk=hkey(k,y);S.hkReal=R0[0][0];
+ if(replaced.length)log(`【歷史改寫】你取代了${replaced.map(r=>r[0]).join('、')}，代表${PARTIES[S.party].n}參選。`);
+ return rs.map((r,i)=>({name:r[0],party:r[1],pn:r[2],real:1,str:lo+(hi-lo)*(r[4]/top)+(i===0?4:0),inc:/現任/.test(r[3]),note:r[3],
+  pers:i===0?'tough':'gentle',rel:rnd(40,55),at:pick(OFF[k].ds()),...ostats()}));
+}}
+// real people never get the fabricated-scandal or smear events
+const topFic=()=>live().filter(o=>!o.real).reduce((a,o)=>!a||o.str>a.str?o:a,null);
+
+// side panel: who is in power
+function drawEra(){
+ if(!realOn())return;
+ const row=(lab,o)=>{const h=holder(o);return h?`<li><span>${lab}</span><b>${esc(h.n)}</b><small>${esc(h.pn==='你'?'（你）':h.alt?'（歷史已改寫）':h.pn)}</small></li>`:''};
+ const rows=row('總統','pres')+row('副總統','vp')+(HOMEC()==='台北市'?row('台北市長','tpe'):'');
+ $('goal').insertAdjacentHTML('beforeend',`<div class="era"><h3>時局・${ERA()}</h3>${rows?`<ul>${rows}</ul>`:'<p class="note">之後的政局由遊戲決定（虛構）。</p>'}<p class="note">歷史人物依真實任期與選舉登場；遊戲中的互動情節為虛構。</p></div>`);
+}
+
+// real results and turning points (skipped when the player changed that race)
+const HIST2=[
+ {d:'1984-05-20',t:'蔣經國連任總統',g:'總',sc:'news',x:()=>'國民大會選出蔣經國連任總統，台灣出生的李登輝出任副總統，被視為「本土化」的重要一步。',ch:[{t:'留意政局',f(){addStat('strat',.5);return '謀略 +0.5'}}]},
+ {d:'1988-01-13',t:'蔣經國逝世',g:'逝',sc:'news',x:()=>'蔣經國總統病逝。副總統李登輝依憲法繼任，成為第一位台灣出生的總統。',ch:[
+  {t:'到靈堂致哀',sub:'體力 -10',f(){S.sta=Math.max(0,S.sta-10);BIG.filter(b=>b.party==='MX').forEach(b=>fav(b,3));return '你在長長的人龍中排了三個小時。民心黨大佬器重度 +3'}},
+  {t:'研究接班局勢',f(){addStat('strat',1);return '黨內的權力版圖正在重組。謀略 +1'}}]},
+ {d:'1994-12-03',k:'mayor1994',t:'首屆民選台北市長揭曉',g:'市',sc:'board',x:()=>'陳水扁以 43.7% 得票當選首屆民選台北市長，趙少康、黃大洲落敗。',ch:[{t:'知道了',f(){return '台北政壇變天。'}}]},
+ {d:'1996-03-23',k:'pres1996',t:'李登輝當選首屆民選總統',g:'總',sc:'board',x:()=>'李登輝、連戰以 54% 得票當選首屆民選正副總統。',ch:[{t:'知道了',f(){return '民選總統的時代開始了。'}}]},
+ {d:'1998-12-05',k:'mayor1998',t:'馬英九當選台北市長',g:'市',sc:'board',x:()=>'馬英九擊敗尋求連任的陳水扁，當選台北市長。',ch:[{t:'知道了',f(){return '台北市政權再度輪替。'}}]},
+ {d:'2004-03-19',k:'pres2004',t:'三一九槍擊案',g:'槍',sc:'news',x:()=>'投票前一天，陳水扁總統與呂秀蓮副總統在台南掃街時遭槍擊受輕傷。隔天開票，陳呂配以不到三萬票的差距連任，選後爭議不斷。',ch:[
+  {t:'呼籲各方冷靜',f(){S.integ=clamp(S.integ+2);S.fame+=1;return '你的發言被電視台引用。清廉 +2，名聲 +1'}},{t:'不評論',f(){return '你決定不對這件事表態。'}}]},
+ {d:'2008-03-22',k:'pres2008',t:'二次政黨輪替',g:'輪',sc:'news',x:()=>'馬英九、蕭萬長以 58% 得票當選正副總統，政權再度輪替。',ch:[{t:'知道了',f(){return '政治版圖再次洗牌。'}}]},
+ {d:'2014-11-29',k:'mayor2014',t:'柯文哲當選台北市長',g:'市',sc:'board',x:()=>'無黨籍的台大醫師柯文哲擊敗連勝文，當選台北市長，「白色力量」崛起。',ch:[{t:'知道了',f(){S.online=clamp(S.online+2);return '網路選戰的威力讓所有人震撼。網路聲量 +2'}}]},
+ {d:'2016-01-16',k:'pres2016',t:'第一位女性總統',g:'總',sc:'news',x:()=>'蔡英文以 56% 得票當選，成為台灣第一位女性總統，民進黨也首度在立法院過半。',ch:[{t:'知道了',f(){return '第三次政黨輪替。'}}]},
+ {d:'2024-01-13',k:'pres2024',t:'賴清德當選總統',g:'總',sc:'news',x:()=>'賴清德、蕭美琴當選正副總統；民眾黨柯文哲拿下 26% 得票，三黨鼎立的局面成形。',ch:[{t:'知道了',f(){return '政黨首度連續三屆執政。'}}]},
+].map(h=>({...h,T:TD(h.d),luck:'mid',lab:'歷史',t:'【歷史】'+h.t,cond:()=>realOn()&&!(h.k&&altered(h.k))}));
+
+// encounters with the real figures of each era
+const presNow=()=>{const h=realOn()&&holder('pres');return h&&!h.alt&&h.pn!=='你'?h.n:null};
+const nextRealRace=()=>{if(!realOn()||S.target==='pres')return null;const d=elecDates('pres').find(x=>x>=nowT());if(!d||(d-nowT())/WK>16)return null;
+ const y=new Date(d).getUTCFullYear();if(altered('pres'+y))return null;const r=RACE.pres[y];return r?{y,r}:null};
+ENC.push(
+ ()=>presNow()==='蔣經國'&&R()<.6?({t:'總統下鄉',g:'經',luck:'good',sc:'feast',x:()=>`蔣經國總統輕車簡從來到${placeName(sel)}，在路邊小吃攤坐下來，和鄉親話家常，身邊只跟著幾個隨扈。`,ch:[
+  {t:'上前反映地方需求',sub:'考驗口才',f(){if(chk(S.st.eloq,45)){S.fame+=3;addSup(sel,2);return '總統認真聽完，還交代隨行官員記下來。這件事傳遍了鄉里。名聲 +3，支持度 +2'}S.fame+=1;return '你一緊張講得結結巴巴，總統還是微笑點頭。名聲 +1'}},
+  {t:PARTIES[S.party].n==='黨外'?'遞上黨外的陳情書':'遠遠點頭致意',f(){if(PARTIES[S.party].n==='黨外'){S.heat=clamp((S.heat||0)+6);S.fame+=2;return '隨扈收下了陳情書。你在黨外圈子小有名氣，但情治單位也記住了你。名聲 +2，政治風險 +6'}addSup(sel,.5);return '鄉親看到你也在場。支持度 +0.5'}}]}):null,
+ ()=>presNow()==='李登輝'&&R()<.5?({t:'總統座談',g:'輝',luck:'good',sc:'service',x:()=>'李登輝總統到地方舉辦座談，聊起農業經濟頭頭是道（他是農業經濟學博士），現場氣氛熱烈。',ch:[
+  {t:'舉手提問農產價格',sub:'考驗謀略',f(){if(chk(S.st.strat,45)){addStat('strat',1);addSup(sel,1.5);return '總統稱讚你問得好，當場和你討論了十分鐘。謀略 +1，支持度 +1.5'}addSup(sel,.5);return '你的問題被主持人跳過了。支持度 +0.5'}},
+  {t:'會後交換名片',f(){addStat('net',.5);return '你和隨行的幕僚搭上線。人脈 +0.5'}}]}):null,
+ ()=>{const n=nextRealRace();if(!n)return null;const c=pick(n.r.slice(0,2));const camp=c[1];return{t:'總統候選人來掃街',g:'選',luck:'mid',sc:'truck',x:()=>`${c[0]}（${c[2]}）的競選車隊來到${placeName(sel)}掃街，鞭炮聲不斷。車上的幕僚招手，邀你一起站上宣傳車。`,ch:[
+  {t:'一起站上宣傳車',f(){if(camp===S.party){raceDs().forEach(d=>addSup(d,1));myBigs().forEach(b=>fav(b,4));S.fame+=2;return `你和${c[0]}一起揮手拜票，同陣營的支持者很買單。支持度 +1，名聲 +2`}
+    if(S.party==='IND'){S.fame+=1;S.integ=clamp(S.integ-1);return `你上車揮了揮手。有人說你很會蹭聲量。名聲 +1`}myBigs().forEach(b=>fav(b,-6));S.fame+=1;return `你幫別的陣營站台，自家大佬很不高興。名聲 +1，黨內大佬器重度 -6`}},
+  {t:'保持中立',f(){return '你在路邊拍手，沒有上車。'}}]}},
+ ()=>{const m=rMayor();if(!m||R()>.5)return null;return{t:'市長來視察',g:'市',luck:'good',sc:'boss',x:()=>`台北市長${m}到${placeName(sel)}視察，區長、里長們都到了。`,ch:[
+  {t:'把握機會爭取建設',sub:'考驗口才',f(){if(chk(S.st.eloq,50)){S.record+=1;addSup(sel,2);return `市長當場允諾研議。地方建設有了眉目。政績 +1，支持度 +2`}addSup(sel,.5);return '市長說會請局處評估。支持度 +0.5'}},
+  {t:'站在後排拍照',f(){S.fame+=.5;return '你出現在新聞畫面的角落。'}}]}},
+);
+
 // ================= boot =================
 try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 let bgSel='youth';
@@ -2318,7 +2425,7 @@ function setup(){
  const drawBgs=()=>{$('bgs').innerHTML=BGS.map(b=>`<button aria-pressed="${b.id===bgSel}" data-b="${b.id}"><b>${b.n}</b><small>${b.d}<br>資金 ${money(b.money)}</small></button>`).join('');
   $('bgs').querySelectorAll('button').forEach(x=>x.onclick=()=>{bgSel=x.dataset.b;drawBgs()})};
  drawBgs();
- $('startBtn').onclick=()=>{const cty=$('pcty').value;loadCounty(cty);newGame($('pname').value.trim()||'林志明',bgSel,$('phome').value,+$('pera').value);S.cty=cty;S.diff=+$('pdiff').value;S.opps.forEach(o=>o.str*=DF().opp);if($('ppath').value==='aide'){let b=BM[$('pboss').value];if(!bigOn(b))b=BM.mx2;startAide(b.id)}updatePoll();sel=S.home;heroXY=null;lastSnap=null;fxQ=[];stage='st';show()};
+ $('startBtn').onclick=()=>{const cty=$('pcty').value;loadCounty(cty);newGame($('pname').value.trim()||'林志明',bgSel,$('phome').value,+$('pera').value);S.cty=cty;S.diff=+$('pdiff').value;S.real=$('preal').value==='1';S.opps.forEach(o=>o.str*=DF().opp);if($('ppath').value==='aide'){let b=BM[$('pboss').value];if(!bigOn(b))b=BM.mx2;startAide(b.id)}updatePoll();sel=S.home;heroXY=null;lastSnap=null;fxQ=[];stage='st';show()};
  $('endBtn').onclick=endTurn;
  $('vSt').onclick=()=>setStage('st');$('vTp').onclick=()=>setStage('tp');$('vTw').onclick=()=>setStage('tw');
  document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{paneSel=b.dataset.p;syncPane()});
