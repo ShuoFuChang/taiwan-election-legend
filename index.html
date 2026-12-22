@@ -359,6 +359,17 @@ header.hud .tools .endturn{width:auto;margin:0;background:var(--shu);border:2px 
 @keyframes fxF{0%{opacity:0;transform:translateY(12px)}12%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(-36px)}}
 @media(prefers-reduced-motion:reduce){.fxf{animation:none}}
 .era ul{list-style:none;margin:4px 0;padding:0}.era li{display:flex;gap:8px;align-items:baseline;padding:3px 0;border-bottom:1px dotted var(--line)}.era li span{min-width:5em;color:var(--mute,#6e6052)}.era li small{margin-left:auto;opacity:.75}
+.era a,.opp a{color:var(--shu,#b83a2a);font-weight:900}.biob{margin-top:6px;width:100%}
+.bio h3{margin:12px 0 4px}.bio .btag{margin-left:8px;font-size:12px;background:#b83a2a;color:#fff;padding:1px 6px;border-radius:2px;vertical-align:middle}
+.tl{margin:0;padding-left:1.4em}.tl li{margin:2px 0}
+.lcard{width:min(260px,70vw);margin:4px auto 8px;background:#f6eedb;border:3px solid #2a211b;border-radius:6px;box-shadow:inset 0 0 0 4px #f6eedb,inset 0 0 0 6px #b8a074,4px 4px 0 rgba(0,0,0,.25);padding:10px;text-align:center}
+.lcard svg{width:100%;display:block;border:2px solid #2a211b}.lc-top{font-size:12px;letter-spacing:4px;color:#6e6052}
+.lc-nm{font-weight:900;font-size:20px;margin-top:6px;letter-spacing:2px}.lc-fx{font-weight:900;color:#fff;background:#b83a2a;display:inline-block;padding:0 8px;margin:4px 0;border-radius:2px;font-size:13px}.lc-it{font-size:12px;color:#6e6052}
+.lcwrap.new .lcard{animation:lcin .7s cubic-bezier(.2,1.4,.5,1)}@keyframes lcin{from{transform:rotateY(90deg) scale(.6);opacity:0}to{transform:none;opacity:1}}
+.lbook{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}.lmini .lcard{width:auto;padding:5px;margin:0;font-size:11px}.lmini .lc-nm{font-size:13px}.lmini .lc-fx,.lmini .lc-it{font-size:10px}
+.lmini.off{border:2px dashed #b8a074;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:150px;color:#b8a074}.lmini.off b{font-size:36px}
+@media (prefers-reduced-motion:reduce){.lcwrap.new .lcard{animation:none}}
+.stblk{border:1px solid var(--line,#b8a074);padding:6px 10px;margin:8px 0;background:rgba(255,255,255,.35)}.stblk h4{margin:0 0 4px;font-size:14px}
 </style>
 </head>
 <body>
@@ -416,7 +427,7 @@ header.hud .tools .endturn{width:auto;margin:0;background:var(--shu);border:2px 
    <div><label for="pcty">出身縣市</label><select id="pcty"></select></div>
    <div><label for="phome">戶籍鄉鎮市區</label><select id="phome"></select></div>
    <div><label for="pera">開局年代</label><select id="pera"><option value="1983">1983 戒嚴時期（黨外運動）</option><option value="1994">1994 民主化（首屆市長直選）</option><option value="2026" selected>2026 現代</option></select></div>
-   <div><label for="preal">歷史人物</label><select id="preal"><option value="1" selected>登場（依真實任期與選舉）</option><option value="0">不登場（全虛構）</option></select></div>
+   <div><label for="preal">歷史人物</label><select id="preal"><option value="1" selected>登場（諧音改編，依真實歷史）</option><option value="0">不登場（全虛構）</option></select></div>
    <div><label for="pdiff">難度</label><select id="pdiff"><option value="0">輕鬆（收入多、對手弱）</option><option value="1" selected>普通</option><option value="2">困難（對手強、醜聞多）</option></select></div>
    <div><label for="ppath">起手路線</label><select id="ppath"><option value="cand">參選人（從里長選起）</option><option value="aide">幕僚（跟著大咖做起）</option></select></div>
    <div id="pbossRow" class="hidden"><label for="pboss">跟隨的老闆</label><select id="pboss"></select></div>
@@ -940,9 +951,9 @@ function oppPortrait(o){return `<svg viewBox="0 0 120 120" aria-hidden="true">${
 function oppCard(o){
  if(!o)return;
  const here=o.at===sel,p=PARTIES[o.party];
- modal(`對手 ${o.name}`,`<div class="opp">${oppPortrait(o)}<div><b>${esc(o.name)}</b><br>${emb(o.party,9)} ${o.pn||p.n}·${PERS[o.pers]}${o.real?'·歷史人物':''}<br><span class="note">${esc(o.note)}${o.ally?'·已結盟':''}</span></div></div>
+ modal(`對手 ${o.name}`,`<div class="opp">${oppPortrait(o)}<div><b>${esc(o.name)}</b><br>${emb(o.party,9)} ${o.pn||p.n}·${PERS[o.pers]}${o.real?`·<a href="#" data-bio="${esc(o.name)}">人物傳記</a>`:''}<br><span class="note">${esc(o.note)}${o.ally?'·已結盟':''}</span></div></div>
   <div class="stat"><span>對你態度</span><span class="bar g"><i style="width:${o.rel}%"></i></span><em>${Math.round(o.rel)}</em></div>
-  <p class="note">口才 ${o.eloq}　人脈 ${o.net}　謀略 ${o.strat}　民調約 ${f1(pollOf(o.name))}%　目前在 <b>${placeName(o.at)}</b></p>`,
+  ${statBlock(oppSt(o))}<p class="note">民調約 ${f1(pollOf(o.name))}%　目前在 <b>${placeName(o.at)}</b></p>`,
   here?oppChoices(o):[{t:`前往${placeName(o.at)}找他`,sub:isCty(o.at)?'搭車前往（行動力 1、旅費 $3,000）':'走到對手所在地，就能交手',keep:true,f(){closeModal();if(isCty(o.at)||isCty(sel)){if(isCty(o.at)){view='tw';travelTo(o.at)}else walkTo(o.at)}else walkTo(o.at,()=>oppCard(o))}}],true);
 }
 function oppMenu(){const os=oppsHere();if(os.length===1)return oppCard(os[0]);
@@ -999,7 +1010,7 @@ function bigMenu(){
 function bigCard(b){
  const here=bAt(b)===sel;
  modal(b.title+' '+b.name,`<div class="opp">${bigPortrait(b)}<div><b>${esc(b.name)}</b><br>${emb(b.party,9)} ${esc(b.title)}<br><span class="note">${esc(b.note)}</span></div></div>
-  <div class="stat"><span>器重度</span><span class="bar g"><i style="width:${favor(b)}%"></i></span><em>${Math.round(favor(b))}</em></div>
+  <div class="stat"><span>器重度</span><span class="bar g"><i style="width:${favor(b)}%"></i></span><em>${Math.round(favor(b))}</em></div>${statBlock(bigSt(b))}
   <p class="note">投其所好：${LIKEN[b.likes]}${likeOk(b)?'（你符合，擲骰 +1）':''}。${b.party===S.party&&b.party!=='IND'?`同黨大佬器重度 60 以上，選舉 ${S.target==='li'?'+2':'+5'}。`:''}辦公室在 <b>${townName(bAt(b))}</b></p>`,
   here?bigChoices(b):[{t:`前往${townName(bAt(b))}拜會`,sub:'走到對方所在地才能互動',keep:true,f(){closeModal();walkTo(bAt(b),()=>bigCard(b))}}],true);
 }
@@ -1422,7 +1433,7 @@ function bldClick(b){
 }
 function npcCard(n){
  if(!n)return;const c=visitCost(n);
- modal(`${n.role} ${n.name}`,`<div class="stat"><span>關係</span>${bar(n.rel,n.rel>=60?'g':'')}<em>${Math.round(n.rel)}</em></div><p class="note">關係 60 以上：${esc(n.perk)}。住在 <b>${townName(n.d)}</b>。</p>`,
+ modal(`${n.role} ${n.name}`,`<div class="stat"><span>關係</span>${bar(n.rel,n.rel>=60?'g':'')}<em>${Math.round(n.rel)}</em></div>${statBlock(npcSt(n))}<p class="note">關係 60 以上：${esc(n.perk)}。住在 <b>${townName(n.d)}</b>。</p>`,
   [{t:'帶伴手禮拜訪',sub:`行動力 1 · 體力 ${c.sta} · 伴手禮 ${money(c.gift)}`,dis:S.over||S.ap<1||S.sta<c.sta||S.money<c.gift,keep:true,f(){closeModal();visitNpc(n)}}],true);
 }
 function ambTick(now){flushFx();
@@ -1713,9 +1724,9 @@ const HIST=[
  {d:'1986-09-28',t:'突破黨禁',g:'黨',sc:'rally',x:()=>'黨外人士在戒嚴令下宣布組成新政黨「新潮黨」（遊戲虛構政黨）。執政當局沒有強力取締，台灣的政黨政治即將改寫。',ch:[
   {t:'加入新潮黨',dis:()=>S.party!=='IND',f(){S.party='XC';myBigs().forEach(b=>fav(b,15));return '你成為新潮黨的創黨黨員之一！競選背心換成了綠色。'}},
   {t:'繼續觀望',f(){return '你決定先看看局勢再說。'}}]},
- {d:'1987-07-15',t:'解除戒嚴',g:'解',sc:'rally',x:()=>(realOn()?'蔣經國總統說：「時代在變，環境在變，潮流也在變。」':'')+'政府宣布解除實施長達 38 年的戒嚴。集會、結社、出版的限制大幅鬆綁，街頭運動百花齊放。',ch:[{t:'走上街頭',f(){S.heat=0;S.fame+=2;S.online=clamp(S.online+3);return '一個新時代開始了。名聲 +2，媒體聲量 +3'}}]},
+ {d:'1987-07-15',t:'解除戒嚴',g:'解',sc:'rally',x:()=>(realOn()?'蔣經安總統說：「時代在變，環境在變，潮流也在變。」':'')+'政府宣布解除實施長達 38 年的戒嚴。集會、結社、出版的限制大幅鬆綁，街頭運動百花齊放。',ch:[{t:'走上街頭',f(){S.heat=0;S.fame+=2;S.online=clamp(S.online+3);return '一個新時代開始了。名聲 +2，媒體聲量 +3'}}]},
  {d:'1988-01-01',t:'報禁解除',g:'報',sc:'news',x:()=>'報紙登記與張數的限制解除，新報紙一家家創刊，媒體版圖大洗牌。',ch:[{t:'把握曝光機會',f(){S.online=clamp(S.online+4);S.fame+=1;return '你的投書登上了新創刊的報紙。媒體聲量 +4'}}]},
- {d:'1990-03-16',t:'野百合學運',g:'學',sc:'rally',x:()=>'數千名大學生在中正紀念堂廣場靜坐，要求解散國民大會、廢除臨時條款、召開國是會議、訂定政經改革時間表。'+(realOn()?'李登輝總統接見學生代表，承諾召開國是會議。':''),ch:[
+ {d:'1990-03-16',t:'野百合學運',g:'學',sc:'rally',x:()=>'數千名大學生在中正紀念堂廣場靜坐，要求解散國民大會、廢除臨時條款、召開國是會議、訂定政經改革時間表。'+(realOn()?'李登煌總統接見學生代表，承諾召開國是會議。':''),ch:[
   {t:'到廣場聲援學生',f(){S.fame+=3;S.online=clamp(S.online+3);BIG.filter(b=>b.party==='XC').forEach(b=>fav(b,5));BIG.filter(b=>b.party==='MX').forEach(b=>fav(b,-3));return '你在廣場上和學生一起熬夜。名聲 +3'}},
   {t:'保持距離',f(){BIG.filter(b=>b.party==='MX').forEach(b=>fav(b,2));return '你選擇低調觀察。'}}]},
  {d:'1991-05-01',t:'終止動員戡亂',g:'憲',sc:'news',x:()=>'政府宣布終止動員戡亂時期，廢止臨時條款。資深中央民代將在年底全數退職。',ch:[{t:'研究新局勢',f(){addStat('strat',1);return '國會全面改選指日可待。謀略 +1'}}]},
@@ -2132,10 +2143,10 @@ function newCands(){const used=new Set((S.staff||[]).map(x=>x.r));const rs=Objec
  S.cands=Array.from({length:Math.min(3,rs.length)},()=>{const r=rs.splice(Math.floor(R()*rs.length),1)[0],lv=R()<.15?3:R()<.45?2:1;return{r,name:pick(SUR)+pick(GIV),lv,loy:Math.round(rnd(50,72)),sal:lv*2500,fee:lv*15000}})}
 function staffMenu(){
  v8Init();if(!S.cands.length)newCands();
- const team=S.staff.length?`<ul class="stl">${S.staff.map(x=>`<li><b>${STR[x.r].n}</b> ${esc(x.name)}　Lv${x.lv}　忠誠 ${Math.round(x.loy)}　週薪 ${money(x.sal)}<br><span class="note">${STR[x.r].d}</span></li>`).join('')}</ul>`:'<p class="note">你還沒有任何幕僚。</p>';
+ const team=S.staff.length?`<ul class="stl">${S.staff.map(x=>`<li><b>${STR[x.r].n}</b> ${esc(x.name)}　Lv${x.lv}　忠誠 ${Math.round(x.loy)}　週薪 ${money(x.sal)}<br><span class="note">${miniSt(staffSt(x))}<br>${STR[x.r].d}</span></li>`).join('')}</ul>`:'<p class="note">你還沒有任何幕僚。</p>';
  const full=S.staff.length>=staffMax();
  modal('幕僚團隊',`<p>職位越高，能帶的幕僚越多（目前上限 ${staffMax()} 人）。幕僚要付週薪，忠誠度太低可能被挖角，甚至反過來爆料。</p>${team}<h3 style="margin-top:10px">人力市場（每週更新）</h3>`,
-  [...S.cands.map(c=>({t:`聘請 ${STR[c.r].n} ${c.name}（Lv${c.lv}）`,sub:`簽約金 ${money(c.fee)}・週薪 ${money(c.sal)}・${STR[c.r].d}`,dis:full||S.money<c.fee,f(){S.money-=c.fee;S.staff.push({...c});S.cands=S.cands.filter(y=>y!==c);return `${c.name}加入你的團隊，擔任${STR[c.r].n}。`}})),
+  [...S.cands.map(c=>({t:`聘請 ${STR[c.r].n} ${c.name}（Lv${c.lv}）`,sub:`簽約金 ${money(c.fee)}・週薪 ${money(c.sal)}・${miniSt(staffSt(c))}・${STR[c.r].d}`,dis:full||S.money<c.fee,f(){S.money-=c.fee;S.staff.push({...c});S.cands=S.cands.filter(y=>y!==c);return `${c.name}加入你的團隊，擔任${STR[c.r].n}。`}})),
    ...S.staff.map(x=>({t:`替${x.name}加薪`,sub:`${STR[x.r].n}・週薪 +${money(1000*x.lv)}・忠誠 +15`,f(){x.sal+=1000*x.lv;x.loy=clamp(x.loy+15);return `${x.name}很感激。忠誠度 +15`}})),
    ...S.staff.filter(x=>x.lv<3).map(x=>({t:`送${x.name}去進修`,sub:`${money(30000*x.lv)}・升到 Lv${x.lv+1}・週薪 +${money(2500)}`,dis:S.money<30000*x.lv,f(){S.money-=30000*x.lv;x.lv++;x.sal+=2500;x.loy=clamp(x.loy+5);return `${x.name}升上 Lv${x.lv}！`}})),
    ...(S.staff.length?[{t:'解聘忠誠度最低的幕僚',sub:'其他人忠誠 -5',f(){const x=[...S.staff].sort((a,b)=>a.loy-b.loy)[0];S.staff=S.staff.filter(y=>y!==x);S.staff.forEach(y=>y.loy=clamp(y.loy-5));return `你請${x.name}離開了。`}}]:[])],true);
@@ -2318,28 +2329,28 @@ const realOn=()=>!!S&&S.real!==false;
 const TD=s=>{const [y,m,d]=s.split('-').map(Number);return T0(y,m,d)};
 // [name, real party, from, to]
 const HOLD={
- pres:[['蔣經國','國民黨','1978-05-20','1988-01-13'],['李登輝','國民黨','1988-01-13','2000-05-20'],['陳水扁','民進黨','2000-05-20','2008-05-20'],['馬英九','國民黨','2008-05-20','2016-05-20'],['蔡英文','民進黨','2016-05-20','2024-05-20'],['賴清德','民進黨','2024-05-20','2028-05-20']],
- vp:[['謝東閔','國民黨','1978-05-20','1984-05-20'],['李登輝','國民黨','1984-05-20','1988-01-13'],['李元簇','國民黨','1990-05-20','1996-05-20'],['連戰','國民黨','1996-05-20','2000-05-20'],['呂秀蓮','民進黨','2000-05-20','2008-05-20'],['蕭萬長','國民黨','2008-05-20','2012-05-20'],['吳敦義','國民黨','2012-05-20','2016-05-20'],['陳建仁','民進黨','2016-05-20','2020-05-20'],['賴清德','民進黨','2020-05-20','2024-05-20'],['蕭美琴','民進黨','2024-05-20','2028-05-20']],
- tpe:[['楊金欉','國民黨','1982-04-01','1985-06-01'],['許水德','國民黨','1985-06-01','1988-07-01'],['吳伯雄','國民黨','1988-07-01','1990-06-01'],['黃大洲','國民黨','1990-06-01','1994-12-25'],['陳水扁','民進黨','1994-12-25','1998-12-25'],['馬英九','國民黨','1998-12-25','2006-12-25'],['郝龍斌','國民黨','2006-12-25','2014-12-25'],['柯文哲','無黨籍','2014-12-25','2022-12-25'],['蔣萬安','國民黨','2022-12-25','2026-12-25']],
+ pres:[['蔣經安','民心黨','1978-05-20','1988-01-13'],['李登煌','民心黨','1988-01-13','2000-05-20'],['陳金寬','新潮黨','2000-05-20','2008-05-20'],['馬英久','民心黨','2008-05-20','2016-05-20'],['蔡英雯','新潮黨','2016-05-20','2024-05-20'],['賴清仁','新潮黨','2024-05-20','2028-05-20']],
+ vp:[['謝東明','民心黨','1978-05-20','1984-05-20'],['李登煌','民心黨','1984-05-20','1988-01-13'],['李元竹','民心黨','1990-05-20','1996-05-20'],['連征','民心黨','1996-05-20','2000-05-20'],['呂秀荷','新潮黨','2000-05-20','2008-05-20'],['蕭萬昌','民心黨','2008-05-20','2012-05-20'],['吳敦仁','民心黨','2012-05-20','2016-05-20'],['陳建禮','新潮黨','2016-05-20','2020-05-20'],['賴清仁','新潮黨','2020-05-20','2024-05-20'],['蕭美瑟','新潮黨','2024-05-20','2028-05-20']],
+ tpe:[['楊金叢','民心黨','1982-04-01','1985-06-01'],['許水得','民心黨','1985-06-01','1988-07-01'],['吳伯英','民心黨','1988-07-01','1990-06-01'],['黃大川','民心黨','1990-06-01','1994-12-25'],['陳金寬','新潮黨','1994-12-25','1998-12-25'],['馬英久','民心黨','1998-12-25','2006-12-25'],['郝龍彬','民心黨','2006-12-25','2014-12-25'],['柯文智','無黨籍','2014-12-25','2022-12-25'],['蔣萬全','民心黨','2022-12-25','2026-12-25']],
 };
 // races: [name, game party key for colour, real party, note, real vote share]
 const RACE={
- mayor:{1994:[['陳水扁','XC','民進黨','立法委員',43.7],['趙少康','IND','新黨','前環保署長',30.2],['黃大洲','MX','國民黨','現任市長（官派）',25.9]],
-  1998:[['馬英九','MX','國民黨','前法務部長',51.1],['陳水扁','XC','民進黨','現任市長',45.9],['王建煊','IND','新黨','前財政部長',3.0]],
-  2002:[['馬英九','MX','國民黨','現任市長',64.1],['李應元','XC','民進黨','前勞委會主委',35.9]],
-  2006:[['郝龍斌','MX','國民黨','前環保署長',53.8],['謝長廷','XC','民進黨','前行政院長',40.9],['宋楚瑜','IND','親民黨','親民黨主席',4.1]],
-  2010:[['郝龍斌','MX','國民黨','現任市長',55.7],['蘇貞昌','XC','民進黨','前行政院長',43.8]],
-  2014:[['柯文哲','IND','無黨籍','台大醫師',57.2],['連勝文','MX','國民黨','企業家',40.8]],
-  2018:[['柯文哲','IND','無黨籍','現任市長',41.1],['丁守中','MX','國民黨','前立法委員',40.8],['姚文智','XC','民進黨','立法委員',17.3]],
-  2022:[['蔣萬安','MX','國民黨','立法委員',42.3],['陳時中','XC','民進黨','前衛福部長',31.9],['黃珊珊','IND','無黨籍','前副市長',25.1]]},
- pres:{1996:[['李登輝','MX','國民黨','現任總統｜搭檔 連戰',54.0],['彭明敏','XC','民進黨','學者｜搭檔 謝長廷',21.1],['林洋港','IND','無黨籍','前司法院長｜搭檔 郝柏村',14.9],['陳履安','IND','無黨籍','前監察院長｜搭檔 王清峰',10.0]],
-  2000:[['陳水扁','XC','民進黨','前台北市長｜搭檔 呂秀蓮',39.3],['宋楚瑜','IND','無黨籍','前台灣省長｜搭檔 張昭雄',36.8],['連戰','MX','國民黨','現任副總統｜搭檔 蕭萬長',23.1]],
-  2004:[['陳水扁','XC','民進黨','現任總統｜搭檔 呂秀蓮',50.1],['連戰','MX','國民黨','國民黨主席｜搭檔 宋楚瑜',49.9]],
-  2008:[['馬英九','MX','國民黨','前台北市長｜搭檔 蕭萬長',58.4],['謝長廷','XC','民進黨','前行政院長｜搭檔 蘇貞昌',41.6]],
-  2012:[['馬英九','MX','國民黨','現任總統｜搭檔 吳敦義',51.6],['蔡英文','XC','民進黨','民進黨主席｜搭檔 蘇嘉全',45.6],['宋楚瑜','IND','親民黨','親民黨主席｜搭檔 林瑞雄',2.8]],
-  2016:[['蔡英文','XC','民進黨','民進黨主席｜搭檔 陳建仁',56.1],['朱立倫','MX','國民黨','新北市長｜搭檔 王如玄',31.0],['宋楚瑜','IND','親民黨','親民黨主席｜搭檔 徐欣瑩',12.8]],
-  2020:[['蔡英文','XC','民進黨','現任總統｜搭檔 賴清德',57.1],['韓國瑜','MX','國民黨','高雄市長｜搭檔 張善政',38.6],['宋楚瑜','IND','親民黨','親民黨主席｜搭檔 余湘',4.3]],
-  2024:[['賴清德','XC','民進黨','副總統｜搭檔 蕭美琴',40.1],['侯友宜','MX','國民黨','新北市長｜搭檔 趙少康',33.5],['柯文哲','QL','民眾黨','民眾黨主席｜搭檔 吳欣盈',26.5]]},
+ mayor:{1994:[['陳金寬','XC','新潮黨','立法委員',43.7],['趙少健','IND','新同盟','前環保署長',30.2],['黃大川','MX','民心黨','現任市長（官派）',25.9]],
+  1998:[['馬英久','MX','民心黨','前法務部長',51.1],['陳金寬','XC','新潮黨','現任市長',45.9],['王建宣','IND','新同盟','前財政部長',3.0]],
+  2002:[['馬英久','MX','民心黨','現任市長',64.1],['李應遠','XC','新潮黨','前勞委會主委',35.9]],
+  2006:[['郝龍彬','MX','民心黨','前環保署長',53.8],['謝長亭','XC','新潮黨','前行政院長',40.9],['宋楚玉','IND','親民盟','親民盟主席',4.1]],
+  2010:[['郝龍彬','MX','民心黨','現任市長',55.7],['蘇貞強','XC','新潮黨','前行政院長',43.8]],
+  2014:[['柯文智','IND','無黨籍','台大醫師',57.2],['連勝武','MX','民心黨','企業家',40.8]],
+  2018:[['柯文智','IND','無黨籍','現任市長',41.1],['丁守正','MX','民心黨','前立法委員',40.8],['姚文志','XC','新潮黨','立法委員',17.3]],
+  2022:[['蔣萬全','MX','民心黨','立法委員',42.3],['陳時正','XC','新潮黨','前衛福部長',31.9],['黃姍姍','IND','無黨籍','前副市長',25.1]]},
+ pres:{1996:[['李登煌','MX','民心黨','現任總統｜搭檔 連征',54.0],['彭明敬','XC','新潮黨','學者｜搭檔 謝長亭',21.1],['林洋灣','IND','無黨籍','前司法院長｜搭檔 郝柏林',14.9],['陳履平','IND','無黨籍','前監察院長｜搭檔 王清鋒',10.0]],
+  2000:[['陳金寬','XC','新潮黨','前台北市長｜搭檔 呂秀荷',39.3],['宋楚玉','IND','無黨籍','前台灣省長｜搭檔 張昭英',36.8],['連征','MX','民心黨','現任副總統｜搭檔 蕭萬昌',23.1]],
+  2004:[['陳金寬','XC','新潮黨','現任總統｜搭檔 呂秀荷',50.1],['連征','MX','民心黨','民心黨主席｜搭檔 宋楚玉',49.9]],
+  2008:[['馬英久','MX','民心黨','前台北市長｜搭檔 蕭萬昌',58.4],['謝長亭','XC','新潮黨','前行政院長｜搭檔 蘇貞強',41.6]],
+  2012:[['馬英久','MX','民心黨','現任總統｜搭檔 吳敦仁',51.6],['蔡英雯','XC','新潮黨','新潮黨主席｜搭檔 蘇嘉泉',45.6],['宋楚玉','IND','親民盟','親民盟主席｜搭檔 林瑞英',2.8]],
+  2016:[['蔡英雯','XC','新潮黨','新潮黨主席｜搭檔 陳建禮',56.1],['朱立綸','MX','民心黨','新北市長｜搭檔 王如萱',31.0],['宋楚玉','IND','親民盟','親民盟主席｜搭檔 徐欣螢',12.8]],
+  2020:[['蔡英雯','XC','新潮黨','現任總統｜搭檔 賴清仁',57.1],['韓國瑞','MX','民心黨','高雄市長｜搭檔 張善正',38.6],['宋楚玉','IND','親民盟','親民盟主席｜搭檔 余香',4.3]],
+  2024:[['賴清仁','XC','新潮黨','副總統｜搭檔 蕭美瑟',40.1],['侯友誼','MX','民心黨','新北市長｜搭檔 趙少健',33.5],['柯文智','QL','清流黨','清流黨主席｜搭檔 吳欣穎',26.5]]},
 };
 const hkey=(k,y)=>k+y;
 // who holds an office now: the player, a race the player changed, or the real record
@@ -2375,26 +2386,26 @@ const topFic=()=>live().filter(o=>!o.real).reduce((a,o)=>!a||o.str>a.str?o:a,nul
 // side panel: who is in power
 function drawEra(){
  if(!realOn())return;
- const row=(lab,o)=>{const h=holder(o);return h?`<li><span>${lab}</span><b>${esc(h.n)}</b><small>${esc(h.pn==='你'?'（你）':h.alt?'（歷史已改寫）':h.pn)}</small></li>`:''};
+ const row=(lab,o)=>{const h=holder(o);return h?`<li><span>${lab}</span><b>${h.pn==='你'||h.alt?esc(h.n):`<a href="#" data-bio="${esc(h.n)}">${esc(h.n)}</a>`}</b><small>${esc(h.pn==='你'?'（你）':h.alt?'（歷史已改寫）':h.pn)}</small></li>`:''};
  const rows=row('總統','pres')+row('副總統','vp')+(HOMEC()==='台北市'?row('台北市長','tpe'):'');
- $('goal').insertAdjacentHTML('beforeend',`<div class="era"><h3>時局・${ERA()}</h3>${rows?`<ul>${rows}</ul>`:'<p class="note">之後的政局由遊戲決定（虛構）。</p>'}<p class="note">歷史人物依真實任期與選舉登場；遊戲中的互動情節為虛構。</p></div>`);
+ $('goal').insertAdjacentHTML('beforeend',`<div class="era"><h3>時局・${ERA()}</h3>${rows?`<ul>${rows}</ul>`:'<p class="note">之後的政局由遊戲決定（虛構）。</p>'}<p class="note">人物取材自台灣政治史，名字為諧音改編，任期與選舉依真實歷史；遊戲中的互動情節為虛構。</p><button class="biob" data-bio="*">人物誌：政壇人物傳記</button></div>`);
 }
 
 // real results and turning points (skipped when the player changed that race)
 const HIST2=[
- {d:'1984-05-20',t:'蔣經國連任總統',g:'總',sc:'news',x:()=>'國民大會選出蔣經國連任總統，台灣出生的李登輝出任副總統，被視為「本土化」的重要一步。',ch:[{t:'留意政局',f(){addStat('strat',.5);return '謀略 +0.5'}}]},
- {d:'1988-01-13',t:'蔣經國逝世',g:'逝',sc:'news',x:()=>'蔣經國總統病逝。副總統李登輝依憲法繼任，成為第一位台灣出生的總統。',ch:[
+ {d:'1984-05-20',t:'蔣經安連任總統',g:'總',sc:'news',x:()=>'國民大會選出蔣經安連任總統，台灣出生的李登煌出任副總統，被視為「本土化」的重要一步。',ch:[{t:'留意政局',f(){addStat('strat',.5);return '謀略 +0.5'}}]},
+ {d:'1988-01-13',t:'蔣經安逝世',g:'逝',sc:'news',x:()=>'蔣經安總統病逝。副總統李登煌依憲法繼任，成為第一位台灣出生的總統。',ch:[
   {t:'到靈堂致哀',sub:'體力 -10',f(){S.sta=Math.max(0,S.sta-10);BIG.filter(b=>b.party==='MX').forEach(b=>fav(b,3));return '你在長長的人龍中排了三個小時。民心黨大佬器重度 +3'}},
   {t:'研究接班局勢',f(){addStat('strat',1);return '黨內的權力版圖正在重組。謀略 +1'}}]},
- {d:'1994-12-03',k:'mayor1994',t:'首屆民選台北市長揭曉',g:'市',sc:'board',x:()=>'陳水扁以 43.7% 得票當選首屆民選台北市長，趙少康、黃大洲落敗。',ch:[{t:'知道了',f(){return '台北政壇變天。'}}]},
- {d:'1996-03-23',k:'pres1996',t:'李登輝當選首屆民選總統',g:'總',sc:'board',x:()=>'李登輝、連戰以 54% 得票當選首屆民選正副總統。',ch:[{t:'知道了',f(){return '民選總統的時代開始了。'}}]},
- {d:'1998-12-05',k:'mayor1998',t:'馬英九當選台北市長',g:'市',sc:'board',x:()=>'馬英九擊敗尋求連任的陳水扁，當選台北市長。',ch:[{t:'知道了',f(){return '台北市政權再度輪替。'}}]},
- {d:'2004-03-19',k:'pres2004',t:'三一九槍擊案',g:'槍',sc:'news',x:()=>'投票前一天，陳水扁總統與呂秀蓮副總統在台南掃街時遭槍擊受輕傷。隔天開票，陳呂配以不到三萬票的差距連任，選後爭議不斷。',ch:[
+ {d:'1994-12-03',k:'mayor1994',t:'首屆民選台北市長揭曉',g:'市',sc:'board',x:()=>'陳金寬以 43.7% 得票當選首屆民選台北市長，趙少健、黃大川落敗。',ch:[{t:'知道了',f(){return '台北政壇變天。'}}]},
+ {d:'1996-03-23',k:'pres1996',t:'李登煌當選首屆民選總統',g:'總',sc:'board',x:()=>'李登煌、連征以 54% 得票當選首屆民選正副總統。',ch:[{t:'知道了',f(){return '民選總統的時代開始了。'}}]},
+ {d:'1998-12-05',k:'mayor1998',t:'馬英久當選台北市長',g:'市',sc:'board',x:()=>'馬英久擊敗尋求連任的陳金寬，當選台北市長。',ch:[{t:'知道了',f(){return '台北市政權再度輪替。'}}]},
+ {d:'2004-03-19',k:'pres2004',t:'三一九槍擊案',g:'槍',sc:'news',x:()=>'投票前一天，陳金寬總統與呂秀荷副總統在台南掃街時遭槍擊受輕傷。隔天開票，陳呂配以不到三萬票的差距連任，選後爭議不斷。',ch:[
   {t:'呼籲各方冷靜',f(){S.integ=clamp(S.integ+2);S.fame+=1;return '你的發言被電視台引用。清廉 +2，名聲 +1'}},{t:'不評論',f(){return '你決定不對這件事表態。'}}]},
- {d:'2008-03-22',k:'pres2008',t:'二次政黨輪替',g:'輪',sc:'news',x:()=>'馬英九、蕭萬長以 58% 得票當選正副總統，政權再度輪替。',ch:[{t:'知道了',f(){return '政治版圖再次洗牌。'}}]},
- {d:'2014-11-29',k:'mayor2014',t:'柯文哲當選台北市長',g:'市',sc:'board',x:()=>'無黨籍的台大醫師柯文哲擊敗連勝文，當選台北市長，「白色力量」崛起。',ch:[{t:'知道了',f(){S.online=clamp(S.online+2);return '網路選戰的威力讓所有人震撼。網路聲量 +2'}}]},
- {d:'2016-01-16',k:'pres2016',t:'第一位女性總統',g:'總',sc:'news',x:()=>'蔡英文以 56% 得票當選，成為台灣第一位女性總統，民進黨也首度在立法院過半。',ch:[{t:'知道了',f(){return '第三次政黨輪替。'}}]},
- {d:'2024-01-13',k:'pres2024',t:'賴清德當選總統',g:'總',sc:'news',x:()=>'賴清德、蕭美琴當選正副總統；民眾黨柯文哲拿下 26% 得票，三黨鼎立的局面成形。',ch:[{t:'知道了',f(){return '政黨首度連續三屆執政。'}}]},
+ {d:'2008-03-22',k:'pres2008',t:'二次政黨輪替',g:'輪',sc:'news',x:()=>'馬英久、蕭萬昌以 58% 得票當選正副總統，政權再度輪替。',ch:[{t:'知道了',f(){return '政治版圖再次洗牌。'}}]},
+ {d:'2014-11-29',k:'mayor2014',t:'柯文智當選台北市長',g:'市',sc:'board',x:()=>'無黨籍的台大醫師柯文智擊敗連勝武，當選台北市長，「白色力量」崛起。',ch:[{t:'知道了',f(){S.online=clamp(S.online+2);return '網路選戰的威力讓所有人震撼。網路聲量 +2'}}]},
+ {d:'2016-01-16',k:'pres2016',t:'第一位女性總統',g:'總',sc:'news',x:()=>'蔡英雯以 56% 得票當選，成為台灣第一位女性總統，新潮黨也首度在立法院過半。',ch:[{t:'知道了',f(){return '第三次政黨輪替。'}}]},
+ {d:'2024-01-13',k:'pres2024',t:'賴清仁當選總統',g:'總',sc:'news',x:()=>'賴清仁、蕭美瑟當選正副總統；清流黨柯文智拿下 26% 得票，三黨鼎立的局面成形。',ch:[{t:'知道了',f(){return '同一政黨首度連續三屆執政。'}}]},
 ].map(h=>({...h,T:TD(h.d),luck:'mid',lab:'歷史',t:'【歷史】'+h.t,cond:()=>realOn()&&!(h.k&&altered(h.k))}));
 
 // encounters with the real figures of each era
@@ -2402,10 +2413,10 @@ const presNow=()=>{const h=realOn()&&holder('pres');return h&&!h.alt&&h.pn!=='�
 const nextRealRace=()=>{if(!realOn()||S.target==='pres')return null;const d=elecDates('pres').find(x=>x>=nowT());if(!d||(d-nowT())/WK>16)return null;
  const y=new Date(d).getUTCFullYear();if(altered('pres'+y))return null;const r=RACE.pres[y];return r?{y,r}:null};
 ENC.push(
- ()=>presNow()==='蔣經國'&&R()<.6?({t:'總統下鄉',g:'經',luck:'good',sc:'feast',x:()=>`蔣經國總統輕車簡從來到${placeName(sel)}，在路邊小吃攤坐下來，和鄉親話家常，身邊只跟著幾個隨扈。`,ch:[
+ ()=>presNow()==='蔣經安'&&R()<.6?({t:'總統下鄉',g:'經',luck:'good',sc:'feast',x:()=>`蔣經安總統輕車簡從來到${placeName(sel)}，在路邊小吃攤坐下來，和鄉親話家常，身邊只跟著幾個隨扈。`,ch:[
   {t:'上前反映地方需求',sub:'考驗口才',f(){if(chk(S.st.eloq,45)){S.fame+=3;addSup(sel,2);return '總統認真聽完，還交代隨行官員記下來。這件事傳遍了鄉里。名聲 +3，支持度 +2'}S.fame+=1;return '你一緊張講得結結巴巴，總統還是微笑點頭。名聲 +1'}},
   {t:PARTIES[S.party].n==='黨外'?'遞上黨外的陳情書':'遠遠點頭致意',f(){if(PARTIES[S.party].n==='黨外'){S.heat=clamp((S.heat||0)+6);S.fame+=2;return '隨扈收下了陳情書。你在黨外圈子小有名氣，但情治單位也記住了你。名聲 +2，政治風險 +6'}addSup(sel,.5);return '鄉親看到你也在場。支持度 +0.5'}}]}):null,
- ()=>presNow()==='李登輝'&&R()<.5?({t:'總統座談',g:'輝',luck:'good',sc:'service',x:()=>'李登輝總統到地方舉辦座談，聊起農業經濟頭頭是道（他是農業經濟學博士），現場氣氛熱烈。',ch:[
+ ()=>presNow()==='李登煌'&&R()<.5?({t:'總統座談',g:'輝',luck:'good',sc:'service',x:()=>'李登煌總統到地方舉辦座談，聊起農業經濟頭頭是道（他是農業經濟學博士），現場氣氛熱烈。',ch:[
   {t:'舉手提問農產價格',sub:'考驗謀略',f(){if(chk(S.st.strat,45)){addStat('strat',1);addSup(sel,1.5);return '總統稱讚你問得好，當場和你討論了十分鐘。謀略 +1，支持度 +1.5'}addSup(sel,.5);return '你的問題被主持人跳過了。支持度 +0.5'}},
   {t:'會後交換名片',f(){addStat('net',.5);return '你和隨行的幕僚搭上線。人脈 +0.5'}}]}):null,
  ()=>{const n=nextRealRace();if(!n)return null;const c=pick(n.r.slice(0,2));const camp=c[1];return{t:'總統候選人來掃街',g:'選',luck:'mid',sc:'truck',x:()=>`${c[0]}（${c[2]}）的競選車隊來到${placeName(sel)}掃街，鞭炮聲不斷。車上的幕僚招手，邀你一起站上宣傳車。`,ch:[
@@ -2416,6 +2427,177 @@ ENC.push(
   {t:'把握機會爭取建設',sub:'考驗口才',f(){if(chk(S.st.eloq,50)){S.record+=1;addSup(sel,2);return `市長當場允諾研議。地方建設有了眉目。政績 +1，支持度 +2`}addSup(sel,.5);return '市長說會請局處評估。支持度 +0.5'}},
   {t:'站在後排拍照',f(){S.fame+=.5;return '你出現在新聞畫面的角落。'}}]}},
 );
+
+// ================= 人物誌: biographies of the historical figures (names adapted) =================
+const BIO={
+ 蔣經安:{p:'MX',b:1910,from:'浙江奉化',hair:'#d8d2c6',tag:'平民總統',life:['年輕時留學蘇聯，回國後歷任要職','1972 年出任行政院長，推動十大建設','1978 年當選總統，1984 年連任','1986 年默許反對黨成立，1987 年宣布解除戒嚴、開放大陸探親','1988 年病逝任內'],trait:'常常輕車簡從下鄉，在路邊攤和民眾聊天。',game:'1983–1988 年的總統；可能在街頭遇到「總統下鄉」。'},
+ 李登煌:{p:'MX',b:1923,from:'台北三芝',hair:'#d8d2c6',tag:'農經學者總統',life:['康乃爾大學農業經濟學博士','1978 年任台北市長，1981 年任台灣省主席','1984 年任副總統','1988 年繼任總統，成為第一位台灣出生的總統','1990 年召開國是會議，推動修憲與國會全面改選','1996 年當選首屆民選總統'],trait:'學者出身，談起農業經濟頭頭是道。',game:'1984 年起任副總統、1988–2000 年任總統；1996 年總統大選對手；可能遇到「總統座談」。'},
+ 陳金寬:{p:'XC',b:1950,from:'台南官田',tag:'佃農之子',life:['出身佃農家庭，台大法律系在學時就考取律師','1980 年擔任美麗島事件辯護律師','1981 年當選台北市議員，1989 年當選立法委員','1994 年當選首屆民選台北市長','2000 年當選總統，完成首次政黨輪替；2004 年連任'],trait:'問政犀利、衝勁十足，演講很有群眾魅力。',game:'1994、1998 年台北市長選舉，2000、2004 年總統大選的對手。'},
+ 呂秀荷:{p:'XC',b:1944,from:'桃園',tag:'女權先驅',life:['台大法律系、哈佛大學法學碩士','1970 年代倡導新女性主義','1979 年因美麗島事件入獄','1993 年當選立法委員，1997 年當選桃園縣長','2000 年成為台灣第一位女性副總統，2004 年連任'],trait:'口才犀利，長年推動女性參政。',game:'陳金寬的總統搭檔；2000–2008 年的副總統。'},
+ 馬英久:{p:'MX',b:1950,from:'香港出生，台北長大',tag:'晨跑市長',life:['台大法律系、哈佛大學法學博士','曾任總統英文秘書','1993 年任法務部長','1998 年當選台北市長，2002 年連任','2008 年當選總統，2012 年連任'],trait:'每天晨跑，形象清新，學者氣質。',game:'1998、2002 年台北市長選舉，2008、2012 年總統大選的對手。'},
+ 蔡英雯:{p:'XC',b:1956,from:'台北（父親是屏東楓港人）',tag:'第一位女總統',life:['倫敦政經學院法學博士，曾參與國際經貿談判','2000 年任陸委會主委','2008 年接任新潮黨主席','2016 年當選台灣第一位女性總統，2020 年連任'],trait:'學者性格、冷靜低調，家裡養貓。',game:'2012、2016、2020 年總統大選的對手；2016–2024 年的總統。'},
+ 賴清仁:{p:'XC',b:1959,from:'新北萬里',tag:'醫師從政',life:['出身礦工家庭，當過醫師，哈佛大學公衛碩士','1999 年起任立法委員','2010 年當選台南市長','2017 年任行政院長，2020 年任副總統','2024 年當選總統'],trait:'醫師出身，做事按部就班。',game:'2020–2024 年副總統；2024 年總統大選對手；2024 年起的總統。'},
+ 連征:{p:'MX',b:1936,from:'陝西西安',tag:'世家政治人物',life:['芝加哥大學政治學博士','1990 年任台灣省主席，1993 年任行政院長','1996 年任副總統','2000、2004 年參選總統'],trait:'出身政治世家，作風穩重。',game:'1996–2000 年副總統；2000、2004 年總統大選對手。'},
+ 宋楚玉:{p:'IND',b:1942,from:'湖南湘潭',tag:'跑透透省長',life:['喬治城大學博士','曾任新聞局長','1994 年當選首屆民選台灣省長，任內跑遍全省 309 個鄉鎮','2000 年以無黨籍參選總統，之後組成親民盟並多次參選'],trait:'勤跑基層，對地方事務如數家珍。',game:'2000、2012、2016、2020 年總統大選，2006 年台北市長選舉的對手。'},
+ 謝長亭:{p:'XC',b:1946,from:'台北大稻埕',tag:'創黨元老',life:['京都大學法學研究所','1980 年擔任美麗島事件辯護律師','新潮黨創黨元老','1998 年當選高雄市長，2005 年任行政院長','2008 年參選總統'],trait:'思路靈活，擅長辯論。',game:'1996 年副總統搭檔；2006 年台北市長、2008 年總統大選的對手。'},
+ 柯文智:{p:'QL',b:1959,from:'新竹',tag:'白色力量',life:['台大醫院外科醫師，葉克膜權威','2014 年以無黨籍當選台北市長，2018 年連任','2019 年創立清流黨','2024 年參選總統'],trait:'說話直白，擅長網路聲量。',game:'2014、2018 年台北市長選舉，2024 年總統大選的對手。'},
+ 韓國瑞:{p:'MX',b:1957,from:'新北中和',tag:'庶民旋風',life:['曾任立法委員、北部農產公司總經理','2018 年當選高雄市長','2020 年參選總統','2024 年任立法院長'],trait:'庶民風格，演講很有感染力。',game:'2020 年總統大選的對手。'},
+ 蔣萬全:{p:'MX',b:1978,from:'台北',tag:'青壯律師',life:['美國執業律師','2016 年當選立法委員','2022 年當選台北市長'],trait:'年輕、形象佳。',game:'2022 年台北市長選舉的對手；2022 年起的台北市長。'},
+ 郝龍彬:{p:'MX',b:1952,from:'台北',tag:'科學家市長',life:['食品科學博士','曾任環保署長','2006 年當選台北市長，2010 年連任'],trait:'理工背景，重視環保。',game:'2006、2010 年台北市長選舉的對手。'},
+ 侯友誼:{p:'MX',b:1957,from:'嘉義',tag:'警察出身',life:['警察大學畢業，曾任警政署長','2018 年當選新北市長','2024 年參選總統'],trait:'行事穩健，地方行政經驗豐富。',game:'2024 年總統大選的對手。'},
+ 朱立綸:{p:'MX',b:1961,from:'桃園',tag:'學者縣長',life:['紐約大學會計學博士','曾任桃園縣長','2010 年當選新北市長','2016 年參選總統'],trait:'溫和穩重。',game:'2016 年總統大選的對手。'},
+ 趙少健:{p:'IND',b:1950,from:'台北',tag:'政論名嘴',life:['曾任立法委員、環保署長','參與創立新同盟','1994 年參選首屆民選台北市長','後來轉往媒體界'],trait:'口才一流。',game:'1994 年台北市長選舉的對手。'},
+};
+// figures without a full entry get a short one built from the record
+function bioOf(n){
+ if(BIO[n])return BIO[n];
+ const roles=[];Object.entries({pres:'總統',vp:'副總統',tpe:'台北市長'}).forEach(([k,lab])=>HOLD[k].filter(h=>h[0]===n).forEach(h=>roles.push(`${h[2].slice(0,4)}–${h[3].slice(0,4)} 年任${lab}`)));
+ const races=[];let p='IND';Object.entries({mayor:'台北市長',pres:'總統'}).forEach(([k,lab])=>Object.entries(RACE[k]).forEach(([y,L])=>L.forEach(r=>{if(r[0]===n){races.push(`${y} 年參選${lab}（${r[3].split('｜')[0]}）`);p=r[1]}})));
+ HOLD.pres.concat(HOLD.vp,HOLD.tpe).forEach(h=>{if(h[0]===n)p={民心黨:'MX',新潮黨:'XC'}[h[1]]||p});
+ if(!roles.length&&!races.length)return null;
+ return{p,life:[...roles,...races],game:'依真實任期與選舉登場。'};
+}
+const BIOALL=()=>{const s=new Set(Object.keys(BIO));HOLD.pres.concat(HOLD.vp,HOLD.tpe).forEach(h=>s.add(h[0]));Object.values(RACE).forEach(o=>Object.values(o).forEach(L=>L.forEach(r=>s.add(r[0]))));return [...s]};
+function bioPortrait(n,b){const pc=PARTIES[b.p]||PARTIES.IND;return `<svg viewBox="0 0 120 120" aria-hidden="true">${ppl(60,190,{s:2.3,shirt:'#f6eedb',vest:pc.vest,hair:b.hair||(b.b&&b.b<1945?'#9a948a':'#2b211b')})}</svg>`}
+function bioModal(n){
+ const b=bioOf(n);if(!b)return;
+ const age=b.b?`${b.b} 年生${b.from?`，${b.from}人`:''}`:'';
+ modal(`人物傳記・${n}`,`<div class="bio"><div class="opp">${bioPortrait(n,b)}<div><b style="font-size:22px">${esc(n)}</b>${b.tag?`<span class="btag">${esc(b.tag)}</span>`:''}<br>${emb(b.p,9)} ${esc((PARTIES[b.p]||PARTIES.IND).n)}<br><span class="note">${esc(age)}</span></div></div>${statBlock(bioSt(n,b),'能力值（遊戲設定）')}
+  <h3>生平</h3><ol class="tl">${b.life.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${b.trait?`<h3>人物特色</h3><p>${esc(b.trait)}</p>`:''}<h3>在遊戲中</h3><p>${esc(b.game)}</p>
+  <p class="note">人物取材自台灣政治史，名字為諧音改編；遊戲中的互動情節為虛構。</p></div>`,[{t:'人物誌總覽',keep:true,f(){bioList()}}],true);
+}
+function bioList(){
+ const L=BIOALL().map(n=>({n,b:bioOf(n)})).filter(x=>x.b).sort((a,b)=>(BIO[b.n]?1:0)-(BIO[a.n]?1:0)||(a.b.b||3000)-(b.b.b||3000));
+ modal('人物誌',`<p>台灣政壇的風雲人物（名字為諧音改編）。點名字看傳記。</p>`,L.map(x=>({t:`${x.n}${x.b.tag?`・${x.b.tag}`:''}`,sub:`${x.b.b?`${x.b.b} 年生・`:''}${(PARTIES[x.b.p]||PARTIES.IND).n}・${miniSt(bioSt(x.n,x.b))}`,keep:true,f(){bioModal(x.n)}})),true);
+}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-bio]');if(t){e.preventDefault();t.dataset.bio==='*'?bioList():bioModal(t.dataset.bio)}});
+
+// ================= 道具 (items) =================
+const ITEM={
+ bubble:{n:'珍珠奶茶',g:'奶',d:'體力 +30',use(){S.sta=Math.min(S.staMax,S.sta+30);return '一口氣喝完，精神都來了。體力 +30'}},
+ beef:{n:'紅燒牛肉麵',g:'麵',d:'體力全滿',use(){S.sta=S.staMax;return '一碗下肚，體力全滿！'}},
+ pineapple:{n:'鳳梨酥禮盒',g:'酥',d:'所有地方人士關係 +5',use(){S.npcs.forEach(n=>n.rel=clamp(n.rel+5));return '你挨家挨戶送鳳梨酥。所有地方人士關係 +5'}},
+ kaoliang:{n:'金門高粱',g:'酒',d:'所有大咖器重度 +3，體力 -10',use(){BIG.filter(bigOn).forEach(b=>fav(b,3));S.sta=Math.max(0,S.sta-10);return '大佬們喝得很開心。所有大咖器重度 +3，體力 -10'}},
+ amulet:{n:'媽祖平安符',g:'符',d:'神明保佑 +2（之後 2 次擲骰 +1）',use(){S.blessed=Math.min(5,(S.blessed||0)+2);return `平安符掛在胸前。神明保佑：剩 ${S.blessed} 次`}},
+ lantern:{n:'平溪天燈',g:'燈',d:'特殊事件：放天燈許願',use(){Q.unshift(lanternEv());return null}},
+ fortune:{n:'廟宇籤筒',g:'籤',d:'特殊事件：求籤問選情',use(){Q.unshift(fortuneEv());return null}},
+ cooker:{n:'大同電鍋',g:'鍋',d:'體力上限永久 +10',use(){S.staMax+=10;S.sta+=10;return '在服務處煮飯給志工吃，大家都說你很顧家。體力上限 +10'}},
+ megaphone:{n:'擴音大聲公',g:'聲',d:'口才 +2',use(){addStat('eloq',2);return '你拿著大聲公練了一整天。口才 +2'}},
+ tea:{n:'高山茶禮盒',g:'茶',d:'魅力 +2',use(){addStat('charm',2);return '泡茶待客，客人都說你有品味。魅力 +2'}},
+ book:{n:'故宮典藏圖錄',g:'書',d:'謀略 +2',use(){addStat('strat',2);return '你從古人的智慧裡學到不少。謀略 +2'}},
+ vest:{n:'限量競選背心',g:'衣',d:'名聲 +3，網路聲量 +2',use(){S.fame+=3;S.online=clamp(S.online+2);return '支持者搶著要你的簽名背心。名聲 +3，聲量 +2'}},
+ mango:{n:'愛文芒果',g:'果',d:'所在地支持度 +2',use(){const g=addSup(sel,2);return `你把芒果分送給鄉親。支持度 ${sgn(g)}`}},
+ scooter:{n:'野狼機車',g:'車',d:'本週行動力 +2',use(){S.ap+=2;return '騎著野狼到處跑，本週行動力 +2'}},
+};
+const invAdd=(id,n=1)=>{S.items??={};S.items[id]=(S.items[id]||0)+n};
+function itemMenu(){
+ S.items??={};const own=Object.entries(S.items).filter(([,c])=>c>0);
+ modal('道具袋',own.length?`<p>使用道具不花行動力。</p>`:`<p>道具袋是空的。走訪景點可以帶回伴手禮道具，街頭偶遇也可能拿到。</p>`,own.map(([id,c])=>{const it=ITEM[id];return{t:`${it.n} ×${c}`,sub:it.d,f(){S.items[id]--;const m=it.use();log(`【道具】${it.n}：${m||'觸發特殊事件'}`);if(!m){commit();return null}return m}}}),true);
+}
+function lanternEv(){return{t:'放天燈許願',g:'燈',luck:'good',sc:'rally',lab:'平溪天燈',x:()=>'你在天燈上寫下心願，看著它緩緩升上夜空。要許什麼願？',ch:[
+ {t:'選舉凍蒜',f(){raceDs().forEach(d=>addSup(d,1.5));return '天燈飛得又高又直，好兆頭！支持度 +1.5'}},
+ {t:'名揚四海',f(){S.fame+=4;return '有人把你放天燈的照片傳上網。名聲 +4'}},
+ {t:'財源廣進',f(){const g=30000*cm();S.money+=g;return `隔週就有老朋友來捐款。資金 +${money(g)}`}},
+ {t:'闔家平安',f(){S.sta=S.staMax;S.integ=clamp(S.integ+3);return '你許了一個樸實的願望。體力全滿，清廉 +3'}}]}}
+const LOTS=[
+ {k:'上上籤',p:'春風得意馬蹄疾，一日看盡長安花',f(){S.blessed=Math.min(5,(S.blessed||0)+3);S.fame+=2;raceDs().forEach(d=>addSup(d,1));return '神明保佑 3 次，名聲 +2，支持度 +1'}},
+ {k:'上籤',p:'雲開月出照乾坤，貴人扶持事可成',f(){myBigs().concat(BIG.filter(b=>bigOn(b)&&!myBigs().includes(b)).slice(0,2)).forEach(b=>fav(b,4));return '貴人相助：大咖器重度 +4'}},
+ {k:'中籤',p:'行舟逆水宜守成，步步為營莫心急',f(){addStat('strat',1);return '你決定穩紮穩打。謀略 +1'}},
+ {k:'下籤',p:'口舌是非須謹慎，退一步海闊天空',f(){S.integ=clamp(S.integ+3);return '你提醒自己謹言慎行。清廉 +3'}}];
+function fortuneEv(){const L=LOTS[[0,0,1,1,1,2,2,2,3][Math.floor(R()*9)]];return{t:`求得${L.k}`,g:'籤',luck:L.k==='下籤'?'bad':'good',sc:'temple',lab:L.k,x:()=>`你在神明面前擲筊求籤，抽到第 ${1+Math.floor(R()*60)} 籤「${L.k}」：「${L.p}」`,ch:[{t:'謝謝神明',f:L.f}]}}
+
+// ================= 景點卡 (Taiwan landmark cards) =================
+// c: county, a: art (landmark drawing), fx: one-time bonus on first collect, it: souvenir item
+const SPOT=[
+ {id:'tp101',n:'台北101',c:'台北市',a:'tower101',fx:'名聲 +3',f(){S.fame+=3},it:'vest'},
+ {id:'lungshan',n:'艋舺龍山寺',c:'台北市',a:'temple',fx:'神明保佑 +2',f(){S.blessed=Math.min(5,(S.blessed||0)+2)},it:'fortune'},
+ {id:'shilin',n:'士林夜市',c:'台北市',a:'lantern',fx:'體力上限 +5',f(){S.staMax+=5},it:'bubble'},
+ {id:'npm',n:'故宮博物院',c:'台北市',a:'hall',fx:'謀略 +1',f(){addStat('strat',1)},it:'book'},
+ {id:'beitou',n:'北投溫泉',c:'台北市',a:'hill',fx:'體力全滿',f(){S.sta=S.staMax},it:'beef'},
+ {id:'jiufen',n:'九份老街',c:'新北市',a:'shop',fx:'魅力 +1',f(){addStat('charm',1)},it:'tea'},
+ {id:'pingxi',n:'平溪天燈',c:'新北市',a:'lantern',fx:'特殊事件：放天燈',f(){Q.push(lanternEv())},it:'lantern'},
+ {id:'miaokou',n:'基隆廟口',c:'基隆市',a:'lantern',fx:'人脈 +1',f(){addStat('net',1)},it:'bubble'},
+ {id:'daxi',n:'大溪老街',c:'桃園市',a:'shop',fx:'人脈 +1',f(){addStat('net',1)},it:'pineapple'},
+ {id:'chenghuang',n:'新竹城隍廟',c:'新竹市',a:'temple',fx:'神明保佑 +1',f(){S.blessed=Math.min(5,(S.blessed||0)+1)},it:'fortune'},
+ {id:'neiwan',n:'內灣老街',c:'新竹縣',a:'shop',fx:'魅力 +1',f(){addStat('charm',1)},it:'tea'},
+ {id:'shengxing',n:'勝興車站',c:'苗栗縣',a:'hall',fx:'謀略 +1',f(){addStat('strat',1)},it:'scooter'},
+ {id:'dajia',n:'大甲媽祖遶境',c:'台中市',a:'temple',fx:'特殊事件：媽祖遶境',f(){Q.push(mazuEv())},it:'amulet'},
+ {id:'gaomei',n:'高美濕地',c:'台中市',a:'hill',fx:'魅力 +1',f(){addStat('charm',1)},it:'bubble'},
+ {id:'lukang',n:'鹿港老街',c:'彰化縣',a:'shop',fx:'口才 +1',f(){addStat('eloq',1)},it:'pineapple'},
+ {id:'sunmoon',n:'日月潭',c:'南投縣',a:'hill',fx:'體力上限 +5',f(){S.staMax+=5},it:'tea'},
+ {id:'chaotian',n:'北港朝天宮',c:'雲林縣',a:'temple',fx:'神明保佑 +2',f(){S.blessed=Math.min(5,(S.blessed||0)+2)},it:'amulet'},
+ {id:'wenhua',n:'文化路夜市',c:'嘉義市',a:'lantern',fx:'人脈 +1',f(){addStat('net',1)},it:'beef'},
+ {id:'alishan',n:'阿里山日出',c:'嘉義縣',a:'hill',fx:'謀略 +1',f(){addStat('strat',1)},it:'tea'},
+ {id:'chihkan',n:'赤崁樓',c:'台南市',a:'temple',fx:'口才 +1',f(){addStat('eloq',1)},it:'mango'},
+ {id:'pier2',n:'駁二藝術特區',c:'高雄市',a:'port',fx:'網路聲量 +3',f(){S.online=clamp(S.online+3)},it:'megaphone'},
+ {id:'kenting',n:'墾丁大街',c:'屏東縣',a:'hill',fx:'體力全滿',f(){S.sta=S.staMax},it:'mango'},
+ {id:'guishan',n:'龜山島',c:'宜蘭縣',a:'hill',fx:'魅力 +1',f(){addStat('charm',1)},it:'cooker'},
+ {id:'taroko',n:'太魯閣',c:'花蓮縣',a:'hill',fx:'體力上限 +5',f(){S.staMax+=5},it:'beef'},
+ {id:'balloon',n:'熱氣球嘉年華',c:'台東縣',a:'cable',fx:'名聲 +2',f(){S.fame+=2},it:'megaphone'},
+ {id:'penghu',n:'澎湖跨海大橋',c:'澎湖縣',a:'hall',fx:'網路聲量 +2',f(){S.online=clamp(S.online+2)},it:'kaoliang'},
+];
+const SPOTSET=[[5,'寶島走透透','名聲 +3',()=>{S.fame+=3}],[10,'台灣通','魅力 +2、人脈 +2',()=>{addStat('charm',2);addStat('net',2)}],[20,'地表最強導遊','所有支持度 +1',()=>{Object.keys(S.sup).forEach(d=>addSup(d,1))}],[SPOT.length,'全台制霸','名聲 +6，體力上限 +20',()=>{S.fame+=6;S.staMax+=20}]];
+function mazuEv(){return{t:'媽祖遶境',g:'媽',luck:'good',sc:'temple',lab:'九天八夜',x:()=>'大甲媽祖九天八夜的遶境起駕了，沿途鞭炮聲、陣頭不斷，數十萬信眾隨行。',ch:[
+ {t:'全程徒步隨香',sub:'體力 -60',f(){S.sta=Math.max(0,S.sta-60);raceDs().forEach(d=>addSup(d,2.5));S.fame+=3;S.blessed=Math.min(5,(S.blessed||0)+2);return '你走完全程，腳底起了好幾個水泡。支持度 +2.5，名聲 +3，神明保佑 +2'}},
+ {t:'參加起駕典禮',f(){raceDs().forEach(d=>addSup(d,.8));return '你在廟埕擠了一個小時，總算鑽到轎前。支持度 +0.8'}}]}}
+const curCounty=()=>isCty(sel)?sel:HOMEC();
+function spotCard(sp,isNew){
+ const art=LMD[sp.a]?LMD[sp.a]():'';
+ return `<div class="lcard"><div class="lc-top">${esc(sp.c)}</div><svg viewBox="-190 -190 380 210" aria-hidden="true"><rect x="-190" y="-190" width="380" height="210" fill="#e9d9b6"/><circle cx="110" cy="-130" r="26" fill="#c9553c" opacity=".85"/><g fill="#2a4a6b" opacity=".9">${art}</g><path d="M-190 6 q40 -14 80 0 t80 0 t80 0 t80 0 t80 0 v20 h-400z" fill="#2a4a6b"/></svg><div class="lc-nm">${esc(sp.n)}</div><div class="lc-fx">${isNew?'首次收集：':''}${esc(sp.fx)}</div><div class="lc-it">伴手禮：${esc(ITEM[sp.it].n)}</div></div>`;
+}
+function tourAct(a){
+ const c=curCounty(),own=S.spots||[],here=SPOT.filter(s=>s.c===c),away=SPOT.filter(s=>s.c!==c),nf=L=>L.filter(s=>!own.includes(s.id)).length;
+ modal('走訪景點',`<p>在地景點花 1 點行動力；環島小旅行會隨機去一個外縣市，花 2 點行動力和 $8,000。</p>`,[
+  {t:`走訪${dispName(c)}的景點`,sub:here.length?`還有 ${nf(here)}/${here.length} 張沒收集`:'這裡沒有景點卡',dis:!here.length,keep:true,f(){closeModal();doTour(a,here,1,0)}},
+  {t:'環島小旅行',sub:`行動力 2・$8,000・還有 ${nf(away)} 張外縣市景點卡沒收集`,dis:S.ap<2||S.money<8000+costOf(a),keep:true,f(){closeModal();doTour(a,away,2,8000)}}],true);
+}
+function doTour(a,L,ap,extra){
+ const own=S.spots||[],fresh=L.filter(s=>!own.includes(s.id)),sp=fresh.length?pick(fresh):pick(L),isNew=!own.includes(sp.id);
+ S.ap-=ap;S.sta-=a.sta;S.money-=costOf(a)+extra;say(ap>1?`前往${sp.c}！`:'出發囉！');
+ actAnim('walk',()=>{
+  S.spots??=[];let msg;
+  if(isNew){S.spots.push(sp.id);sp.f();msg=`收集到景點卡「${sp.n}」！${sp.fx}`;}
+  else{S.fame+=.5;msg=`再訪${sp.n}，和遊客合照。名聲 +0.5`}
+  invAdd(sp.it);msg+=`，帶回伴手禮「${ITEM[sp.it].n}」。`;
+  const done=SPOTSET.filter(x=>S.spots.length>=x[0]&&!(S.spotSet||[]).includes(x[0]));
+  done.forEach(x=>{(S.spotSet??=[]).push(x[0]);x[3]();msg+=` 達成收集「${x[1]}」（${x[0]} 張）！${x[2]}`});
+  log(`【景點】${msg}`);commit();
+  modal(isNew?'獲得景點卡':'再訪景點',`<div class="lcwrap ${isNew?'new':''}">${spotCard(sp,isNew)}</div><p class="result">${esc(msg)}</p><p class="note">景點卡 ${S.spots.length}/${SPOT.length}</p>`,[{t:'繼續',f(){return null}},{t:'景點卡圖鑑',keep:true,f(){spotBook()}}],false);
+ });
+}
+function spotBook(){
+ const own=S.spots||[];
+ modal('景點卡圖鑑',`<p>已收集 ${own.length}/${SPOT.length} 張。到各縣市「走訪景點」就能收集；總統大選時可以搭車去其他縣市。</p><div class="lbook">${SPOT.map(s=>own.includes(s.id)?`<div class="lmini">${spotCard(s,false)}</div>`:`<div class="lmini off"><b>？</b><small>${esc(s.c)}</small></div>`).join('')}</div>
+  <h3>收集獎勵</h3><ul style="list-style:none;padding-left:0">${SPOTSET.map(x=>`<li>${(S.spotSet||[]).includes(x[0])?'✔':'・'} ${x[0]} 張「${x[1]}」：${x[2]}</li>`).join('')}</ul>`,[],true);
+}
+A.push({g:'基本行動',id:'tour',n:'走訪景點',d:'造訪當地景點，收集景點卡、帶回伴手禮道具',sta:10,cost:()=>2000,menu:tourAct,},
+ {g:'基本行動',id:'bag',n:'道具袋',d:'使用道具：恢復體力、提升能力、觸發特殊事件',sta:0,ap:0,menu:()=>itemMenu()},
+ {g:'基本行動',id:'book',n:'圖鑑',d:'景點卡圖鑑與人物誌',sta:0,ap:0,menu:()=>modal('圖鑑','',[{t:'景點卡圖鑑',sub:`${(S.spots||[]).length}/${SPOT.length} 張`,keep:true,f(){spotBook()}},{t:'人物誌',sub:'台灣政壇風雲人物傳記',keep:true,f(){bioList()}}],true)});
+Object.assign(GLY,{tour:'遊',bag:'囊',book:'鑑'});
+ENC_OK.add('tour');
+ENC.push(()=>R()<.6?({t:'鄉親送伴手禮',g:'禮',luck:'good',sc:'walk',x:()=>`一位阿桑在${placeName(sel)}叫住你，硬塞了一袋東西給你：「拿去拿去，選舉很辛苦！」`,ch:[{t:'謝謝阿桑',f(){const id=pick(Object.keys(ITEM));invAdd(id);return `你收到「${ITEM[id].n}」！（${ITEM[id].d}，可在「道具袋」使用）`}}]}):null);
+
+// ================= ability scores for every character =================
+const STK=['eloq','charm','net','strat'];
+const BIOST={蔣經安:[70,85,90,92],李登煌:[80,78,85,93],陳金寬:[92,88,75,85],呂秀荷:[88,70,65,75],馬英久:[72,90,68,70],蔡英雯:[70,75,72,88],賴清仁:[75,74,78,80],連征:[55,60,85,70],
+ 宋楚玉:[80,78,92,82],謝長亭:[88,72,75,90],柯文智:[85,82,60,72],韓國瑞:[93,88,65,60],蔣萬全:[72,85,68,70],郝龍彬:[60,62,70,68],侯友誼:[62,70,80,72],朱立綸:[65,72,78,74],趙少健:[92,75,65,75]};
+// deterministic: the same person always shows the same numbers
+const hashSt=(name,base,focus=[])=>{const h=hsh(name);const o={};STK.forEach((k,i)=>{o[k]=Math.round(Math.max(5,Math.min(99,base+((h>>>(i*5))%31)-15+(focus.includes(k)?14:0))))});return o};
+function bioSt(n,b){
+ if(BIOST[n]){const v=BIOST[n];return Object.fromEntries(STK.map((k,i)=>[k,v[i]]))}
+ const top=HOLD.pres.some(h=>h[0]===n)?72:HOLD.vp.some(h=>h[0]===n)||HOLD.tpe.some(h=>h[0]===n)?64:56;
+ return hashSt(n,top);
+}
+const oppSt=o=>{if(o.charm==null)o.charm=hashSt(o.name,40).charm;return{eloq:o.eloq,charm:o.charm,net:o.net,strat:o.strat}};
+const LIKEST={net:['net'],eloq:['eloq'],fame:['charm'],online:['charm','eloq'],money:['strat'],loyal:['net','strat'],integ:['strat']};
+const bigSt=b=>hashSt(b.id+b.name,62,LIKEST[b.likes]||[]);
+const NPCST={temple:['net'],shop:['strat'],teacher:['eloq','strat'],elder:['net','strat'],influencer:['charm','eloq']};
+const npcSt=n=>hashSt(n.id+n.name,38,NPCST[n.id]||['net']);
+const staffSt=x=>hashSt(x.name+x.r,24+x.lv*14,STR[x.r]&&STR[x.r].st?[STR[x.r].st]:['strat']);
+const statBlock=(st,lab='能力值')=>`<div class="stblk"><h4>${lab}</h4>${STK.map(k=>`<div class="stat"><span>${STATN[k]}</span>${bar(st[k],st[k]>=80?'g':'')}<em>${st[k]}</em></div>`).join('')}<div class="note">綜合 ${Math.round(STK.reduce((a,k)=>a+st[k],0)/4)}</div></div>`;
+const miniSt=st=>STK.map(k=>`${STATN[k]} ${st[k]}`).join('・');
+// real opponents fight with their own scores
+{const _mo2=makeOpps;makeOpps=function(k){const L=_mo2(k);L.forEach(o=>{if(o.real){const s=bioSt(o.name,bioOf(o.name)||{});Object.assign(o,{eloq:s.eloq,net:s.net,strat:s.strat,charm:s.charm})}});return L}}
 
 // ================= boot =================
 try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
