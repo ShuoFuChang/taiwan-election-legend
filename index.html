@@ -597,15 +597,15 @@ function log(t){S.log.unshift({w:S.week,t});S.log.length=Math.min(S.log.length,6
 // ================= scoring =================
 const endorse=k=>S.npcs.filter(n=>n.rel>=60).reduce((a,n)=>a+(k==='li'?n.li:n.co),0);
 function zoneSup(){const ds=zoneDs().map(i=>DM[i]),p=ds.reduce((a,d)=>a+d.pop,0);return ds.reduce((a,d)=>a+S.sup[d.id]*d.pop,0)/p}
-function zoneLean(party){const ds=zoneDs().map(i=>DM[i]),p=ds.reduce((a,d)=>a+d.pop,0);return ds.reduce((a,d)=>a+d.l[party]*d.pop,0)/p}
+function zoneLean(party){const ds=zoneDs().map(i=>DM[i]),p=ds.reduce((a,d)=>a+d.pop,0);return ds.reduce((a,d)=>a+lp(d,party)*d.pop,0)/p}
 const DIFF=[{n:'輕鬆',rb:0,opp:1,grow:1,inc:[1.5,300],sub:6000,fd:0,sd:.012,scan:1,ig:0,fav:1},{n:'普通',rb:.075,opp:1.12,grow:1.35,inc:[.9,150],sub:3500,fd:.15,sd:.016,scan:1.6,ig:.25,fav:1.4},{n:'困難',rb:.12,opp:1.25,grow:1.7,inc:[.6,80],sub:2000,fd:.3,sd:.02,scan:2.2,ig:.4,fav:1.8}];
 const DF=()=>DIFF[S.diff??0];
 function myScore(){return myScore0()+stLv('chief')*1.5+(S.target==='pres'?((S.us??50)-50)*.08:0)-(S.gangUse||0)*.3}
 function myScore0(){
  const ig=(S.integ-50)*.05-Math.max(0,30-S.integ)*DF().ig,al=live().filter(o=>o.ally).length*3;
- if(S.target==='li')return S.sup[S.home]*.6+endorse('li')+S.cp*.6+S.fame*.15+S.online*.05+S.debate+(S.party==='IND'?2:DM[S.home].l[S.party]*10)+ig+bigBonus();
+ if(S.target==='li')return S.sup[S.home]*.6+endorse('li')+S.cp*.6+S.fame*.15+S.online*.05+S.debate+(S.party==='IND'?2:lp(DM[S.home],S.party)*10)+ig+bigBonus();
  if(S.target==='council')return zoneSup()*.55+(S.party==='IND'?5:zoneLean(S.party)*30)+endorse('co')+S.cp*.35+S.fame*.2+S.online*.1+Math.min(25,S.record*.6)+(S.office==='li'?4:0)+S.debate+ig+al+bigBonus()+(S.army||0)*1.2;
- const k=S.target,ds=raceDs(),pw=ds.reduce((a,d)=>a+DM[d].pop,0),sup=ds.reduce((a,d)=>a+S.sup[d]*DM[d].pop,0)/pw,lean=S.party==='IND'?0:ds.reduce((a,d)=>a+DM[d].l[S.party]*DM[d].pop,0)/pw;
+ const k=S.target,ds=raceDs(),pw=ds.reduce((a,d)=>a+DM[d].pop,0),sup=ds.reduce((a,d)=>a+S.sup[d]*DM[d].pop,0)/pw,lean=S.party==='IND'?0:ds.reduce((a,d)=>a+lp(DM[d],S.party)*DM[d].pop,0)/pw;
  const W={leg:{s:.5,l:45,e:.5,cp:.35,f:.25},mayor:{s:.45,l:60,e:.3,cp:.3,f:.3},pres:{s:.4,l:70,e:.15,cp:.25,f:.35}}[k],ob={li:2,council:5,leg:8,mayor:10,pres:12}[S.office]||0;
  return sup*W.s+(S.party==='IND'?8:lean*W.l)+endorse('co')*W.e+S.cp*W.cp+S.fame*W.f+S.online*.12+Math.min(25,S.record*.5)+ob+S.debate+ig+al+bigBonus()+(S.army||0)*1.5-(S.fog||0);
 }
@@ -1120,7 +1120,7 @@ const E=[
 // the MRT card lets you pick a district in your race
 const pickMyBig=(f=()=>true)=>pick(myBigs().filter(f));
 E.push(
- {cond:()=>S.party!=='IND',t:'黨主席召見',g:'召',luck:'mid',sc:'boss',get boss(){return chairOf(S.party)},x:()=>`${chairOf(S.party).name}找你到黨部：「黨需要你去幫其他候選人輔選。」`,ch:[
+ {cond:()=>S.party!=='IND'&&!!chairOf(S.party)&&(S.prank||0)<5,t:'黨主席召見',g:'召',luck:'mid',sc:'boss',get boss(){return chairOf(S.party)},x:()=>`${chairOf(S.party).name}找你到黨部：「黨需要你去幫其他候選人輔選。」`,ch:[
   {t:'一口答應',sub:'體力 -20',f(){S.sta=Math.max(0,S.sta-20);fav(chairOf(S.party),10);return `你幫同黨候選人掃了一整天街。${chairOf(S.party).name}器重度 +10`}},
   {t:'婉拒，專心自己的選戰',f(){fav(chairOf(S.party),-8);return `${chairOf(S.party).name}臉色不太好看。器重度 -8`}}]},
  {cond:()=>myBigs().filter(b=>!b.chair).length>=2,t:'派系鬥爭',g:'鬥',luck:'bad',sc:'news',lab:'黨內路線之爭白熱化',x:()=>{const [a,b]=myBigs().filter(b=>!b.chair);return `${a.name}和${b.name}為了黨內路線鬧翻，兩邊都要你表態。`},
@@ -1135,7 +1135,7 @@ E.push(
  {cond:()=>S.office==='li',t:'市長視察',g:'視',luck:'good',sc:'boss',get boss(){return BM.mx2},x:()=>`${rMayor()||BM.mx2.name}市長要來${S.li}視察，一行人已經到巷口了。`,ch:[
   {t:'熱情陪同',f(){fav(BM.mx2,8);S.record+=1.5;addSup(S.home,2);return `市長拍拍你的肩說「做得不錯」。政績 +1.5，市長器重度 +8`}},
   {t:'趁機要預算',sub:'考驗謀略',f(){if(chk(S.st.strat,50)){S.record+=3;fav(BM.mx2,3);return '市長當場答應補助你的社區改善計畫！政績 +3'}fav(BM.mx2,-5);return '市長面有難色：「再研究看看。」器重度 -5'}}]},
- {cond:()=>S.target!=='li'&&S.party!=='IND'&&campaign()&&!S.reg&&sameOpps().some(o=>!o.ally),t:'大佬要你讓路',g:'讓',luck:'bad',sc:'boss',get boss(){return chairOf(S.party)},x:()=>`${chairOf(S.party).name}希望你和同黨的${sameOpps()[0].name}協調配票，別互搶票源。`,ch:[
+ {cond:()=>S.target!=='li'&&S.party!=='IND'&&!!chairOf(S.party)&&(S.prank||0)<5&&campaign()&&!S.reg&&sameOpps().some(o=>!o.ally),t:'大佬要你讓路',g:'讓',luck:'bad',sc:'boss',get boss(){return chairOf(S.party)},x:()=>`${chairOf(S.party).name}希望你和同黨的${sameOpps()[0].name}協調配票，別互搶票源。`,ch:[
   {t:'配合協調',f(){const o=sameOpps()[0];o.ally=true;o.rel=clamp(o.rel+20);fav(chairOf(S.party),20);return `你和${o.name}成為盟友，黨主席器重度 +20`}},
   {t:'各憑本事',f(){const o=sameOpps()[0];fav(chairOf(S.party),-20);o.rel=clamp(o.rel-20);return `黨主席很不高興，器重度 -20；${o.name}也把你當頭號敵人。`}}]},
  {cond:()=>S.fame>=20,t:'名嘴點名',g:'嘴',luck:'bad',sc:'studio',x:()=>`${BM.zz2.name}在節目上酸你：「這種候選人，選得上我頭剁下來！」`,ch:[
@@ -1264,7 +1264,7 @@ function finishElection(meC,rank,share){
  const btn=document.createElement('div');btn.className='ch';btn.innerHTML='<button>繼續</button>';
  btn.firstChild.onclick=()=>{
   if(S.hk){const w=rank[0],y=+S.hk.slice(-4);if(w.name!==S.hkReal){const wo=S.opps.find(o=>o.name===w.name);(S.alt=S.alt||{})[S.hk]={n:w.name,pn:w.me?'你':(wo&&wo.pn)||PARTIES[w.party].n,from:S.hk[0]==='p'?T0(y,5,20):T0(y,12,25)}}S.hk=null}
-  if(meC.win){S.office=k;if(k==='pres')S.presTerms=(S.presTerms||0)+1}else live().forEach(o=>o.str+=2);
+  S.prevOff=S.office;if(meC.win){S.office=k;if(k==='pres')S.presTerms=(S.presTerms||0)+1}else live().forEach(o=>o.str+=2);
   closeModal();commit();careerModal(meC.win)};
  $('cres').append(btn);
 }
@@ -1634,7 +1634,7 @@ Object.defineProperty(PARTIES.IND,'n',{get(){return S&&!partyOpen('XC')?'黨外'
 const MEDIA=()=>after(2030)?{n:'AI 分身直播',on:'AI 聲量',army:'AI 網軍',shop:'AI 工作室'}:after(2010)?{n:'經營社群',on:'網路聲量',army:'社群網軍',shop:'咖啡廳'}:after(2000)?{n:'經營部落格',on:'網路聲量',army:'BBS 寫手群',shop:'網咖'}:after(1987,7,15)?{n:'主持地下電台',on:'媒體聲量',army:'地下電台聯播網',shop:'地下電台'}:{n:'發行黨外雜誌',on:'媒體聲量',army:'雜誌寫手群',shop:'印刷行'};
 const ERA=()=>after(2030)?'未來（虛構）':after(2008)?'網路時代':after(2000)?'政黨輪替':after(1987,7,15)?'民主化':'戒嚴時期';
 const reach=()=>after(2000)?`今晚有 ${Math.round(300+S.online*80)} 人在線`:after(1987,7,15)?`這週有 ${Math.round(2000+S.online*150)} 人收聽`:`這期賣出 ${Math.round(800+S.online*120)} 本`;
-const eraTitle=(b,t)=>{if(!S)return t;if(b.party==='XC'&&!partyOpen('XC'))return '黨外運動人士';if(b.mayor&&rMayor())return '資深市府官員';if(b.mayor)return !after(1994,12,25)&&['台北市','高雄市'].includes(HOMEC())?`官派${CN()}長`:CN()+'長';return t};
+const eraTitle=(b,t)=>{if(!S)return t;if(b.chair&&S.party===b.party&&(S.prank||0)>=5)return '前'+t;if(b.party==='XC'&&!partyOpen('XC'))return '黨外運動人士';if(b.mayor&&rMayor())return '資深市府官員';if(b.mayor)return !after(1994,12,25)&&['台北市','高雄市'].includes(HOMEC())?`官派${CN()}長`:CN()+'長';return t};
 BIG.forEach(b=>{const t=b.title;Object.defineProperty(b,'title',{get(){return eraTitle(b,t)},configurable:true})});
 const bigOn=b=>b.party!=='QL'||partyOpen('QL');
 const infRole=()=>after(2012)?'百萬訂閱網紅':after(2003)?'人氣部落客':after(1987,7,15)?'地下電台主持人':'黨外雜誌主編';
@@ -1762,7 +1762,7 @@ function eraTick(){
 }
 
 // ================= martial-law risk =================
-const HEAT={t:'情治單位約談',g:'約',luck:'bad',sc:'news',x:()=>'調查人員找上門，「請」你去喝咖啡，詢問你最近的刊物內容和演講。',ch:[
+const HEAT={t:'情治單位約談',g:'約',luck:'bad',sc:'news',x:()=>'警備總部的人找上門，「請」你去喝咖啡，詢問你最近的刊物內容和演講。',ch:[
  {t:'據理力爭',f(){S.sta=Math.max(0,S.sta-30);S.heat=clamp(S.heat-10);S.fame+=3;return '你被留置了一整天才放回來。消息傳開，支持者為你抱不平。名聲 +3，體力 -30'}},
  {t:'低調配合',f(){S.heat=clamp(S.heat-25);S.online=clamp(S.online-3);return '你暫停出刊一陣子，風頭總算過去。政治風險 -25'}}]};
 
@@ -1855,7 +1855,7 @@ function drawQuests(){
  const qs=S.quests||[];if(!qs.length)return;
  $('goal').insertAdjacentHTML('beforeend',`<div class="quests"><h3>大咖請託</h3><ul>${qs.map(q=>{const b=BM[q.b],cur=questCur(q);return `<li><b>${esc(b.name)}</b>：${esc(q.txt)}（目前 ${Math.round(cur)}）<span class="qd">剩 ${Math.max(0,q.due-S.week)} 週</span></li>`}).join('')}</ul></div>`);
 }
-function v7Render(){v8Init();aideGoal();drawHud();drawActs();drawQuests();drawEra();v8Pane();syncStage();syncPane()}
+function v7Render(){v8Init();v13Init();v14Init();aideGoal();drawHud();drawActs();drawQuests();drawEra();v8Pane();syncStage();syncPane()}
 
 // ---------- action animations ----------
 const fxT=(x,inner)=>`<g transform="translate(${Math.max(80,Math.min(880,x)).toFixed(0)} 244) scale(1.35)">${inner}</g>`;
@@ -2598,6 +2598,251 @@ const statBlock=(st,lab='能力值')=>`<div class="stblk"><h4>${lab}</h4>${STK.m
 const miniSt=st=>STK.map(k=>`${STATN[k]} ${st[k]}`).join('・');
 // real opponents fight with their own scores
 {const _mo2=makeOpps;makeOpps=function(k){const L=_mo2(k);L.forEach(o=>{if(o.real){const s=bioSt(o.name,bioOf(o.name)||{});Object.assign(o,{eloq:s.eloq,net:s.net,strat:s.strat,charm:s.charm})}});return L}}
+
+// ================= 地方勢力: gangs, police, military, doctors, temples =================
+// local faction strength per area: a game setting (not real data) that decides how far vote-buying goes
+const bsI=d=>.35+(hsh('樁'+(isCty(d)?d:HOMEC()+d))%100)/100;
+const bsLab=v=>v>=1?'強':v>=.7?'中':'弱';
+const isMilV=d=>hsh('眷'+HOMEC()+d)%4===0;
+const kk=()=>Math.max(1,cm()/3);
+function v13Init(){if(!S)return;S.heat2??=0;S.buyAmt??=0;S.police??=30;S.mil??=(S.bg==='vet'?50:20);S.med??=(S.bg==='doc'?60:15);S.temp??=(S.bg==='temple'?55:15);S.crew??=0;S.turf??=[];S.mob??=0;S.jailN??=0;
+ if(!S.bosses||S.bossC!==HOMEC())makeBosses()}
+const BOSSN=['海口阿雄','溪底仔','金龍哥','紅毛','黑狗兄','鐵牛','老鷹','番薯哥','大目','水雞','阿彬','虎仔'];
+function makeBosses(){
+ const ts=[...D].sort((a,b)=>hsh(a.id)-hsh(b.id)).map(d=>d.id),n=Math.min(3,Math.max(1,Math.floor(ts.length/2))),h=hsh(HOMEC());
+ S.bossC=HOMEC();S.bosses=Array.from({length:n},(_,i)=>({id:'b'+i,n:BOSSN[(h+i*5)%BOSSN.length],turf:ts.filter((_,j)=>j%n===i),rel:30,str:Math.round(40+(h>>(i*3)&15)*2)}));
+}
+const turfOf=d=>S.bosses.find(b=>b.turf.includes(d));
+const riskBuy=()=>Math.max(.03,Math.min(.7,((S.buyAmt||0)/(cm()*1e6))*.35+(S.heat2||0)/400-(S.police||0)/400))*DF().scan;
+const pct=v=>Math.round(v*100)+'%';
+function jail(c,y,msg){S.over='jail';S.jailWhy={c,y};return msg}
+
+// ---------- vote buying ----------
+function buyMenu(){
+ v13Init();const ds=raceDs(),avg=ds.reduce((a,d)=>a+bsI(d),0)/ds.length,mb=S.mob?1.4:1,tb=S.temp>=40?1.15:1;
+ const opt=(lab,cost,gain,heat,sub)=>({t:lab,sub:`${money(cost)}・行動 1・預估各區支持 +${f1(gain*avg*mb)}・警方注意 +${heat}・${sub}`,dis:S.ap<1||S.money<cost,f(){S.ap--;S.money-=cost;S.buyAmt+=cost;S.heat2=clamp(S.heat2+heat);S.integ=clamp(S.integ-heat/2);S.dirty+=heat>=15?1:0;
+  let g=0;ds.forEach(d=>{g+=addSup(d,gain*bsI(d)*mb*tb*(S.turf.includes(d)?1.3:1))});return `樁腳把${lab}發下去了。平均支持度 +${f1(g/ds.length)}。賄選被查辦的機率現在約 ${pct(riskBuy())}`}});
+ modal('綁樁買票',`<p>地方派系勢力（遊戲設定）越強的地方，買票越有效。${S.mob?'你是角頭，樁腳都是自己人，效果 ×1.4。':''}${S.turf.length?`你的地盤（${S.turf.map(townName).join('、')}）效果再加成。`:''}</p>
+  <p>選區派系勢力：${ds.slice(0,8).map(d=>`${placeName(d)}<b>${bsLab(bsI(d))}</b>`).join('、')}${ds.length>8?'…':''}</p>
+  <p class="note">選後檢調可能追查：被查到就會被起訴，當選的話判決當選無效並入獄。目前被查辦機率約 <b>${pct(riskBuy())}</b>（警方關係越好越低）。</p>`,
+  [opt('小額走路工',Math.round(60000*kk()),1.2,6,'風險低'),opt('大規模買票',Math.round(220000*kk()),4,18,'風險高'),
+   ...(S.temp>=40?[opt('透過宮廟發香油錢',Math.round(90000*kk()),2,9,'宮廟關係 40 以上')]:[])],true);
+}
+
+// ---------- underworld + police ----------
+function underMenu(){
+ v13Init();const k=kk(),bs=S.bosses;
+ const head=`<p>${S.mob?`你是地方角頭，手下小弟 <b>${S.crew}</b> 人，地盤：${S.turf.length?S.turf.map(townName).join('、'):'無'}。`:'檯面下的世界：角頭能幫你綁樁圍事，警方盯得越緊越危險。'}</p>
+  <div class="stat"><span>警方注意</span>${bar(S.heat2,S.heat2>=50?'':'g')}<em>${Math.round(S.heat2)}</em></div><div class="stat"><span>警方關係</span>${bar(S.police,'g')}<em>${Math.round(S.police)}</em></div>
+  <p class="note">警方注意超過 50，隨時可能被收網。地方角頭：${bs.map(b=>`${b.n}（地盤 ${b.turf.slice(0,3).map(townName).join('、')}${b.turf.length>3?'…':''}，關係 ${Math.round(b.rel)}）`).join('；')}</p>`;
+ const L=[];
+ if(campaign())L.push({t:'綁樁買票',sub:'選戰期・依地方派系勢力決定效果，選後可能被查辦',keep:true,f(){buyMenu()}});
+ if(!S.mob){
+  bs.forEach(b=>L.push({t:`拜會角頭「${b.n}」`,sub:`行動 1・${money(20000)}・關係 +15・清廉 -2`,dis:S.ap<1||S.money<20000,f(){S.ap--;S.money-=20000;b.rel=clamp(b.rel+15);S.gang=clamp((S.gang||0)+5);S.integ=clamp(S.integ-2);return `${b.n}請你吃了一頓海產：「兄弟，以後${townName(b.turf[0])}的事我挺你。」關係 +15`}}));
+  L.push({t:'拜把入幫，成為角頭',sub:'需要任一角頭關係 50・清廉 -15・之後可圍事、搶地盤，買票更有效，但警方會盯上你',dis:!bs.some(b=>b.rel>=50),f(){const b=bs.find(x=>x.rel>=50);S.mob=1;S.crew=5;S.turf=[S.home];S.integ=clamp(S.integ-15);S.fame+=2;S.heat2=clamp(S.heat2+10);b.rel=clamp(b.rel+10);return `你在${b.n}的見證下燒香拜把。地方上都知道你是誰了。小弟 5 人，地盤：${townName(S.home)}`}});
+ }else{
+  L.push({t:'圍事收保護費',sub:`行動 1・體力 15・資金 +${money((20000+S.crew*3000)*k)}・警方注意 +8`,dis:S.ap<1||S.sta<15,f(){S.ap--;S.sta-=15;const g=Math.round((20000+S.crew*3000)*k);S.money+=g;S.heat2=clamp(S.heat2+8);S.integ=clamp(S.integ-3);return `小弟們把這個月的「管理費」收齊了。資金 +${money(g)}`}});
+  L.push({t:'招兵買馬',sub:`${money(50000)}・小弟 +5・警方注意 +3`,dis:S.money<50000||S.crew>=60,f(){S.money-=50000;S.crew+=5;S.heat2=clamp(S.heat2+3);return `又有五個年輕人跟了你。小弟 ${S.crew} 人`}});
+  bs.filter(b=>b.turf.length).forEach(b=>L.push({t:`搶「${b.n}」的地盤`,sub:`行動 1・體力 20・小弟 ${S.crew} 對上對方勢力 ${b.str}・警方注意 +15`,dis:S.ap<1||S.sta<20,f(){S.ap--;S.sta-=20;S.heat2=clamp(S.heat2+15);b.rel=clamp(b.rel-30);
+   if(chk(S.st.net+S.crew-b.str/2,55)){const t=b.turf.shift();S.turf.push(t);b.str=Math.max(10,b.str-5);addSup(t,2);return `${b.n}的人馬退出了${townName(t)}。新地盤：${townName(t)}（每週支持度與收入增加）`}
+   S.crew=Math.max(0,S.crew-3);if(R()<.3)Q.push(SMASH);return `談判破裂，雙方在夜市口大打出手。你折損了 3 個小弟。`}}));
+  L.push({t:'漂白轉型',sub:`行動 2・${money(300000*k)}・開公司、做公益，脫離角頭身分・清廉 +15`,dis:S.ap<2||S.money<300000*k,f(){S.ap-=2;S.money-=300000*k;S.mob=0;S.crew=0;S.integ=clamp(S.integ+15);S.heat2=clamp(S.heat2-20);return '你成立了營造公司和慈善基金會，對外自稱「企業家」。地盤的人情還在，但不再是角頭了。'}});
+ }
+ L.push({t:'拜訪分局長',sub:`行動 1・${money(10000)}・警方關係 +10`,dis:S.ap<1||S.money<10000,f(){S.ap--;S.money-=10000;S.police=clamp(S.police+10);return '分局長和你聊了治安和交通。警方關係 +10'}});
+ L.push({t:'打點警方',sub:`警方關係 30・${money(120000*k)}・警方注意 -30・清廉 -8，可能扯出貪瀆案`,dis:S.police<30||S.money<120000*k,f(){S.money-=120000*k;S.heat2=clamp(S.heat2-30);S.integ=clamp(S.integ-8);if(R()<.12*DF().scan)return jail('行賄',2,'收錢的員警被廉政單位約談，供出了你。');return '有些案子突然「查無實據」。警方注意 -30'}});
+ if(bs.length)L.push({t:'提供線報給警方',sub:'警方注意 -15、警方關係 +15・會得罪一位角頭',f(){const b=pick(bs);S.heat2=clamp(S.heat2-15);S.police=clamp(S.police+15);b.rel=clamp(b.rel-40);if(R()<.3)Q.push(SMASH);return `你把${b.n}的賭場位置透露給警方。`}});
+ modal('黑白兩道',head,L,true);
+}
+function raidCard(){return{t:'警方收網',g:'警',luck:'bad',sc:'news',lab:S.mob?'警方掃蕩地方幫派':'候選人涉不法遭搜索',x:()=>S.mob?'清晨五點，霹靂小組包圍你的住處，依組織犯罪防制條例帶人。':'警方持搜索票到你的服務處，說要調查你和角頭的往來。',ch:[
+ {t:'請律師抗辯',sub:money(100000*kk()),dis:()=>S.money<100000*kk(),f(){S.money-=100000*kk();if(R()<.4*DF().scan)return jail(S.mob?'組織犯罪':'妨害自由',S.mob?4:1,'法官不採信你的說法，判決有罪確定。');S.heat2=clamp(S.heat2-30);S.fame=clamp(S.fame-3);return '律師團讓你交保候傳，案子拖了下來。警方注意 -30，名聲 -3'}},
+ {t:'跑路避風頭',sub:'本週行動力歸零',f(){S.ap=0;S.heat2=clamp(S.heat2-25);S.integ=clamp(S.integ-5);if(R()<.25)return jail(S.mob?'組織犯罪':'妨害自由',S.mob?5:2,'你在南部漁港被通緝到案，從重量刑。');return '你在山上的朋友家躲了一陣子。警方注意 -25'}},
+ {t:'打點高層',sub:'警方關係 40',dis:()=>S.police<40,f(){S.heat2=clamp(S.heat2-40);S.police=clamp(S.police-15);S.integ=clamp(S.integ-8);if(R()<.2*DF().scan)return jail('行賄',3,'這次的關說被錄音存證，連同你一起被起訴。');return '上面打了通電話，案子壓下來了。警方注意 -40'}}]}}
+
+// ---------- prison: serve the sentence, hand over to family, or retire ----------
+const KIN=['淑芬','美玲','麗華','志豪','俊傑','雅婷'];
+function jailFlow(){
+ const j=S.jailWhy||{c:'賄選',y:3},ban=['賄選','組織犯罪'].includes(j.c),pol=j.c==='叛亂',old=S.name;
+ modal('判刑入獄',`${scene('news',{label:`${old}${j.c}案判刑確定`,title:'判刑入獄'})}<p>你因<b>${j.c}</b>罪被判刑 ${j.y} 年。${pol?'你被扣上「共產黨同路人」的帽子，送往綠島服刑。很多政治犯出獄後，反而成為民主運動的領袖。':''}${ban?'依法，犯賄選罪或組織犯罪判刑確定的人，不能再登記參選。':''}</p>`,[
+  ...(ban?[]:[{t:`服刑 ${j.y} 年後東山再起`,sub:pol?'出獄後成為政治受難者，名聲上升':'時間快轉，失去公職，支持度與名聲下滑',keep:true,f(){serve(j.y);if(pol){S.fame+=10;S.integ=clamp(S.integ+15);S.heat=0;Object.keys(S.sup).forEach(d=>S.sup[d]=clamp(S.sup[d]/.6*.9))}closeModal();S.over=null;log(pol?`【出獄】坐了 ${j.y} 年政治牢，鄉親敲鑼打鼓迎接你回家。`:`【出獄】服刑 ${j.y} 年期滿。`);commit();careerModal(false)}}]),
+  {t:'由家人代為出征',sub:'改用家人的身分繼續選，保留資金和部分樁腳',keep:true,f(){const nm=old[0]+pick(KIN);serve(0);S.name=nm;S.legacy=old;Object.keys(S.st).forEach(k=>S.st[k]=Math.round(S.st[k]*.85));S.integ=55;S.fame=Math.round(S.fame*.6);S.mob=0;S.crew=0;S.heat2=0;
+   closeModal();S.over=null;log(`【家人接棒】${old}入獄，由家人${nm}接棒參選。`);commit();careerModal(false)}},
+  {t:'退出政壇（結局）',keep:true,f(){S._jailEnd=1;closeModal();ending()}}],false);
+}
+function serve(y){S.week+=Math.round(y*52);S.office='none';Object.keys(S.sup).forEach(d=>S.sup[d]*=.6);S.integ=clamp(S.integ-10);S.fame=clamp(S.fame-6);S.heat2=0;S.buyAmt=0;S.crew=Math.floor((S.crew||0)/2);S.gangUse=0;S.dirty=0;S.foreign=0;S.ap=apMax();S.jailN++;S.jailWhy=null}
+{const _end=ending;ending=function(){if(S.over==='jail'&&!S._jailEnd)return jailFlow();return _end()}}
+// vote buying is checked after every election
+{const _cm=careerModal;careerModal=function(won){
+ if((S.buyAmt||0)>0&&!S.over){const p=riskBuy();S.buyAmt=0;
+  if(R()<p){if(won){S.office=S.prevOff||'none';S.wins.pop()}S.over='jail';S.jailWhy={c:'賄選',y:won?3:2};
+   return modal('賄選案爆發',`<p>${won?'當選才兩個月，檢調依賄選罪起訴你，法院判決當選無效。':'選後檢調追查買票，樁腳一個個被約談，最後供出了你。'}</p>`,[{t:'面對司法',keep:true,f(){closeModal();jailFlow()}}],false)}
+  log('【賄選】選後檢調查了一輪，沒有找到你的把柄。')}
+ return _cm(won)}}
+
+// ---------- temples ----------
+function templeMenu(){
+ v13Init();const k=kk(),lz=S.luzhu&&nowT()<S.luzhu;
+ modal('宮廟',`<p>宮廟是地方的信仰和人際中心，主委、爐主、陣頭都是選舉的重要力量。宮廟關係 <b>${Math.round(S.temp)}</b>${lz?'，你是今年的<b>爐主</b>（每週戶籍地支持度上升）':''}。</p>`,[
+  {t:'參加廟會扛轎',sub:'行動 1・體力 30・戶籍地支持 +・宮廟關係 +8',dis:S.ap<1||S.sta<30,f(){S.ap--;S.sta-=30;const g=addSup(S.home,1.5);S.temp=clamp(S.temp+8);return `你扛著神轎走過大街小巷，肩膀都紅了。支持度 ${sgn(g)}，宮廟關係 +8`}},
+  {t:'角逐爐主（擲筊比賽）',sub:`${money(30000*k)}・擲筊比聖筊數，贏了當一年爐主`,dis:lz||S.money<30000*k||S.ap<1,f(){S.ap--;S.money-=30000*k;const th=()=>Array.from({length:5},()=>R()<.5?1:0).reduce((a,b)=>a+b,0);const me=Math.min(5,th()+((S.blessed||0)>0?1:0)),rv=Math.max(th(),th(),th());
+   if(me>rv){S.luzhu=nowT()+52*WK;S.fame+=3;S.temp=clamp(S.temp+20);return `你擲出 ${me} 個聖筊，其他人最多 ${rv} 個。你當選今年的爐主！名聲 +3，宮廟關係 +20`}S.temp=clamp(S.temp+3);return `你擲出 ${me} 個聖筊，輸給了 ${rv} 個的對手。明年再來。宮廟關係 +3`}},
+  {t:'帶信徒進香',sub:`行動 2・體力 25・${money(30000*k)}・選區支持 +1・宮廟關係 +10`,dis:S.ap<2||S.sta<25||S.money<30000*k,f(){S.ap-=2;S.sta-=25;S.money-=30000*k;raceDs().forEach(d=>addSup(d,1));S.temp=clamp(S.temp+10);return '三台遊覽車的信徒跟著你南下進香，一路上你逐一敬茶。支持度 +1，宮廟關係 +10'}},
+  {t:'請陣頭動員造勢',sub:`選戰期・宮廟關係 50・行動 1・${money(20000*k)}・選區支持 +2、聲勢 +3`,dis:!campaign()||S.temp<50||S.ap<1||S.money<20000*k,f(){S.ap--;S.money-=20000*k;raceDs().forEach(d=>addSup(d,2+(S.turf.includes(d)?1:0)));S.cp+=3;return '八家將、官將首開路，宋江陣壓陣，造勢場人山人海。支持度 +2，聲勢 +3'}},
+  {t:'捐款修廟',sub:`${money(100000*k)}・宮廟關係 +20、名聲 +1`,dis:S.money<100000*k,f(){S.money-=100000*k;S.temp=clamp(S.temp+20);S.fame+=1;return '廟方把你的名字刻在新修的龍柱上。宮廟關係 +20'}}],true);
+}
+// ---------- military ----------
+function milMenu(){
+ v13Init();const k=kk(),mv=raceDs().filter(d=>!isCty(d)&&isMilV(d));
+ modal('軍方・眷村',`<p>軍方與榮民是穩定的票源。軍方關係 <b>${Math.round(S.mil)}</b>。${mv.length?`選區裡有眷村的地方：${mv.slice(0,6).map(townName).join('、')}。`:''}${martial()?'戒嚴時期由警備總部管控集會，軍方關係好也能降低政治風險。':''}</p>`,[
+  {t:'拜訪眷村',sub:'行動 1・體力 15・眷村支持 +2・軍方關係 +6',dis:S.ap<1||S.sta<15,f(){S.ap--;S.sta-=15;const d=mv.length?pick(mv):S.home;const g=addSup(d,2);S.mil=clamp(S.mil+6);if(martial())S.heat=clamp((S.heat||0)-3);return `眷村的伯伯媽媽包了餃子招待你。${townName(d)}支持度 ${sgn(g)}，軍方關係 +6`}},
+  {t:'探望榮民之家',sub:'行動 1・軍方關係 +8・清廉 +1',dis:S.ap<1,f(){S.ap--;S.mil=clamp(S.mil+8);S.integ=clamp(S.integ+1);addSup(S.home,.5);return '你陪老榮民聊當年的故事，聽了一下午。軍方關係 +8'}},
+  {t:'出席國防座談',sub:'行動 1・軍方 +5、美方 +2、名聲 +1',dis:S.ap<1,f(){S.ap--;S.mil=clamp(S.mil+5);S.us=clamp((S.us??50)+2);S.fame+=1;return '你在座談會上談後備動員和國防預算。'}},
+  {t:'請退役將領站台',sub:'選戰期・軍方關係 50・聲勢 +5、偏藍地區加分',dis:!campaign()||S.mil<50||S.milRally===S.ew,f(){S.milRally=S.ew;S.cp+=5;leanShift('MX',.8);return '退役上將孫振武在造勢場上替你背書：「這個人，可以信任。」聲勢 +5'}}],true);
+}
+// ---------- doctors ----------
+function medMenu(){
+ v13Init();const k=kk(),doc=S.bg==='doc';
+ modal('醫界',`<p>台灣不少政治人物是醫師出身，醫界的背書很有份量。醫界關係 <b>${Math.round(S.med)}</b>${doc?'。你是醫師，義診效果加倍。':'。'}</p>`,[
+  {t:'舉辦義診',sub:`行動 1・體力 25・${money(10000)}・所在地支持 +${doc?3:1.5}・醫界 +6`,dis:S.ap<1||S.sta<25||S.money<10000,f(){S.ap--;S.sta-=25;S.money-=10000;const g=addSup(sel,doc?3:1.5);S.med=clamp(S.med+6);S.integ=clamp(S.integ+1);return `${placeName(sel)}的長輩排隊量血壓、看診。支持度 ${sgn(g)}，醫界關係 +6`}},
+  {t:'參加醫師公會座談',sub:'行動 1・醫界 +8',dis:S.ap<1,f(){S.ap--;S.med=clamp(S.med+8);return '你聽醫師們談健保和醫護人力。醫界關係 +8'}},
+  {t:'提出醫療長照政見',sub:'行動 1・選區支持 +0.5・醫界 +4',dis:S.ap<1,f(){S.ap--;raceDs().forEach(d=>addSup(d,.5));S.med=clamp(S.med+4);return '你的長照政見獲得不少長輩家庭的共鳴。'}},
+  {t:'請醫師公會背書',sub:'選戰期・醫界 50・聲勢 +4、清廉 +2',dis:!campaign()||S.med<50||S.medRally===S.ew,f(){S.medRally=S.ew;S.cp+=4;S.integ=clamp(S.integ+2);raceDs().forEach(d=>addSup(d,.8));return '上百位醫師聯名登報支持你。聲勢 +4'}}],true);
+}
+
+// ---------- weekly ----------
+function v13Turn(step){
+ v13Init();
+ S.heat2=Math.max(0,S.heat2-(2+S.police/25)*step);
+ S.turf.forEach(d=>{if(S.sup[d]!=null)addSup(d,(S.mob?.4:.2)*step)});
+ if(S.luzhu&&nowT()<S.luzhu&&S.sup[S.home]!=null)addSup(S.home,.3*step);
+ if(S.heat2>50&&!S.over&&R()<(S.heat2-50)/300*step*DF().scan*(1-S.police/200))Q.push(raidCard());
+}
+{const _t=v7Turn;v7Turn=function(step){_t(step);v13Turn(step)}}
+{const _i=incOf;incOf=function(){const v=_i();if(!S)return v;return v+(S.turf||[]).length*5000*(S.mob?1:.3)-(S.crew||0)*800}}
+{const _p=v8Pane;v8Pane=function(){_p();v13Init();
+ $('staffp').insertAdjacentHTML('beforeend',`<h3>地方勢力</h3>${S.mob?`<p class="note">角頭身分・小弟 ${S.crew} 人・地盤 ${S.turf.map(townName).join('、')||'無'}</p>`:''}${[['警方注意',S.heat2,S.heat2>=50?'':'g'],['警方關係',S.police,'g'],['軍方關係',S.mil,'g'],['醫界關係',S.med,'g'],['宮廟關係',S.temp,'g']].map(([n,v,c])=>`<div class="stat"><span>${n}</span>${bar(v,c)}<em>${Math.round(v)}</em></div>`).join('')}${S.luzhu&&nowT()<S.luzhu?'<p class="note">今年的爐主</p>':''}${S.legacy?`<p class="note">接棒自入獄的 ${esc(S.legacy)}</p>`:''}`)}}
+{const _ng=newGame;newGame=function(...a){_ng(...a);const b=BGS.find(x=>x.id===a[1]);if(b&&b.ex)b.ex()}}
+BGS.push(
+ {id:'mob',n:'角頭子弟',d:'父親是地方角頭，小弟和地盤都在，買票特別有效，但警方早就盯上你',money:600000,st:{eloq:14,charm:18,net:38,strat:20},sup:16,fame:8,integ:25,online:3,sta:120,rel:{temple:35},ex(){v13Init();S.mob=1;S.crew=10;S.turf=[S.home];S.gang=60;S.heat2=20;S.police=15}},
+ {id:'doc',n:'醫師',d:'地方診所的醫師，鄉親都信任你，義診效果加倍',money:500000,st:{eloq:22,charm:30,net:18,strat:30},sup:14,fame:12,integ:82,online:6,sta:90,rel:{},ex(){v13Init();S.med=60}},
+ {id:'temple',n:'宮廟少主',d:'父親是宮廟主委，陣頭和信徒都聽你的',money:350000,st:{eloq:20,charm:24,net:30,strat:16},sup:18,fame:8,integ:62,online:4,sta:110,rel:{temple:60},ex(){v13Init();S.temp=60}});
+A.push(
+ {g:'地方勢力',id:'temple2',n:'宮廟',d:'扛轎、角逐爐主、進香、陣頭動員',sta:0,ap:0,menu:()=>templeMenu()},
+ {g:'地方勢力',id:'under',n:'黑白兩道',d:'角頭、綁樁買票、圍事搶地盤、警方',sta:0,ap:0,menu:()=>underMenu()},
+ {g:'地方勢力',id:'milv',n:'軍方眷村',d:'眷村、榮民、退役將領',sta:0,ap:0,menu:()=>milMenu()},
+ {g:'地方勢力',id:'medi',n:'醫界',d:'義診、醫師公會背書',sta:0,ap:0,menu:()=>medMenu()});
+Object.assign(GLY,{temple2:'廟',under:'黑',milv:'眷',medi:'醫'});
+E.push(
+ {cond:()=>(S.heat2||0)>30&&R()<.5,t:'分局長請喝茶',g:'警',luck:'mid',sc:'envelope',x:()=>'轄區分局長約你喝茶：「最近有人檢舉你們那邊不太平靜喔。」',ch:[
+  {t:'塞個紅包',sub:'資金 -5 萬・清廉 -5',dis:()=>S.money<50000,f(){S.money-=50000;S.heat2=clamp(S.heat2-20);S.integ=clamp(S.integ-5);S.police=clamp(S.police+5);if(R()<.1*DF().scan)return jail('行賄',2,'分局長其實早被監聽，你也被一起起訴。');return '分局長笑笑收下：「我會注意的。」警方注意 -20'}},
+  {t:'保證會約束手下',f(){S.heat2=clamp(S.heat2-5);S.police=clamp(S.police+3);return '你答應會低調一點。警方注意 -5'}}]},
+ {cond:()=>S.mob&&R()<.4,t:'角頭火拼',g:'拼',luck:'bad',sc:'duel',x:()=>`${(S._rb=pick(S.bosses)).n}的人馬開了三台車，跑到你的地盤鬧事。`,ch:[
+  {t:'帶小弟正面迎擊',sub:'考驗人脈＋小弟數',f(){S.heat2=clamp(S.heat2+15);if(chk(S.st.net+S.crew-S._rb.str/2,50)){S.fame+=2;return `對方被打退了，地方上更怕你了。名聲 +2，警方注意 +15`}S.crew=Math.max(0,S.crew-4);if(S.turf.length>1){const t=S.turf.pop();S._rb.turf.push(t);return `你輸掉了${townName(t)}的地盤，還折損 4 個小弟。`}return '你折損了 4 個小弟。'}},
+  {t:'找人出面談判',sub:'資金 -10 萬',dis:()=>S.money<100000,f(){S.money-=100000;S._rb.rel=clamp(S._rb.rel+10);return '宮廟主委出面當和事佬，雙方喝了和解酒。'}}]},
+ {cond:()=>(S.temp||0)>=20&&R()<.35,t:'廟會陣頭衝突',g:'陣',luck:'mid',sc:'temple',x:()=>'兩家陣頭在廟口為了先後順序吵了起來，眼看就要動手。',ch:[
+  {t:'出面調解',sub:'考驗口才',f(){if(chk(S.st.eloq,50)){S.temp=clamp(S.temp+10);addSup(S.home,1.5);return '你三言兩語把雙方勸開，主委直誇你有擔當。宮廟關係 +10，支持度 +1.5'}addSup(S.home,-1);return '雙方根本不理你，最後是警察來才散場。支持度 -1'}},
+  {t:'找角頭擺平',f(){S.gang=clamp((S.gang||0)+5);S.heat2=clamp((S.heat2||0)+5);S.temp=clamp(S.temp+5);return '角頭一出面，兩邊立刻安靜。宮廟關係 +5，警方注意 +5'}}]},
+ {cond:()=>(S.temp||0)>=40&&R()<.3,t:'神明託夢',g:'夢',luck:'good',sc:'temple',x:()=>'你夢見廟裡的神明對你說：「行善積德，自有好報。」醒來時天剛亮。',ch:[
+  {t:'到廟裡還願',f(){S.blessed=Math.min(5,(S.blessed||0)+2);S.temp=clamp(S.temp+5);return '神明保佑 +2，宮廟關係 +5'}},
+  {t:'捐米給弱勢家庭',sub:'資金 -2 萬',dis:()=>S.money<20000,f(){S.money-=20000;S.integ=clamp(S.integ+3);addSup(S.home,1.5);return '你把一千斤白米送到社福中心。清廉 +3，支持度 +1.5'}}]},
+ {cond:()=>R()<.25,t:'榮民伯伯陳情',g:'榮',luck:'mid',sc:'service',x:()=>'一位九十歲的榮民伯伯拄著拐杖來服務處，說他的就養金被扣了。',ch:[
+  {t:'親自陪他跑公文',sub:'體力 -15',f(){S.sta=Math.max(0,S.sta-15);S.mil=clamp((S.mil||0)+8);addSup(S.home,1);return '問題解決了，伯伯向你敬了一個軍禮。軍方關係 +8'}},
+  {t:'交給助理處理',f(){S.mil=clamp((S.mil||0)+2);return '助理幫他寫了陳情函。'}}]},
+ {cond:()=>((S.med||0)>=30||S.bg==='doc')&&R()<.25,t:'深夜急診',g:'醫',luck:'mid',sc:'service',x:()=>'半夜有里民打電話來，家裡老人家喘不過氣，救護車還沒到。',ch:[
+  {t:'立刻趕過去幫忙',sub:'體力 -20',f(){S.sta=Math.max(0,S.sta-20);addSup(S.home,2);if(S.bg==='doc'){S.fame+=3;return '你當場做了急救，老人家救回來了。這件事傳遍了鄉里。支持度 +2，名聲 +3'}return '你幫忙聯絡醫院、陪著上救護車。支持度 +2'}},
+  {t:'幫忙聯絡醫院',f(){S.med=clamp((S.med||0)+3);return '你打給熟識的醫師安排急診。'}}]},
+);
+
+// ---------- 警備總部 (martial law): sedition arrests ----------
+function treasonCard(){S.trCD=S.week+8;return{t:'警總以叛亂罪逮捕',g:'警',luck:'bad',sc:'news',lab:'警備總部偵破「匪諜案」',x:()=>'深夜，警備總部的人衝進你家，指控你「為共產黨宣傳、意圖顛覆政府」，連同你的刊物和信件一起帶走。',ch:[
+ {t:'堅持不認罪',sub:'可能被判重刑，但會成為民主運動的象徵',f(){if(R()<.75)return jail('叛亂',[4,5,6,8][Math.floor(R()*4)],'軍事法庭不公開審判，以懲治叛亂條例判你重刑。');S.heat=clamp(S.heat-30);S.fame+=6;return '國際人權團體和海外同鄉大聲聲援，警總最後以「不起訴」放人。名聲 +6'}},
+ {t:'寫悔過書',sub:'名聲 -6、清廉 -5，但可以回家',f(){S.heat=clamp(S.heat-45);S.fame=clamp(S.fame-6);S.integ=clamp(S.integ-5);S.online=clamp(S.online-4);return '你在悔過書上簽了名。黨外朋友對你很失望。政治風險 -45'}},
+ ...(S.us>=45?[{t:'請美方人權團體施壓',sub:'美方關係 45 以上',f(){S.heat=clamp(S.heat-35);S.fame+=4;S.us=clamp(S.us+3);if(R()<.35)return jail('叛亂',3,'壓力來得太慢，你還是被判刑了，但刑期比預期短。');return '美國國會議員發出關切信函，你被「交保候傳」。名聲 +4'}}]:[])]}}
+E.push(
+ {cond:()=>martial()&&(S.heat||0)>=25&&R()<.4,t:'警總跟監',g:'監',luck:'bad',sc:'walk',x:()=>'你發現一台黑色轎車連續三天停在家門口，出門時總有兩個穿夾克的人跟在後面。',ch:[
+  {t:'想辦法甩開',sub:'考驗謀略',f(){if(chk(S.st.strat,50)){return '你從市場後門溜走，順利赴了黨外聚會。'}S.heat=clamp(S.heat+6);return '你被跟到聚會地點，與會者名單全被記了下來。政治風險 +6'}},
+  {t:'照常生活，不予理會',f(){S.heat=clamp(S.heat+2);return '你決定行得正就不怕。'}},
+  {t:'暫停黨外活動',f(){S.heat=clamp(S.heat-10);S.online=clamp(S.online-2);return '你低調了一陣子。政治風險 -10'}}]},
+ {cond:()=>martial()&&(S.heat||0)>=40&&R()<.35,t:'列入黑名單',g:'黑',luck:'bad',sc:'news',x:()=>'朋友偷偷告訴你，你已經被列入情治單位的「黑名單」，出國可能回不來，親友也會被約談。',ch:[
+  {t:'找軍方的朋友說情',sub:'軍方關係 40',dis:()=>(S.mil||0)<40,f(){S.heat=clamp(S.heat-20);S.mil=clamp(S.mil-5);return '一位退役將軍替你作保。政治風險 -20'}},
+  {t:'更堅定地走下去',f(){S.fame+=3;S.heat=clamp(S.heat+5);return '你在演講中公開這件事，台下掌聲不斷。名聲 +3，政治風險 +5'}}]},
+);
+{const _t2=v13Turn;v13Turn=function(step){_t2(step);if(martial()&&(S.heat||0)>=60&&!S.over&&S.week>=(S.trCD||0)&&R()<(S.heat-50)/180*step)Q.unshift(treasonCard())}}
+
+// ================= 黨務: party ranks, founding a party, influence inside the party =================
+const PRANK=['黨員','黨代表','中央委員','中常委','副主席','黨主席'],PTH=[0,12,28,45,65,85];
+const PCOL={橘:'#e07a1f',紫:'#7a3fa0',黃:'#d4a20a',紅:'#c0392b',粉:'#d9578a'};
+PARTY_OPEN.MY=[1900];
+function v14Init(){if(!S)return;S.pp??=0;S.prank??=0;S.fac??=0;if(S.party==='IND'&&S.prank){S.prank=0;S.pp=Math.min(S.pp,10)}
+ if(S.myp){PARTIES.MY={n:S.myp.n,c:PCOL[S.myp.k]||'#e07a1f',vest:PCOL[S.myp.k]||'#e07a1f',k:S.myp.k}}}
+const myLean=()=>.04+Math.min(.3,((S&&S.myp&&S.myp.str)||10)/100*.35);
+const lp=(d,p)=>p==='MY'?myLean():d.l[p];
+{const _e=emblem;emblem=function(p,r=14){if(p!=='MY')return _e(p,r);const c=(PARTIES.MY||{}).c||'#e07a1f',ch=((PARTIES.MY||{}).n||'新')[0];return `<circle r="${r}" fill="${c}" stroke="#2a211b" stroke-width="${r*.08}"/><path d="M0 ${-r*.7} L${r*.2} ${-r*.2} L${r*.7} ${-r*.2} L${r*.3} ${r*.12} L${r*.45} ${r*.65} L0 ${r*.35} L${-r*.45} ${r*.65} L${-r*.3} ${r*.12} L${-r*.7} ${-r*.2} L${-r*.2} ${-r*.2}z" fill="#fff" opacity=".9"/><text y="${r*.28}" text-anchor="middle" font-size="${r*.62}" font-weight="900" fill="${c}">${esc(ch)}</text>`}}
+const pnm=()=>PARTIES[S.party].n;
+const nextRank=()=>S.prank<5?PRANK[S.prank+1]:null;
+function addPP(v){S.pp=clamp(S.pp+v)}
+
+function partyHome(){
+ v14Init();
+ if(S.party==='IND')return modal('政黨',`<p>無黨籍參選比較自由，但沒有黨部的資源和提名保障。你可以加入現有政黨，從基層黨員做起；也可以自己創黨，直接當黨主席。</p>`,[
+  {t:'加入現有政黨',sub:S.fame>=15?'民心黨、新潮黨、清流黨…':'名聲 15 以上才會被政黨注意',dis:S.fame<15,keep:true,f(){partyMenu()}},
+  {t:'創立新政黨',sub:`名聲 25・${money(300000*kk())}・行動 2${martial()?'・戒嚴時期組黨違法，警總會盯上你':''}`,dis:S.fame<25||S.money<300000*kk()||S.ap<2,keep:true,f(){foundMenu()}}],true);
+ const k=kk(),r=S.prank,my=S.party==='MY',nr=nextRank(),need=nr?PTH[r+1]:0,ch=chairOf(S.party);
+ const L=[
+  {t:'跑基層黨部',sub:'行動 1・體力 10・黨內聲望 +3・同黨大佬器重 +2',dis:S.ap<1||S.sta<10,f(){S.ap--;S.sta-=10;addPP(3+S.st.net/40);myBigs().forEach(b=>fav(b,2));return `你到各區黨部和黨工吃便當、聊選情。黨內聲望 +${f1(3+S.st.net/40)}`}},
+  {t:'替同黨候選人輔選',sub:'行動 1・體力 20・黨內聲望 +5、名聲 +1',dis:S.ap<1||S.sta<20,f(){S.ap--;S.sta-=20;addPP(5);S.fame+=1;myBigs().forEach(b=>fav(b,3));return '你陪同黨的議員候選人掃了一整天街。黨內聲望 +5'}},
+  {t:'捐黨部經費',sub:`${money(100000*k)}・黨內聲望 +4`,dis:S.money<100000*k,f(){S.money-=100000*k;addPP(4);return '黨部財委會親自打電話來道謝。黨內聲望 +4'}},
+  {t:'拉攏派系人馬',sub:`行動 1・${money(50000*k)}・派系 +3、黨內聲望 +2`,dis:S.ap<1||S.money<50000*k,f(){S.ap--;S.money-=50000*k;S.fac+=3;addPP(2);return `幾位黨代表和議員加入你的派系。派系人馬 ${S.fac} 人`}},
+ ];
+ if(nr&&!my)L.push({t:`角逐黨職：${nr}`,sub:`黨內聲望 ${need} 以上・行動 1・人脈＋派系對決${r+1===5&&ch?`，挑戰現任主席${ch.name}`:''}`,dis:S.pp<need||S.ap<1,f(){S.ap--;
+  if(chk(S.st.net+S.fac*1.5,40+r*9)){S.prank++;if(S.prank===5&&ch){fav(ch,-20)}S.fame+=S.prank;return `黨內投票結果出爐，你當選${nr}！${S.prank===5?`${ch?ch.name+'交出主席位子，':''}你成為${pnm()}的掌舵者。`:''}名聲 +${S.prank}`}
+  addPP(-6);return `你的票數差了一截，這次沒選上${nr}。黨內聲望 -6`}});
+ if(r>=3)L.push({t:'主導本屆提名',sub:'中常委以上・直接取得提名・黨內聲望 -5',dis:S.nom||S.target==='li',f(){S.nom=true;S.nomDone=true;addPP(-5);return `提名委員會「尊重」你的意見，你直接取得${pnm()}提名。`}},
+  {t:'主導黨的路線',sub:'中常委以上・改變黨的形象，影響各地選民',keep:true,f(){lineMenu()}});
+ if(r>=4)L.push({t:'黨紀處分同黨對手',sub:'副主席以上・同黨參選人退選・黨內聲望 -8',dis:!sameOpps().length,f(){const o=sameOpps()[0];o.out=true;addPP(-8);S.fame=clamp(S.fame-1);return `考紀會以「違反黨紀」為由，要求${o.name}退選。${o.name}含淚宣布退出。`}},
+  {t:'動用黨部資源',sub:'副主席以上・每屆一次・資金與聲勢',dis:S.pRes===S.ew,f(){S.pRes=S.ew;const g=Math.round(400000*k);S.money+=g;S.cp+=4;return `黨部撥了 ${money(g)} 輔選經費，還派出組發部的人馬。聲勢 +4`}});
+ if(r>=5)L.push({t:'黨主席號令全黨輔選',sub:'黨主席・選戰期・每屆一次・選區支持 +2、聲勢 +6',dis:!campaign()||S.pAll===S.ew,f(){S.pAll=S.ew;raceDs().forEach(d=>addSup(d,2));S.cp+=6;return '黨中央發出動員令，全台黨部的人都來幫你。支持度 +2，聲勢 +6'}});
+ if(my)L.push({t:'擴大黨勢',sub:`行動 1・${money(150000*k)}・提高${pnm()}在各地的基本盤`,dis:S.ap<1||S.money<150000*k,f(){S.ap--;S.money-=150000*k;S.myp.str=Math.min(100,S.myp.str+5);return `${pnm()}在各地成立了新的黨部。黨勢 ${Math.round(S.myp.str)}（各地基本盤約 ${Math.round(myLean()*100)}%）`}},
+  {t:'吸收地方人士入黨',sub:'行動 1・派系 +4、黨勢 +2',dis:S.ap<1,f(){S.ap--;S.fac+=4;S.myp.str=Math.min(100,S.myp.str+2);return '幾位里長和前議員宣布加入你的政黨。'}});
+ if(!my)L.push({t:'退黨',sub:'名聲 -4、大佬器重度 -30，黨職歸零',keep:true,f(){partyMenu()}});
+ modal(`黨務・${pnm()}`,`<div class="opp" style="align-items:center">${emb(S.party,22)}<div><b style="font-size:20px">${esc(pnm())}</b>　${my?'創黨主席':''}<br>黨職：<b>${PRANK[r]}</b>${nr&&!my?`（下一階 ${nr}：黨內聲望 ${need}）`:''}</div></div>
+  <div class="stat"><span>黨內聲望</span>${bar(S.pp,'g')}<em>${Math.round(S.pp)}</em></div><p class="note">派系人馬 ${S.fac} 人${S.pline?`・黨的路線：${S.pline}`:''}${my?`・黨勢 ${Math.round(S.myp.str)}`:''}。黨職越高，選舉加成越大，也越能左右提名、路線和黨紀。</p>`,L,true);
+}
+function lineMenu(){
+ modal('黨的路線','<p>你主導的路線會改變黨在各地的形象。</p>',[
+  {t:'本土路線',f(){S.pline='本土';leanShift('XC',1.5);addPP(-2);return '黨的論述轉向本土，偏綠地區對你們更有好感。'}},
+  {t:'兩岸交流路線',f(){S.pline='兩岸交流';leanShift('MX',1.5);S.cn=clamp((S.cn??50)+5);addPP(-2);return '黨的論述轉向交流和平，偏藍地區對你們更有好感。'}},
+  {t:'中間務實路線',f(){S.pline='中間務實';leanShift('QL',1.2);raceDs().forEach(d=>addSup(d,.5));addPP(-2);return '黨的論述轉向務實，中間選民比較願意聽你們說話。'}}],true);
+}
+function foundMenu(){
+ modal('創立新政黨',`<p>取一個黨名、選一個代表色。${martial()?'<b>現在還在戒嚴時期，組黨違法</b>，警備總部會把你列為頭號目標。':''}</p>
+  <p><label>黨名 <input id="pnmIn" maxlength="6" value="${martial()?'台灣民主黨':'台灣未來黨'}" style="font:inherit;padding:4px 8px;width:9em"></label></p>
+  <p><label>代表色 <select id="pcolIn" style="font:inherit">${Object.keys(PCOL).map(k=>`<option>${k}</option>`).join('')}</select></label></p>`,[
+  {t:'宣布創黨',keep:true,f(){const n=($('pnmIn').value||'').trim().slice(0,6)||'台灣未來黨',k=$('pcolIn').value;
+   if(Object.values(PARTIES).some(p=>p!==PARTIES.MY&&p.n===n))return toast('這個黨名已經有人用了');
+   S.ap-=2;S.money-=300000*kk();if(S.party!=='IND')myBigs().forEach(b=>fav(b,-30));S.myp={n,k,str:10};S.party='MY';S.prank=5;S.pp=85;S.fac=Math.max(S.fac,5);S.nom=true;S.nomDone=true;v14Init();
+   if(martial()){S.heat=clamp((S.heat||0)+40);S.fame+=6}else S.fame+=3;
+   const m=`你在記者會上宣布成立「${n}」，自任黨主席！競選背心換成了${k}色。${martial()?'當晚，警總的車就停在你家門口。政治風險 +40':''}`;log(m);commit();showScene('party','創黨',m)}}],true);
+}
+// wire the party button, scoring and nominations
+{const a=A.find(x=>x.id==='party');a.n='黨務';a.d='加入政黨、創黨、升黨職、左右黨內事務';a.menu=()=>partyHome();a.avail=()=>''}
+{const _ms=myScore;myScore=function(){const v=_ms();if(!S||S.party==='IND')return v;return v+(S.prank||0)*1.1+(S.fac||0)*.06}}
+{const _nc=nominationCard;nominationCard=function(){if(S.party==='MY'||(S.prank||0)>=3)return{t:'黨內提名',g:'提',luck:'good',sc:'party',x:()=>`${S.party==='MY'?'身為創黨主席':`身為${PRANK[S.prank]}`}，提名會議一下子就通過了。`,ch:[{t:'取得提名',f(){S.nom=true;return `你取得${pnm()}提名。`}}]};return _nc()}}
+{const _st=setTarget;setTarget=function(k){_st(k);if(S.party==='MY'){S.nom=true;S.nomDone=true}}}
+{const _t3=v7Turn;v7Turn=function(step){_t3(step);v14Init();if(S.party!=='IND'){addPP((S.fac||0)*.02*step);if(S.myp)S.myp.str=Math.min(100,S.myp.str+S.fame/100*.15*step)}}}
+{const _fe=finishElection;finishElection=function(meC,rank,share){if(meC.win&&S.party!=='IND'){addPP(8);if(S.myp)S.myp.str=Math.min(100,S.myp.str+6)}return _fe(meC,rank,share)}}
+{const _p2=v8Pane;v8Pane=function(){_p2();if(!S||S.party==='IND')return;$('staffp').insertAdjacentHTML('afterbegin',`<h3>黨務</h3><p>${emb(S.party,9)} ${esc(pnm())}・<b>${PRANK[S.prank]}</b>${S.party==='MY'?'（創黨）':''}</p><div class="stat"><span>黨內聲望</span>${bar(S.pp,'g')}<em>${Math.round(S.pp)}</em></div><p class="note">派系 ${S.fac} 人${S.pline?`・路線：${S.pline}`:''}</p>`)}}
+E.push(
+ {cond:()=>S.party!=='IND'&&(S.prank||0)>=2&&R()<.4,t:'後輩來拜碼頭',g:'拜',luck:'good',sc:'ally',x:()=>`同黨的年輕參選人${pick(SUR)+pick(GIV)}提著禮盒來找你：「前輩，這次選舉還請多指教！」`,ch:[
+  {t:'收他進派系',f(){S.fac+=2;addPP(2);return '派系 +2，黨內聲望 +2'}},
+  {t:'給他一些選舉經驗',f(){addPP(1);S.integ=clamp(S.integ+1);return '你分享了自己的掃街心得。'}}]},
+ {cond:()=>S.party!=='IND'&&S.party!=='MY'&&R()<.3,t:'黨內派系角力',g:'派',luck:'mid',sc:'boss',x:()=>`${pnm()}內兩大派系為了黨中央的人事安排互不相讓，雙方都來拉你表態。`,ch:[
+  {t:'站在主流派那邊',f(){addPP(4);myBigs().forEach(b=>fav(b,3));return '主流派記住了你的支持。黨內聲望 +4'}},
+  {t:'自己拉一派',sub:'考驗謀略',f(){if(chk(S.st.strat,50)){S.fac+=5;addPP(3);return '你趁亂收編了不少游離的黨代表。派系 +5'}addPP(-4);return '兩邊都覺得你在搞小動作。黨內聲望 -4'}},
+  {t:'保持中立',f(){return '你兩邊都不得罪。'}}]},
+ {cond:()=>S.party==='MY'&&S.myp&&S.myp.str<25&&R()<.3,t:'小黨生存戰',g:'黨',luck:'bad',sc:'news',x:()=>`媒體說${pnm()}是「一人政黨」，幾位黨員開始動搖。`,ch:[
+  {t:'舉辦黨員大會',sub:'資金 -10 萬',dis:()=>S.money<100000,f(){S.money-=100000;S.myp.str+=4;S.fac+=2;return '上千位黨員出席，媒體改口稱你們是「新興勢力」。黨勢 +4'}},
+  {t:'找大黨合作',f(){S.myp.str+=2;leanShift('MX',.4);leanShift('XC',.4);return '你和大黨談成選舉合作，換取幾個選區禮讓。'}}]},
+);
 
 // ================= boot =================
 try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
