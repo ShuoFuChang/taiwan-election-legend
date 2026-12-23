@@ -426,7 +426,7 @@ header.hud .tools .endturn{width:auto;margin:0;background:var(--shu);border:2px 
    <div><label for="pname">姓名</label><input id="pname" maxlength="8" value="林志明" autocomplete="off"></div>
    <div><label for="pcty">出身縣市</label><select id="pcty"></select></div>
    <div><label for="phome">戶籍鄉鎮市區</label><select id="phome"></select></div>
-   <div><label for="pera">開局年代</label><select id="pera"><option value="1983">1983 戒嚴時期（黨外運動）</option><option value="1994">1994 民主化（首屆市長直選）</option><option value="2026" selected>2026 現代</option></select></div>
+   <div><label for="pera">開局年代</label><select id="pera"><option value="1977">1977 戒嚴・中壢事件前夕</option><option value="1979">1979 戒嚴・美麗島事件前夕</option><option value="1983">1983 戒嚴・黨外運動</option><option value="1986">1986 組黨前夕</option><option value="1990">1990 野百合・國會改革</option><option value="1994">1994 首屆市長直選</option><option value="2000">2000 首次政黨輪替</option><option value="2008">2008 二次政黨輪替</option><option value="2014">2014 太陽花・網路選戰</option><option value="2020">2020 疫情時代</option><option value="2026" selected>2026 現代</option><option value="2034">2034 未來（虛構）</option></select></div>
    <div><label for="preal">歷史人物</label><select id="preal"><option value="1" selected>登場（諧音改編，依真實歷史）</option><option value="0">不登場（全虛構）</option></select></div>
    <div><label for="pdiff">難度</label><select id="pdiff"><option value="0">輕鬆（收入多、對手弱）</option><option value="1" selected>普通</option><option value="2">困難（對手強、醜聞多）</option></select></div>
    <div><label for="ppath">起手路線</label><select id="ppath"><option value="cand">參選人（從里長選起）</option><option value="aide">幕僚（跟著大咖做起）</option></select></div>
@@ -2843,6 +2843,110 @@ E.push(
   {t:'舉辦黨員大會',sub:'資金 -10 萬',dis:()=>S.money<100000,f(){S.money-=100000;S.myp.str+=4;S.fac+=2;return '上千位黨員出席，媒體改口稱你們是「新興勢力」。黨勢 +4'}},
   {t:'找大黨合作',f(){S.myp.str+=2;leanShift('MX',.4);leanShift('XC',.4);return '你和大黨談成選舉合作，換取幾個選區禮讓。'}}]},
 );
+
+// ================= era-correct wording: no internet before there was one =================
+const ERAMAP=[
+ [2018,[['短影音','網路影片']]],
+ [2014,[['直播回留言','回覆網友留言'],['直播留言','網友留言'],['開直播','上網發文'],['直播','網路影音'],['百萬訂閱網紅','人氣部落客'],['網紅','部落客'],['訂閱','追蹤']]],
+ [2008,[['臉書','部落格'],['酸民','鄉民']]],
+ [2000,[['回覆網友留言','回應台下聽眾'],['網友留言','聽眾的話'],['上網發文','投書報紙'],['網路影音',()=>after(1987,7,15)?'call-in 節目':'演講'],['部落格','報紙投書'],['人氣部落客',()=>infRole()],['部落客',()=>after(1987,7,15)?'名嘴':'黨外雜誌主編'],
+  ['網路聲量','媒體聲量'],['網路選戰','文宣戰'],['網路上瘋傳','大街小巷都在傳'],['網路上','報上'],['網路總監','宣傳部主任'],['網路影片','電視廣告'],['網路','媒體'],['網友','讀者'],['鄉民','鬧場的人'],
+  ['留言洗版','寄黑函'],['已讀不回','不予理會'],['留言','意見'],['社群網軍',()=>MEDIA().army],['社群','報刊'],['追蹤','支持'],['在線','現場'],['LIVE',()=>after(1987,7,15)?'CALL-IN':'演講會']]],
+ [1995,[['手機','電話']]],
+];
+function eraText(s){
+ if(!S||typeof s!=='string'||!s)return s;
+ for(const [y,L] of ERAMAP){if(after(y))continue;for(const [a,b] of L)if(s.includes(a))s=s.split(a).join(typeof b==='function'?b():b)}
+ return s;
+}
+const eraFix=root=>{if(!S||after(2018))return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){const v=eraText(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}};
+new MutationObserver(ms=>{if(!S||after(2018))return;ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===3){const v=eraText(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}else if(n.nodeType===1)eraFix(n)}))}).observe(document.body,{childList:true,subtree:true});
+// the smartphone picture only exists in the smartphone age
+{const _sc=scene;scene=function(k,c){if(k==='phone'&&S&&!after(2007))k=after(1987,7,15)?'studio':'mic';return _sc(k,c)}}
+
+// ================= historical figures come to you =================
+// [from, to, role, party(optional)] — the periods follow the real careers; the meetings are fiction
+const HFA=[
+ {n:'嚴家甘',p:'MX',st:'strat',r:[['1975-04-06','1978-05-20','總統']]},
+ {n:'蔣經安',p:'MX',st:'strat',r:[['1972-06-01','1978-05-20','行政院長'],['1978-05-20','1988-01-13','總統']]},
+ {n:'李登煌',p:'MX',st:'strat',r:[['1978-06-09','1981-12-05','台北市長'],['1981-12-05','1984-05-20','台灣省主席'],['1984-05-20','1988-01-13','副總統'],['1988-01-13','2000-05-20','總統']]},
+ {n:'林洋灣',p:'MX',st:'net',r:[['1976-06-11','1978-06-09','台北市長'],['1978-06-09','1981-12-05','台灣省主席'],['1981-12-05','1984-06-01','內政部長']]},
+ {n:'陳金寬',p:'XC',st:'eloq',r:[['1980-03-18','1981-12-25','美麗島辯護律師'],['1981-12-25','1985-12-25','台北市議員'],['1990-02-01','1994-12-25','立法委員'],['1994-12-25','1998-12-25','台北市長'],['2000-05-20','2008-05-20','總統']]},
+ {n:'謝長亭',p:'XC',st:'strat',r:[['1980-03-18','1981-12-25','美麗島辯護律師'],['1981-12-25','1989-02-01','台北市議員'],['1990-02-01','1996-02-01','立法委員'],['1998-12-25','2005-02-01','高雄市長'],['2005-02-01','2006-01-25','行政院長']]},
+ {n:'呂秀荷',p:'XC',st:'eloq',r:[['1985-03-28','1993-02-01','女權運動者'],['1993-02-01','1997-12-20','立法委員'],['1997-12-20','2000-05-20','桃園縣長'],['2000-05-20','2008-05-20','副總統']]},
+ {n:'馬英久',p:'MX',st:'charm',r:[['1981-06-01','1988-07-01','總統英文秘書'],['1993-02-27','1996-06-10','法務部長'],['1998-12-25','2006-12-25','台北市長'],['2008-05-20','2016-05-20','總統']]},
+ {n:'宋楚玉',p:'MX',st:'net',r:[['1979-01-01','1984-08-01','新聞局長'],['1984-08-01','1993-03-01','民心黨秘書長'],['1993-03-01','1998-12-21','台灣省長'],['2000-03-31','2024-01-13','親民盟主席','IND']]},
+ {n:'連征',p:'MX',st:'net',r:[['1990-06-01','1993-02-27','台灣省主席'],['1993-02-27','1996-05-20','行政院長'],['1996-05-20','2000-05-20','副總統'],['2000-03-24','2005-08-19','民心黨主席']]},
+ {n:'蔡英雯',p:'XC',st:'strat',r:[['2000-05-20','2004-05-20','陸委會主委'],['2008-05-20','2012-02-29','新潮黨主席'],['2014-05-28','2016-05-20','新潮黨主席'],['2016-05-20','2024-05-20','總統']]},
+ {n:'賴清仁',p:'XC',st:'strat',r:[['1999-02-01','2010-12-25','立法委員'],['2010-12-25','2017-09-08','台南市長'],['2017-09-08','2019-01-14','行政院長'],['2020-05-20','2024-05-20','副總統'],['2024-05-20','2028-05-20','總統']]},
+ {n:'柯文智',p:'IND',st:'eloq',r:[['2014-12-25','2019-08-06','台北市長'],['2019-08-06','2022-12-25','台北市長、清流黨主席','QL'],['2022-12-25','2024-08-01','清流黨主席','QL']]},
+ {n:'韓國瑞',p:'MX',st:'eloq',r:[['2018-12-25','2020-06-12','高雄市長'],['2024-02-01','2028-02-01','立法院長']]},
+ {n:'朱立綸',p:'MX',st:'net',r:[['2010-12-25','2018-12-25','新北市長'],['2021-10-05','2025-10-01','民心黨主席']]},
+ {n:'侯友誼',p:'MX',st:'strat',r:[['2018-12-25','2026-12-25','新北市長']]},
+ {n:'蔣萬全',p:'MX',st:'charm',r:[['2016-02-01','2022-12-25','立法委員'],['2022-12-25','2026-12-25','台北市長']]},
+];
+function hfNow(f,t=nowT()){const r=f.r.find(x=>TD(x[0])<=t&&t<TD(x[1]));if(!r)return null;let p=r[3]||f.p;if(p==='XC'&&!partyOpen('XC'))p='IND';return{role:r[2],p}}
+const hfActive=()=>realOn()?HFA.map(f=>({f,now:hfNow(f)})).filter(x=>x.now):[];
+const hrel=n=>((S.hrel??={})[n]??=30);
+const addH=(n,v)=>{hrel(n);S.hrel[n]=clamp(S.hrel[n]+v)};
+const campLab=p=>p==='IND'&&!partyOpen('XC')?'黨外':PARTIES[p]?PARTIES[p].n:'無黨籍';
+const hfTitle=x=>`${x.now.role}${x.f.n}`;
+function hfCard(x){
+ const f=x.f,p=x.now.p,n=f.n,me=S.party,same=p===me&&me!=='IND',lab=hfTitle(x),dw='黨外'===campLab(p);
+ const T=[];
+ if(n==='蔣經安'&&x.now.role==='總統'&&S.fame>=15&&(me==='MX'||me==='IND'))T.push({t:'總統召見',g:'召',luck:'good',sc:'boss',x:()=>`${lab}透過幕僚約你到七海寓所喝茶。他想提拔有潛力的本省籍青年，問你願不願意入黨、為國家做事。`,ch:[
+  {t:'接受提拔，加入民心黨',dis:()=>me==='MX',f(){S.party='MX';addPP(15);S.fame+=3;addH(n,20);myBigs().forEach(b=>fav(b,10));return `你成了報紙上說的「青年才俊」。加入民心黨，黨內聲望 +15，名聲 +3`}},
+  {t:'感謝總統，但想先為地方做事',f(){addH(n,5);S.integ=clamp(S.integ+2);return '總統點點頭：「好，地方也需要人。」'}}]});
+ if(p!=='IND'&&p!==me&&partyOpen(p)&&S.fame>=15&&R()<.5)T.push({t:`${n}登門拉攏`,g:'拉',luck:'mid',sc:'visit',x:()=>`${lab}親自到你的服務處，開門見山：「你在地方做得不錯，${PARTIES[p].n}需要你這樣的人。」`,ch:[
+  {t:`加入${PARTIES[p].n}`,sub:me!=='IND'?'原黨大佬器重度 -30':'',f(){if(me!=='IND'){myBigs().forEach(b=>fav(b,-30));S.prank=0;S.pp=Math.min(S.pp,10)}S.party=p;addPP(8);addH(n,15);return `你在${n}的見證下入黨。黨內聲望 +8`}},
+  {t:'婉拒，但保持聯絡',f(){addH(n,3);return `${n}笑著說：「門永遠為你開著。」`}}]});
+ if(dw||(!partyOpen('XC')&&p==='IND'))T.push({t:'黨外前輩來訪',g:'外',luck:'mid',sc:'rally',x:()=>`${lab}晚上來找你，邀你加入黨外的編輯作家聯誼會，一起寫文章、辦演講。`,ch:[
+  {t:'加入黨外運動',sub:'名聲 +3・政治風險 +10',f(){S.fame+=3;S.heat=clamp((S.heat||0)+10);addH(n,15);addStat('eloq',.5);return '你開始在黨外雜誌上寫專欄。名聲 +3，政治風險 +10'}},
+  {t:'私下支持就好',f(){addH(n,5);return '你捐了一筆錢，請他別公開你的名字。'}}]});
+ if(campaign()&&S.reg&&hrel(n)>=45&&(same||(me==='IND'&&hrel(n)>=60))&&(S.hUsed||{})[n]!==S.ew)T.push({t:`${n}主動來站台`,g:'挺',luck:'good',sc:'endorse',x:()=>`${lab}的辦公室打來：「這週末我去幫你站台！」`,ch:[
+  {t:'熱烈歡迎',f(){(S.hUsed??={})[n]=S.ew;S.cp+=5;raceDs().forEach(d=>addSup(d,1.2));S.fame+=2;return `${n}在造勢晚會上握著你的手高高舉起。聲勢 +5，支持度 +1.2`}}]});
+ if(S.office!=='none'&&/市長|總統|院長|省/.test(x.now.role))T.push({t:`${n}請你支持`,g:'託',luck:'mid',sc:'boss',x:()=>`${lab}打電話給你：「這次的${pick(['預算案','捷運路線','社宅政策','長照計畫','防災條例'])}，拜託你在議會幫忙。」`,ch:[
+  {t:'答應支持',f(){addH(n,12);if(same)addPP(3);leanShift(p==='IND'?'QL':p,.4);return `${n}很感謝你。交情 +12`}},
+  {t:'依自己的判斷投票',f(){addH(n,-6);S.integ=clamp(S.integ+2);S.fame+=1;return '你在議場上照自己的意思表決。清廉 +2'}}]});
+ T.push({t:`${n}邀你吃飯`,g:'飯',luck:'good',sc:'feast',x:()=>`${lab}約你在一家老餐廳吃飯，聊${pick(['地方選情','年輕時的從政經驗','怎麼跟選民說話','政黨的未來'])}。`,ch:[
+  {t:'虛心請教',f(){addH(n,10);addStat(f.st,1);return `${n}傳授了不少心得。${STATN[f.st]} +1，交情 +10`}},
+  {t:'聊聊地方需要什麼',f(){addH(n,8);addStat('net',.5);return `${n}答應會留意你們那邊的事。交情 +8`}}]});
+ return pick(T);
+}
+function hfTurn(step){
+ if(!realOn()||S.over||S.week<(S.hfCD||0)||R()>.28*step)return;
+ const L=hfActive();if(!L.length)return;
+ const mine=L.filter(x=>x.now.p===S.party),x=mine.length&&R()<.55?pick(mine):pick(L);
+ S.hfCD=S.week+5;Q.push(hfCard(x));
+}
+{const _t4=v7Turn;v7Turn=function(step){_t4(step);hfTurn(step)}}
+// visit them yourself from the biography page
+{const _bm=bioModal;bioModal=function(n){_bm(n);const f=HFA.find(x=>x.n===n),now=f&&hfNow(f);if(!now||!realOn())return;
+ $('mb').querySelector('.bio').insertAdjacentHTML('afterbegin',`<div class="stat"><span>交情</span>${bar(hrel(n),'g')}<em>${Math.round(hrel(n))}</em></div><p class="note">現任${esc(now.role)}（${esc(campLab(now.p))}）</p>`);
+ const ch=$('mb').querySelector('.ch'),b=document.createElement('button');b.innerHTML=`登門拜訪${esc(n)}<small>行動 1・體力 10・${money(10000)}・交情上升</small>`;b.disabled=S.ap<1||S.sta<10||S.money<10000;
+ b.onclick=()=>{S.ap--;S.sta-=10;S.money-=10000;const g=6+S.st.net/15;addH(n,g);const m=`你帶著伴手禮拜訪${now.role}${n}。交情 +${f1(g)}`;log(m);commit();closeModal();showScene('visit','拜訪',m)};ch.prepend(b)}}
+// relationships in the big-names tab
+{const _p3=v8Pane;v8Pane=function(){_p3();const L=hfActive();if(!L.length)return;
+ $('staffp').insertAdjacentHTML('beforeend',`<h3>政壇人物交情</h3>${L.map(x=>`<div class="stat"><span><a href="#" data-bio="${esc(x.f.n)}">${esc(x.f.n)}</a></span>${bar(hrel(x.f.n),'g')}<em>${Math.round(hrel(x.f.n))}</em></div>`).join('')}<p class="note">點名字看傳記、登門拜訪。交情夠的同黨人物會主動來幫你站台。</p>`)}}
+
+// ================= older eras =================
+HOLD.pres.unshift(['嚴家甘','民心黨','1975-04-06','1978-05-20']);
+HOLD.tpe.unshift(['林洋灣','民心黨','1976-06-11','1978-06-09'],['李登煌','民心黨','1978-06-09','1981-12-05'],['邵恩信','民心黨','1981-12-05','1982-04-01']);
+ELD.local.unshift('1977-11-19','1981-11-14');ELD.leg.unshift('1980-12-06');
+Object.keys(ELC).forEach(k=>delete ELC[k]);
+HIST.push(...[
+ {d:'1977-11-19',t:'中壢事件',g:'壢',sc:'rally',x:()=>'地方選舉投票日，桃園中壢傳出作票疑雲，上萬名群眾包圍警察分局，警車被翻倒、分局被燒。這是戒嚴以來第一次大規模的街頭抗爭。',ch:[
+  {t:'到現場聲援',sub:'名聲 +3・政治風險 +12',f(){S.fame+=3;S.heat=clamp((S.heat||0)+12);return '你在人群裡喊到聲音沙啞。名聲 +3，政治風險 +12'}},
+  {t:'保持距離',f(){return '你在家看電視新聞，心裡五味雜陳。'}}]},
+ {d:'1978-12-16',t:'中美斷交',g:'斷',sc:'news',x:()=>'美國宣布與台灣斷交，政府隨即宣布正在進行的增額中央民代選舉延期，全國人心惶惶。',ch:[
+  {t:'參加愛國捐獻',sub:'資金 -1 萬',f(){S.money-=10000;S.mil=clamp((S.mil||0)+5);return '你捐錢給「自強救國基金」。軍方關係 +5'}},
+  {t:'批評選舉延期',f(){S.fame+=2;S.heat=clamp((S.heat||0)+8);return '你在黨外雜誌上批評政府停止選舉。名聲 +2，政治風險 +8'}}]},
+ {d:'1979-12-10',t:'美麗島事件',g:'島',sc:'rally',x:()=>'黨外人士在高雄舉辦世界人權日遊行，與鎮暴部隊爆發衝突。事後警總大規模逮捕黨外領袖，以叛亂罪送軍法審判。',ch:[
+  {t:'公開聲援被捕者',sub:'名聲 +5・政治風險 +25',f(){S.fame+=5;S.heat=clamp((S.heat||0)+25);return '你在教會的祈禱會上公開為被捕者說話。名聲 +5，政治風險 +25'}},
+  {t:'暫時避風頭',f(){S.heat=clamp((S.heat||0)-5);return '你把家裡的黨外雜誌都收了起來。'}}]},
+ {d:'1980-03-18',t:'美麗島大審',g:'審',sc:'news',x:()=>(realOn()?'陳金寬、謝長亭等年輕律師組成辯護團，':'')+'軍事法庭公開審理美麗島事件被告，報紙大篇幅刊登庭訊內容，很多人第一次聽到黨外的主張。',ch:[
+  {t:'每天讀報追蹤',f(){addStat('strat',1);S.online=clamp(S.online+2);return '你把每一篇答辯都剪報收藏。謀略 +1'}}]},
+].map(h=>{const [y,m,d]=h.d.split('-').map(Number);return{...h,T:T0(y,m,d),luck:'mid',lab:'歷史',t:'【歷史】'+h.t}}));
 
 // ================= boot =================
 try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
