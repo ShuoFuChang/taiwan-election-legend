@@ -370,6 +370,7 @@ header.hud .tools .endturn{width:auto;margin:0;background:var(--shu);border:2px 
 .lmini.off{border:2px dashed #b8a074;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:150px;color:#b8a074}.lmini.off b{font-size:36px}
 @media (prefers-reduced-motion:reduce){.lcwrap.new .lcard{animation:none}}
 .stblk{border:1px solid var(--line,#b8a074);padding:6px 10px;margin:8px 0;background:rgba(255,255,255,.35)}.stblk h4{margin:0 0 4px;font-size:14px}
+.rel{margin-top:6px;border-top:1px dashed #b9a57e;padding-top:4px}.rel summary{cursor:pointer;font-weight:700;font-size:13px;margin-bottom:4px}
 </style>
 </head>
 <body>
@@ -426,7 +427,7 @@ header.hud .tools .endturn{width:auto;margin:0;background:var(--shu);border:2px 
    <div><label for="pname">姓名</label><input id="pname" maxlength="8" value="林志明" autocomplete="off"></div>
    <div><label for="pcty">出身縣市</label><select id="pcty"></select></div>
    <div><label for="phome">戶籍鄉鎮市區</label><select id="phome"></select></div>
-   <div><label for="pera">開局年代</label><select id="pera"><option value="1977">1977 戒嚴・中壢事件前夕</option><option value="1979">1979 戒嚴・美麗島事件前夕</option><option value="1983">1983 戒嚴・黨外運動</option><option value="1986">1986 組黨前夕</option><option value="1990">1990 野百合・國會改革</option><option value="1994">1994 首屆市長直選</option><option value="2000">2000 首次政黨輪替</option><option value="2008">2008 二次政黨輪替</option><option value="2014">2014 太陽花・網路選戰</option><option value="2020">2020 疫情時代</option><option value="2026" selected>2026 現代</option><option value="2034">2034 未來（虛構）</option></select></div>
+   <div><label for="pera">開局年代</label><select id="pera"><option value="1977">1977 戒嚴・中壢事件前夕</option><option value="1979">1979 戒嚴・美麗島事件前夕</option><option value="1983">1983 戒嚴・黨外運動</option><option value="1986">1986 組黨前夕</option><option value="1990">1990 野百合・國會改革</option><option value="1994">1994 首屆市長直選</option><option value="2000">2000 首次政黨輪替</option><option value="2008">2008 二次政黨輪替</option><option value="2014">2014 太陽花・網路選戰</option><option value="2020">2020 疫情時代</option><option value="2026" selected>2026 現代</option><option value="2034">2034 未來（虛構）</option></select></div><div><label for="pfirst">第一場選舉</label><select id="pfirst"><option value="li" selected>里長（最穩，從基層做起）</option><option value="council">縣市議員</option><option value="leg">立法委員</option><option value="mayor">縣市長（難）</option><option value="pres">總統（極難，保證金 1,500 萬）</option></select></div>
    <div><label for="preal">歷史人物</label><select id="preal"><option value="1" selected>登場（諧音改編，依真實歷史）</option><option value="0">不登場（全虛構）</option></select></div>
    <div><label for="pdiff">難度</label><select id="pdiff"><option value="0">輕鬆（收入多、對手弱）</option><option value="1" selected>普通</option><option value="2">困難（對手強、醜聞多）</option></select></div>
    <div><label for="ppath">起手路線</label><select id="ppath"><option value="cand">參選人（從里長選起）</option><option value="aide">幕僚（跟著大咖做起）</option></select></div>
@@ -1009,7 +1010,7 @@ function bigMenu(){
 }
 function bigCard(b){
  const here=bAt(b)===sel;
- modal(b.title+' '+b.name,`<div class="opp">${bigPortrait(b)}<div><b>${esc(b.name)}</b><br>${emb(b.party,9)} ${esc(b.title)}<br><span class="note">${esc(b.note)}</span></div></div>
+ modal(b.title+' '+b.name,`<div class="opp">${bigPortrait(b)}<div><b>${esc(b.name)}</b>${realOn()&&bioOf(b.name)?` <a href="#" data-bio="${esc(b.name)}">人物傳記</a>`:''}<br>${emb(b.party,9)} ${esc(b.title)}<br><span class="note">${esc(b.note)}</span></div></div>
   <div class="stat"><span>器重度</span><span class="bar g"><i style="width:${favor(b)}%"></i></span><em>${Math.round(favor(b))}</em></div>${statBlock(bigSt(b))}
   <p class="note">投其所好：${LIKEN[b.likes]}${likeOk(b)?'（你符合，擲骰 +1）':''}。${b.party===S.party&&b.party!=='IND'?`同黨大佬器重度 60 以上，選舉 ${S.target==='li'?'+2':'+5'}。`:''}辦公室在 <b>${townName(bAt(b))}</b></p>`,
   here?bigChoices(b):[{t:`前往${townName(bAt(b))}拜會`,sub:'走到對方所在地才能互動',keep:true,f(){closeModal();walkTo(bAt(b),()=>bigCard(b))}}],true);
@@ -2457,7 +2458,7 @@ function bioOf(n){
  if(!roles.length&&!races.length)return null;
  return{p,life:[...roles,...races],game:'依真實任期與選舉登場。'};
 }
-const BIOALL=()=>{const s=new Set(Object.keys(BIO));HOLD.pres.concat(HOLD.vp,HOLD.tpe).forEach(h=>s.add(h[0]));Object.values(RACE).forEach(o=>Object.values(o).forEach(L=>L.forEach(r=>s.add(r[0]))));return [...s]};
+const BIOALL=()=>{const s=new Set(Object.keys(BIO));HOLD.pres.concat(HOLD.vp,HOLD.tpe).forEach(h=>s.add(h[0]));Object.values(RACE).forEach(o=>Object.values(o).forEach(L=>L.forEach(r=>s.add(r[0]))));SLOTN().forEach(n=>s.add(n));return [...s]};
 function bioPortrait(n,b){const pc=PARTIES[b.p]||PARTIES.IND;return `<svg viewBox="0 0 120 120" aria-hidden="true">${ppl(60,190,{s:2.3,shirt:'#f6eedb',vest:pc.vest,hair:b.hair||(b.b&&b.b<1945?'#9a948a':'#2b211b')})}</svg>`}
 function bioModal(n){
  const b=bioOf(n);if(!b)return;
@@ -2590,7 +2591,7 @@ function bioSt(n,b){
 }
 const oppSt=o=>{if(o.charm==null)o.charm=hashSt(o.name,40).charm;return{eloq:o.eloq,charm:o.charm,net:o.net,strat:o.strat}};
 const LIKEST={net:['net'],eloq:['eloq'],fame:['charm'],online:['charm','eloq'],money:['strat'],loyal:['net','strat'],integ:['strat']};
-const bigSt=b=>hashSt(b.id+b.name,62,LIKEST[b.likes]||[]);
+const bigSt=b=>{const bb=realOn()&&bioOf(b.name);return bb?bioSt(b.name,bb):hashSt(b.id+b.name,62,LIKEST[b.likes]||[])};
 const NPCST={temple:['net'],shop:['strat'],teacher:['eloq','strat'],elder:['net','strat'],influencer:['charm','eloq']};
 const npcSt=n=>hashSt(n.id+n.name,38,NPCST[n.id]||['net']);
 const staffSt=x=>hashSt(x.name+x.r,24+x.lv*14,STR[x.r]&&STR[x.r].st?[STR[x.r].st]:['strat']);
@@ -2887,8 +2888,8 @@ const HFA=[
 ];
 function hfNow(f,t=nowT()){const r=f.r.find(x=>TD(x[0])<=t&&t<TD(x[1]));if(!r)return null;let p=r[3]||f.p;if(p==='XC'&&!partyOpen('XC'))p='IND';return{role:r[2],p}}
 const hfActive=()=>realOn()?HFA.map(f=>({f,now:hfNow(f)})).filter(x=>x.now):[];
-const hrel=n=>((S.hrel??={})[n]??=30);
-const addH=(n,v)=>{hrel(n);S.hrel[n]=clamp(S.hrel[n]+v)};
+const hrel=n=>{const b=bigOfName(n);return b?favor(b):((S.hrel??={})[n]??=30)};
+const addH=(n,v)=>{const b=bigOfName(n);if(b)return fav(b,v);hrel(n);S.hrel[n]=clamp(S.hrel[n]+v)};
 const campLab=p=>p==='IND'&&!partyOpen('XC')?'黨外':PARTIES[p]?PARTIES[p].n:'無黨籍';
 const hfTitle=x=>`${x.now.role}${x.f.n}`;
 function hfCard(x){
@@ -2948,6 +2949,48 @@ HIST.push(...[
   {t:'每天讀報追蹤',f(){addStat('strat',1);S.online=clamp(S.online+2);return '你把每一篇答辯都剪報收藏。謀略 +1'}}]},
 ].map(h=>{const [y,m,d]=h.d.split('-').map(Number);return{...h,T:T0(y,m,d),luck:'mid',lab:'歷史',t:'【歷史】'+h.t}}));
 
+// ================= big-name seats are held by the era's real (parody-named) figures =================
+// [name, title, from, to, note, female]
+const SLOT={
+ mx1:[['蔣經安','民心黨主席','1975-04-28','1988-01-27','強人領袖，晚年推動解嚴與本土化'],['李登煌','民心黨主席','1988-01-27','2000-03-24','本省籍主席，主導修憲與民主化'],['連征','民心黨主席','2000-03-24','2005-08-19','世家出身，穩重保守'],['馬英久','民心黨主席','2005-08-19','2007-02-13','形象清新，重視程序'],['吳伯英','民心黨主席','2007-02-13','2009-10-17','客家大老，人情練達'],['馬英久','民心黨主席','2009-10-17','2014-12-03','形象清新，重視程序'],['朱立綸','民心黨主席','2014-12-03','2016-03-26','溫和務實的地方諸侯'],['洪秀珠','民心黨主席','2016-03-26','2017-08-20','敢言的女性主席','f'],['吳敦仁','民心黨主席','2017-08-20','2020-03-07','南部政治老手，謀略深沉'],['江啟辰','民心黨主席','2020-03-07','2021-10-05','中生代改革派'],['朱立綸','民心黨主席','2021-10-05','2025-10-30','溫和務實的地方諸侯'],['鄭麗雯','民心黨主席','2025-10-30','2029-10-30','辯才無礙的新任主席','f']],
+ mx2:[['林洋灣','台北市長','1976-06-11','1978-06-09','本省籍政治明星，親和力十足'],['李登煌','台北市長','1978-06-09','1981-12-05','學者市長，重視建設'],['李登煌','台灣省主席','1981-12-05','1984-05-20','學者出身，接班態勢明顯'],['李登煌','副總統','1984-05-20','1988-01-13','低調的接班人'],['宋楚玉','民心黨秘書長','1988-01-13','1993-03-20','黨務大管家，走遍基層'],['宋楚玉','台灣省長','1993-03-20','1998-12-21','走遍 309 鄉鎮的省長'],['馬英久','台北市長','1998-12-25','2006-12-25','超人氣市長，喜歡有聲量的新人'],['郝龍彬','台北市長','2006-12-25','2014-12-25','將門之後，作風穩健'],['郝龍彬','民心黨副主席','2014-12-25','2018-12-25','將門之後，作風穩健'],['侯友誼','新北市長','2018-12-25','2022-12-25','警察出身，形象穩健'],['蔣萬全','台北市長','2022-12-25','2030-12-25','政治世家第三代的年輕市長']],
+ mx3:[['謝東明','台灣省主席','1972-06-06','1978-05-20','本省籍大老，熟悉地方'],['謝東明','副總統','1978-05-20','1984-05-20','本省籍大老，熟悉地方'],['林洋灣','司法院長','1984-05-20','1994-09-01','本土派大老，人情世故第一'],['王金坪','立法院長','1994-09-01','2016-02-01','國會龍頭，喬事第一把交椅'],['王金坪','民心黨大老','2016-02-01','2024-02-01','國會龍頭，喬事第一把交椅'],['韓國瑞','立法院長','2024-02-01','2028-02-01','草根魅力，演講能炒熱全場']],
+ xc1:[['黃信界','黨外領袖','1975-01-01','1979-12-13','豪爽的黨外大老'],['康寧翔','黨外立委','1979-12-13','1986-09-28','溫和理性的黨外問政代表'],['江鵬建','新潮黨創黨主席','1986-09-28','1987-11-01','人權律師，創黨元老'],['姚嘉聞','新潮黨主席','1987-11-01','1988-10-30','美麗島受刑人，文人性格'],['黃信界','新潮黨主席','1988-10-30','1991-10-13','豪爽的黨外大老'],['許信亮','新潮黨主席','1991-10-13','1994-04-30','策略家，善於縱橫捭闔'],['施明得','新潮黨主席','1994-04-30','1996-03-24','坐牢 25 年的美麗島總指揮'],['許信亮','新潮黨主席','1996-03-24','1998-07-19','策略家，善於縱橫捭闔'],['林義熊','新潮黨主席','1998-07-19','2000-04-20','律師出身，最討厭黑金'],['謝長亭','新潮黨主席','2000-04-20','2002-07-21','能言善道的戰略家'],['陳金寬','新潮黨主席','2002-07-21','2004-12-15','總統兼黨主席'],['蘇貞強','新潮黨主席','2005-02-15','2006-01-15','衝勁十足的「電火球」'],['游錫昆','新潮黨主席','2006-01-15','2008-05-20','宜蘭起家的務實派'],['蔡英雯','新潮黨主席','2008-05-20','2012-02-29','學者出身，冷靜理性','f'],['蘇貞強','新潮黨主席','2012-05-30','2014-05-28','衝勁十足的「電火球」'],['蔡英雯','新潮黨主席','2014-05-28','2018-11-28','學者出身，冷靜理性','f'],['卓榮太','新潮黨主席','2019-01-09','2020-05-20','溫和的黨務幕僚長'],['蔡英雯','新潮黨主席','2020-05-20','2022-11-30','學者出身，冷靜理性','f'],['賴清仁','新潮黨主席','2023-01-18','2028-05-20','醫師出身，作風務實']],
+ xc2:[['康寧翔','黨外立委','1975-01-01','1979-12-13','溫和理性的黨外問政代表'],['謝長亭','台北市議員','1981-12-25','1990-02-01','能言善道的戰略家'],['陳金寬','新潮黨立委','1990-02-01','1994-12-25','質詢火力全開的戰將'],['呂秀荷','新潮黨立委','1994-12-25','1997-12-20','女權先鋒，口才犀利','f'],['賴清仁','新潮黨立委','1999-02-01','2010-12-25','醫師出身，作風務實'],['柯建明','新潮黨團總召','2010-12-25','2024-02-01','國會老將，談判高手'],['王世建','新潮黨立委','2024-02-01','2028-02-01','嗓門大、敢衝撞的戰將']],
+ xc3:[['郭雨欣','黨外前輩','1975-01-01','1980-02-28','宜蘭黨外運動的老前輩'],['林義熊','黨外精神領袖','1980-02-28','1998-07-19','歷經家變仍堅持民主的精神領袖'],['彭明敬','台獨運動前輩','1998-07-19','2008-05-20','法學家，台獨運動先驅'],['林義熊','社運精神領袖','2008-05-20','2026-12-31','反核、反黑金的精神領袖']],
+ ql1:[['柯文智','清流黨創黨主席','2019-08-06','2024-12-31','醫師出身，重視數據與網路聲量'],['黃國倡','清流黨主席','2025-01-01','2029-01-01','社運出身的國會戰將']],
+ ql2:[['黃姍姍','清流黨台北市議員','2019-08-06','2024-02-01','市府老將，口條清楚','f'],['黃姍姍','清流黨立委','2024-02-01','2028-02-01','市府老將，口條清楚','f']],
+};
+const slotNow=b=>{if(!S||!SLOT[b.id]||!realOn())return null;const t=nowT();const L=SLOT[b.id],r=L.filter(x=>TD(x[2])<=t).pop();if(!r||(t>=TD(r[3])&&!L.some(x=>TD(x[2])>t)))return null;return r?{n:r[0],t:r[1],note:r[4],f:!!r[5]}:null};
+function SLOTN(){return [...new Set(Object.values(SLOT).flatMap(L=>L.map(r=>r[0])))]}
+function bigOfName(n){return S&&S.bigs&&BIG.find(b=>slotNow(b)?.n===n)}
+BIG.forEach(b=>{const n0=b.name,no0=b.note,l0=b.long,t0=Object.getOwnPropertyDescriptor(b,'title').get;
+ Object.defineProperty(b,'name',{get(){return slotNow(b)?.n||n0},configurable:true});
+ Object.defineProperty(b,'note',{get(){return slotNow(b)?.note||no0},configurable:true});
+ Object.defineProperty(b,'long',{get(){const s=slotNow(b);return s?s.f:l0},configurable:true});
+ Object.defineProperty(b,'title',{get(){const s=slotNow(b);if(!s)return t0();return b.chair&&S.party===b.party&&(S.prank||0)>=5?'前'+s.t:s.t},configurable:true});
+});
+// favour belongs to the person, not the seat
+function slotSync(quiet){
+ if(!S||!S.bigs)return;
+ BIG.forEach(b=>{const x=bs(b);if(!x)return;const n=b.name;if(x.who===n)return;
+  S.hrel??={};if(x.who)S.hrel[x.who]=x.favor;
+  if(S.hrel[n]!=null)x.favor=S.hrel[n];else if(x.who)x.favor=Math.round(x.favor*.4+15);
+  if(x.who&&!quiet&&slotNow(b))log(`${n}出任${b.title}`);x.who=n});
+}
+{const _t5=v7Turn;v7Turn=function(step){slotSync();_t5(step)}}
+{const _r5=v7Render;v7Render=function(...a){slotSync(true);return _r5(...a)}}
+// biographies for every seat-holder
+{const _bo=bioOf;bioOf=function(n){const b=_bo(n);const rs=Object.entries(SLOT).flatMap(([id,L])=>L.filter(r=>r[0]===n).map(r=>({id,r})));if(!rs.length)return b;
+ const life=rs.map(({r})=>`${r[2].slice(0,4)}–${r[3].slice(0,4)} 年 ${r[1]}`);
+ if(b)return BIO[n]?b:{...b,life:[...new Set([...life,...b.life])]};
+ const id=rs[0].id;return{p:{mx:'MX',xc:'XC',ql:'QL'}[id.slice(0,2)],life,tag:rs[0].r[4],game:'以大咖身分登場：可以登門拜會、請他站台、爭取提名。'}}}
+// every relationship that results talk about is visible in the left panel
+{const _rn=render;render=function(...a){const r=_rn(...a);if(!S)return r;
+ const R=[['黨內聲望',S.party!=='IND'?S.pp:null,'g',S.party!=='IND'?`${PRANK[S.prank||0]}`:''],['警方關係',S.police,'g'],['軍方關係',S.mil,'g'],['醫界關係',S.med,'g'],['宮廟關係',S.temp,'g'],['美方關係',S.us,'g'],['兩岸關係',S.cn,'g'],['警方注意',S.heat2,S.heat2>=50?'':'g']].filter(x=>x[1]!=null&&(x[1]>0||x[0]==='黨內聲望'));
+ if(R.length)$('profile').insertAdjacentHTML('beforeend',`<details class="rel" open><summary>各界關係</summary>${R.map(([n,v,c,t])=>`<div class="stat"${t?` title="${t}"`:''}><span>${n}</span>${bar(Math.min(100,v),c)}<em>${Math.round(v)}</em></div>`).join('')}${S.mob?`<p class="note">角頭・小弟 ${S.crew} 人・地盤 ${S.turf.length} 區</p>`:''}</details>`);
+ return r}}
+
 // ================= boot =================
 try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 let bgSel='youth';
@@ -2956,7 +2999,7 @@ function setup(){
  const drawBgs=()=>{$('bgs').innerHTML=BGS.map(b=>`<button aria-pressed="${b.id===bgSel}" data-b="${b.id}"><b>${b.n}</b><small>${b.d}<br>資金 ${money(b.money)}</small></button>`).join('');
   $('bgs').querySelectorAll('button').forEach(x=>x.onclick=()=>{bgSel=x.dataset.b;drawBgs()})};
  drawBgs();
- $('startBtn').onclick=()=>{const cty=$('pcty').value;loadCounty(cty);newGame($('pname').value.trim()||'林志明',bgSel,$('phome').value,+$('pera').value);S.cty=cty;S.diff=+$('pdiff').value;S.real=$('preal').value==='1';S.opps.forEach(o=>o.str*=DF().opp);if($('ppath').value==='aide'){let b=BM[$('pboss').value];if(!bigOn(b))b=BM.mx2;startAide(b.id)}updatePoll();sel=S.home;heroXY=null;lastSnap=null;fxQ=[];stage='st';show()};
+ $('startBtn').onclick=()=>{const cty=$('pcty').value;loadCounty(cty);newGame($('pname').value.trim()||'林志明',bgSel,$('phome').value,+$('pera').value);S.cty=cty;S.diff=+$('pdiff').value;S.real=$('preal').value==='1';S.opps.forEach(o=>o.str*=DF().opp);if($('ppath').value==='aide'){let b=BM[$('pboss').value];if(!bigOn(b))b=BM.mx2;startAide(b.id)}else if($('pfirst').value!=='li')setTarget($('pfirst').value);updatePoll();sel=S.home;heroXY=null;lastSnap=null;fxQ=[];stage='st';show()};
  $('endBtn').onclick=endTurn;
  $('vSt').onclick=()=>setStage('st');$('vTp').onclick=()=>setStage('tp');$('vTw').onclick=()=>setStage('tw');
  document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{paneSel=b.dataset.p;syncPane()});
