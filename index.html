@@ -371,6 +371,22 @@ header.hud .tools .endturn{width:auto;margin:0;background:var(--shu);border:2px 
 @media (prefers-reduced-motion:reduce){.lcwrap.new .lcard{animation:none}}
 .stblk{border:1px solid var(--line,#b8a074);padding:6px 10px;margin:8px 0;background:rgba(255,255,255,.35)}.stblk h4{margin:0 0 4px;font-size:14px}
 .rel{margin-top:6px;border-top:1px dashed #b9a57e;padding-top:4px}.rel summary{cursor:pointer;font-weight:700;font-size:13px;margin-bottom:4px}
+.dgwrap{height:auto;min-height:270px;padding:10px}
+.dgwrap .mgrow{position:static;transform:none;margin-top:10px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.dg .dgb{display:grid;grid-template-columns:5em 1fr;gap:6px;align-items:center;margin:4px 0;font-weight:700}
+.dgsay{background:#fff8ec;border:2px solid #2a211b;border-radius:6px;padding:8px;margin:8px 0;font-size:17px;min-height:2.4em}
+.dgsay small{display:block;color:#7a6a55;font-size:12px}
+.dgrule{font-size:12px;color:#7a2a1a;font-weight:700}
+.dgt{height:6px;background:#e3d3b0;margin:6px 0}.dgt i{display:block;height:100%;background:#b83a2a;width:100%}
+.dglog{min-height:1.4em;font-weight:700}
+.tug{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;font-weight:900;margin-top:16px}
+.rope{position:relative;height:14px;background:repeating-linear-gradient(90deg,#b08850 0 8px,#8a6a3a 8px 16px);border-radius:7px}
+.rope i{position:absolute;top:-8px;width:16px;height:30px;margin-left:-8px;background:#b83a2a;border:2px solid #2a211b;left:50%;transition:left .08s}
+.rope .mid{position:absolute;left:50%;top:-12px;bottom:-12px;border-left:2px dashed #2a211b}
+.tugf{position:relative;height:110px}
+.tok{position:absolute;background:#c0392b;color:#fff8ec;border:2px solid #2a211b;border-radius:4px;font-weight:900;padding:6px 10px;font-size:15px;min-height:40px}
+.neg{display:grid;grid-template-columns:1fr auto 2em auto;gap:8px;align-items:center;margin:6px 0;font-weight:700}
+.neg b{text-align:center;font-size:20px}.neg .mgbtn{padding:2px 12px;min-height:40px}
 </style>
 </head>
 <body>
@@ -429,7 +445,7 @@ header.hud .tools .endturn{width:auto;margin:0;background:var(--shu);border:2px 
    <div><label for="phome">戶籍鄉鎮市區</label><select id="phome"></select></div>
    <div><label for="pera">開局年代</label><select id="pera"><option value="1977">1977 戒嚴・中壢事件前夕</option><option value="1979">1979 戒嚴・美麗島事件前夕</option><option value="1983">1983 戒嚴・黨外運動</option><option value="1986">1986 組黨前夕</option><option value="1990">1990 野百合・國會改革</option><option value="1994">1994 首屆市長直選</option><option value="2000">2000 首次政黨輪替</option><option value="2008">2008 二次政黨輪替</option><option value="2014">2014 太陽花・網路選戰</option><option value="2020">2020 疫情時代</option><option value="2026" selected>2026 現代</option><option value="2034">2034 未來（虛構）</option></select></div><div><label for="pfirst">第一場選舉</label><select id="pfirst"><option value="li" selected>里長（最穩，從基層做起）</option><option value="council">縣市議員</option><option value="leg">立法委員</option><option value="mayor">縣市長（難）</option><option value="pres">總統（極難，保證金 1,500 萬）</option></select></div>
    <div><label for="preal">歷史人物</label><select id="preal"><option value="1" selected>登場（諧音改編，依真實歷史）</option><option value="0">不登場（全虛構）</option></select></div>
-   <div><label for="pdiff">難度</label><select id="pdiff"><option value="0">輕鬆（收入多、對手弱）</option><option value="1" selected>普通</option><option value="2">困難（對手強、醜聞多）</option></select></div>
+   <div><label for="pdiff">難度</label><select id="pdiff"><option value="0">輕鬆（收入多、對手弱）</option><option value="1" selected>普通</option><option value="2">困難（對手強、醜聞多）</option><option value="3">地獄（大位幾乎選不上）</option></select></div>
    <div><label for="ppath">起手路線</label><select id="ppath"><option value="cand">參選人（從里長選起）</option><option value="aide">幕僚（跟著大咖做起）</option></select></div>
    <div id="pbossRow" class="hidden"><label for="pboss">跟隨的老闆</label><select id="pboss"></select></div>
   </div>
@@ -644,7 +660,7 @@ function rollModal0({title,sc,c={},stat,dc=7,what,resolve,bonus=0,blab='',mg}){
  const bl=S.blessed>0?1:0;if(bl){bonus++;blab=blab?blab+'、神明保佑':'神明保佑'}
  const md=mod(S.st[stat])+bonus+staffBonus(stat),useB=()=>{if(bl)S.blessed--};
  if(S.fx===false){useB();const r=roll2(md),m=resolve(r);log(m);commit();return toast(`${r.a}+${r.b}+${md}=${r.t}【${TIERS[r.tier].n}】${m}`)}
- const html=`<div class="roll"><p>${esc(what||'擲兩顆骰子')}：2D6 ＋ ${STATN[stat]}加成 ${md}${blab?`（含${blab}）`:''}。${dc} 以上成功，10 以上吉，14 以上大吉。</p>${diceBox([{who:S.name,lab:STATN[stat],md}])}<div id="rres"></div></div>`;
+ const html=`<div class="roll"><p>${esc(what||'碰碰運氣')}。</p><p class="note">擲兩顆骰子（2～12 點），再加上你的${STATN[stat]}加成 +${md}${blab?`（含${blab}）`:''}。合計 <b>${dc} 點以上成功</b>，10 點以上效果更好，14 點以上大成功。（能力每 15 點加成 +1）</p>${diceBox([{who:S.name,lab:STATN[stat],md}])}<div id="rres"></div></div>`;
  modal(title,html,(mg&&MG[mg]?[{t:`玩小遊戲：${MG[mg].n}`,sub:`${MG[mg].d}。表現越好結果越好，${STATN[stat]}高也有加成`,keep:true,f(){playMini(mg,{title,sc,c,stat,resolve})}}]:[]).concat([{t:mg&&MG[mg]?'直接擲骰（快速）':'擲骰！',keep:true,f(){
   const btn=$('mb').querySelector('.ch');btn.remove();useB();
   const r=roll2(md);
@@ -657,7 +673,7 @@ function duelModal({title,sc,c={},o,stat,bonus=0,what,resolve}){
  const md=mod(S.st[stat])+bonus+staffBonus(stat),om=mod(o[stat]);
  const run=()=>{const a=roll2(md),b=roll2(om),win=a.t>b.t||(a.t===b.t&&a.tier==='crit');return{a,b,win,m:resolve(win,a,b)}};
  if(S.fx===false){const x=run();log(x.m);commit();return toast(`${x.a.t} 對 ${x.b.t}：${x.m}`)}
- modal(title,`<div class="roll"><p>${esc(what)}：雙方各擲 2D6 ＋ ${STATN[stat]}加成，點數高者勝。</p>${diceBox([{who:S.name,lab:STATN[stat]+(bonus?'＋關係':''),md},{who:o.name,lab:STATN[stat],md:om}])}<div id="rres"></div></div>`,
+ modal(title,`<div class="roll"><p>${esc(what)}。</p><p class="note">雙方各擲兩顆骰子，再各自加上${STATN[stat]}加成，合計點數高的人贏。</p>${diceBox([{who:S.name,lab:STATN[stat]+(bonus?'＋關係':''),md},{who:o.name,lab:STATN[stat],md:om}])}<div id="rres"></div></div>`,
   [{t:'擲骰對決！',keep:true,f(){$('mb').querySelector('.ch').remove();const x=run();
    tumble([{r:x.a},{r:x.b}],()=>{log(x.m);commit();$('rres').innerHTML=`<div><span class="tier ${x.win?'':'bad'}">${x.win?'勝':'敗'}</span><span class="sum">${x.a.t} 對 ${x.b.t}</span></div>`;finish(x.m)})}}],false,scene(sc,{opp:o,...c}));
 }
@@ -2990,6 +3006,314 @@ function slotSync(quiet){
  const R=[['黨內聲望',S.party!=='IND'?S.pp:null,'g',S.party!=='IND'?`${PRANK[S.prank||0]}`:''],['警方關係',S.police,'g'],['軍方關係',S.mil,'g'],['醫界關係',S.med,'g'],['宮廟關係',S.temp,'g'],['美方關係',S.us,'g'],['兩岸關係',S.cn,'g'],['警方注意',S.heat2,S.heat2>=50?'':'g']].filter(x=>x[1]!=null&&(x[1]>0||x[0]==='黨內聲望'));
  if(R.length)$('profile').insertAdjacentHTML('beforeend',`<details class="rel" open><summary>各界關係</summary>${R.map(([n,v,c,t])=>`<div class="stat"${t?` title="${t}"`:''}><span>${n}</span>${bar(Math.min(100,v),c)}<em>${Math.round(v)}</em></div>`).join('')}${S.mob?`<p class="note">角頭・小弟 ${S.crew} 人・地盤 ${S.turf.length} 區</p>`:''}</details>`);
  return r}}
+
+// ================= head-to-head duel minigames =================
+const DG={
+ eloq:{n:'辯論攻防',d:'猜對手出招、見招拆招，先把對方聲勢打光的人贏',
+  how:'對手每回合會先說一句話，從他的話猜他要出哪一招，再選克制的回應：<b>拿出數據</b> 破 <b>抹黑</b>、<b>反咬回去</b> 破 <b>悲情</b>、<b>打悲情牌</b> 破 <b>數據</b>。口才越高，越容易看穿對方。每回合 6 秒，共 5 回合。',
+  run(st,ctx,done){
+   const M={data:'拿出數據',smear:'反咬回去',emo:'打悲情牌'},BEAT={data:'smear',smear:'emo',emo:'data'},KIND={data:'數據',smear:'抹黑',emo:'悲情'};
+   const LINES={data:['我手上有一份主計處的統計……','請大家看這張圖表','根據審計報告第三頁','數字會說話，我們來算算看'],
+    smear:['聽說你上次收了不少好處？','有人爆料你家的工程……','你敢說你沒拿過財團的錢？','你那位助理最近還好嗎？'],
+    emo:['想想我們的孩子！','鄉親啊，我是真心的……','我阿母從小教我做人要實在','這塊土地養大了我']};
+   const acc=clamp(.5+(ctx.me-ctx.op)/150,.3,.85),dm=16+ctx.me/5,dop=(16+ctx.op/5)*(1+(S.diff||0)*.1);
+   let hp=[100,100],rd=0,op,t=0,lock=true,iv;
+   st.innerHTML=`<div class="dg"><div class="dgb"><span>你</span><span class="bar g"><i id="dh0" style="width:100%"></i></span></div><div class="dgb"><span>${esc(ctx.o.name)}</span><span class="bar"><i id="dh1" style="width:100%"></i></span></div>
+    <div class="dgsay" id="dsay">準備……</div><div class="dgrule">數據 破 抹黑・抹黑 破 悲情・悲情 破 數據</div><div class="dgt"><i id="dtm"></i></div><div class="dglog" id="dlog"></div></div>
+    <div class="mgrow">${Object.entries(M).map(([k,n])=>`<button class="mgbtn alt" data-k="${k}">${n}</button>`).join('')}</div>`;
+   const end=()=>{clearInterval(iv);const win=hp[0]>hp[1];setTimeout(()=>done(win,clamp(.5+(hp[0]-hp[1])/200,0,1),`你的聲勢 ${Math.round(hp[0])} 對 ${Math.round(hp[1])}`),700)};
+   const paint=()=>{st.querySelector('#dh0').style.width=Math.max(0,hp[0])+'%';st.querySelector('#dh1').style.width=Math.max(0,hp[1])+'%'};
+   const next=()=>{if(rd>=5||hp[0]<=0||hp[1]<=0)return end();rd++;op=pick(Object.keys(M));const tell=R()<acc?op:pick(Object.keys(M).filter(k=>k!==op));
+    st.querySelector('#dsay').innerHTML=`<small>第 ${rd} 回合・${esc(ctx.o.name)}：</small>「${pick(LINES[tell])}」`;t=0;lock=false};
+   const ans=k=>{if(lock)return;lock=true;let msg;
+    if(k&&BEAT[k]===op){hp[1]-=dm;msg=`命中！對方出「${KIND[op]}」，被你破解`}else if(!k||BEAT[op]===k){hp[0]-=dop;msg=k?`被反制！對方出的是「${KIND[op]}」`:'你愣住了，沒有回應'}else{hp[0]-=6;hp[1]-=6;msg=`雙方你來我往，平分秋色`}
+    paint();st.querySelector('#dlog').textContent=msg;setTimeout(next,reduce()?100:900)};
+   st.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>ans(b.dataset.k));
+   iv=setInterval(()=>{if(!st.isConnected)return clearInterval(iv);if(lock)return;t+=.1;st.querySelector('#dtm').style.width=Math.max(0,100-t/6*100)+'%';if(t>=6)ans(null)},100);
+   setTimeout(next,600);
+  }},
+ net:{n:'搶樁腳拔河',d:'狂點拉攏，把樁腳拉到你這邊',
+  how:'10 秒內一直按「拉攏！」把繩子拉到你這邊，對手也會一直拉。中途跳出的<b>紅包</b>和<b>伴手禮</b>點到可以猛拉一大段。人脈越高，每下拉得越多。',
+  run(st,ctx,done){
+   let pos=0,t=0,surge=0,iv,over=false;const per=3.5+ctx.me/25,rate=(15+ctx.op/5)*(1+(S.diff||0)*.08);
+   st.innerHTML=`<div class="dg"><div class="tug"><span class="tl">${esc(ctx.o.name)}</span><div class="rope"><i id="knot"></i><b class="mid"></b></div><span class="tr">你</span></div><div class="dgsay" id="dsay">開始拉！</div><div class="dgt"><i id="dtm"></i></div><div class="tugf" id="tugf"></div></div><div class="mgrow"><button class="mgbtn" id="pull">拉攏！</button></div>`;
+   const knot=st.querySelector('#knot'),f=st.querySelector('#tugf'),say=st.querySelector('#dsay');
+   const paint=()=>{knot.style.left=(50+pos/2)+'%'};
+   const fin=()=>{if(over)return;over=true;clearInterval(iv);st.querySelector('#pull').disabled=true;setTimeout(()=>done(pos>0,clamp(.5+pos/200,0,1),pos>0?`樁腳被你拉過來 ${Math.round(pos)} 步`:`樁腳被對手拉走 ${Math.round(-pos)} 步`),500)};
+   st.querySelector('#pull').onclick=()=>{if(over)return;pos=Math.min(100,pos+per);paint();if(pos>=100)fin()};
+   iv=setInterval(()=>{if(!st.isConnected)return clearInterval(iv);t+=.1;surge=Math.max(0,surge-.1);pos=Math.max(-100,pos-rate*(surge>0?1.7:1)*.1);paint();
+    st.querySelector('#dtm').style.width=Math.max(0,100-t*10)+'%';
+    if(R()<.035&&!surge){surge=1;say.textContent=`${ctx.o.name}發紅包了，拉力大增！`}
+    if(R()<.05&&f.children.length<2){const g=document.createElement('button');g.className='tok';g.textContent=pick(['紅包','伴手禮','高粱']);g.style.left=rnd(5,80)+'%';g.style.top=rnd(5,60)+'%';g.onclick=()=>{pos=Math.min(100,pos+12);paint();g.remove();say.textContent='送上心意，猛拉一大段！'};f.append(g);setTimeout(()=>g.remove(),1300)}
+    if(pos<=-100||t>=10)fin()},100);
+  }},
+ strat:{n:'談判桌',d:'分配籌碼爭奪議題，三局兩勝',
+  how:'每局有三個議題，你有 7 個籌碼，自由分配到三個議題上，對手也會偷偷分配。每個議題籌碼多的一方拿下，拿下兩個議題就贏這局，三局兩勝。謀略越高，越能看穿對方最在意哪個議題。',
+  run(st,ctx,done){
+   const ISS=['經費分配','人事安排','選區劃分','政見主導','曝光機會','地方建設','黨內職位'],acc=clamp(.5+(ctx.me-ctx.op)/150,.3,.85);
+   const opn=clamp(7+Math.round((ctx.op-ctx.me)/25)+((S.diff||0)>1?1:0),5,9);let w=[0,0],rd=0;
+   const round=()=>{rd++;const is=[...ISS].sort(()=>R()-.5).slice(0,3),a=[0,0,0];let left=7;
+    const ob=[0,0,0],top=Math.floor(R()*3);ob[top]=Math.ceil(opn*rnd(.4,.6));let r=opn-ob[top];while(r>0){ob[Math.floor(R()*3)]++;r--}
+    const hint=R()<acc?top:pick([0,1,2].filter(i=>i!==top));
+    st.innerHTML=`<div class="dg"><div class="dgsay">第 ${rd} 局・比數 ${w[0]}：${w[1]}<br><small>你看出 ${esc(ctx.o.name)} 似乎最在意「${is[hint]}」</small></div>
+     ${is.map((n,i)=>`<div class="neg"><span>${n}</span><button class="mgbtn alt" data-m="${i}">－</button><b id="nv${i}">0</b><button class="mgbtn alt" data-p="${i}">＋</button></div>`).join('')}
+     <p class="note" id="nleft">剩 7 個籌碼</p></div><div class="mgrow"><button class="mgbtn" id="nok">出價！</button></div>`;
+    const paint=()=>{a.forEach((v,i)=>st.querySelector('#nv'+i).textContent=v);st.querySelector('#nleft').textContent=`剩 ${left} 個籌碼`};
+    st.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{if(left>0){a[+b.dataset.p]++;left--;paint()}});
+    st.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const i=+b.dataset.m;if(a[i]>0){a[i]--;left++;paint()}});
+    st.querySelector('#nok').onclick=()=>{let me=0,them=0;const res=is.map((n,i)=>{const r=a[i]>ob[i]?'你拿下':a[i]<ob[i]?'對手拿下':'平手';if(a[i]>ob[i])me++;else if(a[i]<ob[i])them++;return `${n}：你 ${a[i]} 對 ${ob[i]}・${r}`});
+     const rw=me>them?0:them>me?1:-1;if(rw>=0)w[rw]++;
+     st.innerHTML=`<div class="dg"><div class="dgsay">${rw===0?'這局你贏了！':rw===1?'這局對手贏了':'這局平手'}</div>${res.map(x=>`<p>${x}</p>`).join('')}</div><div class="mgrow"><button class="mgbtn" id="nnext">${w[0]>=2||w[1]>=2||rd>=3?'看結果':'下一局'}</button></div>`;
+     st.querySelector('#nnext').onclick=()=>{if(w[0]>=2||w[1]>=2||rd>=3)return done(w[0]>w[1],clamp(.5+(w[0]-w[1])/4,0,1),`三局兩勝：${w[0]}：${w[1]}`);round()}}};
+   round();
+  }},
+};
+function playDuel(G,opts){
+ const o=opts.o,ctx={me:S.st[opts.stat]+(opts.bonus||0)*15+staffBonus(opts.stat)*15,op:o[opts.stat]??45,o};
+ $('mt').textContent=`${opts.title}・${G.n}`;
+ $('mb').innerHTML=`<div class="mgintro"><p>${G.how}</p></div><div class="mg dgwrap" id="mg"></div><div class="ch"><button id="mgGo">開始對戰！</button></div>`;
+ let ended=false;
+ const done=(win,score,label)=>{if(ended)return;ended=true;
+  const tier=win?(score>=.85?'crit':score>=.68?'great':'ok'):(score<.2?'fumble':'fail');
+  const a={tier,t:Math.round(score*12)},b={t:Math.round((1-score)*12)},m=opts.resolve(win,a,b);log(m);commit();
+  $('mb').innerHTML=scene(opts.sc,{opp:o,...(opts.c||{})})+`<div class="roll"><div><span class="tier ${win?'':'bad'}">${win?'勝':'敗'}</span><span class="sum">${esc(label)}</span></div></div>`;finish(m)};
+ $('mgGo').onclick=()=>{$('mgGo').parentNode.remove();G.run($('mg'),ctx,done)};$('mgGo').focus();
+}
+{const _dm=duelModal;duelModal=function(opts){const G=DG[opts.stat];if(S.fx===false||!G||!opts.o)return _dm(opts);
+ const o=opts.o,op=Math.round(o[opts.stat]??45);
+ modal(opts.title,`<div class="roll"><p>${esc(opts.what)}。</p><p class="note">你的${STATN[opts.stat]} ${Math.round(S.st[opts.stat])}${opts.bonus?`（另有關係加成）`:''}，${esc(o.name)}的${STATN[opts.stat]} ${op}。</p></div>`,
+  [{t:`對戰小遊戲：${G.n}`,sub:G.d,keep:true,f(){playDuel(G,opts)}},{t:'直接擲骰（快速）',sub:'雙方各擲兩顆骰子，加上能力加成比大小',keep:true,f(){_dm(opts)}}],false,scene(opts.sc,{opp:o,...(opts.c||{})}))}}
+
+// ================= plain-language dice =================
+// (the roll panel text itself is patched in the template)
+
+// ================= harder game =================
+Object.assign(DIFF[1],{rb:.12,opp:1.3,grow:1.75,inc:[.75,120],sub:3000,fd:.25,sd:.02,scan:2,ig:.35,fav:1.6,hi:1});
+Object.assign(DIFF[2],{rb:.17,opp:1.5,grow:2.2,inc:[.5,60],sub:1500,fd:.4,sd:.025,scan:2.6,ig:.5,fav:2.2,hi:1.6});
+DIFF[0].hi=0;
+DIFF.push({n:'地獄',rb:.24,opp:1.75,grow:2.8,inc:[.4,40],sub:1000,fd:.5,sd:.03,scan:3.2,ig:.6,fav:2.8,hi:2.4});
+const OFFX={li:0,council:.1,leg:.2,mayor:.3,pres:.42};
+{const _st=setTarget;setTarget=function(k){_st(k);const f=1+(DF().hi||0)*(OFFX[k]||0);S.opps.forEach(o=>o.str*=f)}}
+
+// ================= people come to you more often: requests, challenges =================
+const giverList=()=>[...new Set([...BIG.filter(b=>bigOn(b)&&(b.party===S.party||b.party==='IND'||R()<.3)).map(b=>b.name),...hfActive().map(x=>x.f.n)])];
+const relOf=n=>{const b=BIG.find(x=>x.name===n);return b&&bs(b)?favor(b):hrel(n)};
+const relAdd=(n,v)=>{const b=BIG.find(x=>x.name===n);if(b&&bs(b))return fav(b,v);addH(n,v)};
+const QK={
+ sup:{mk(){const d=pick(campaign()?raceDs():[S.home]);return{d,base:S.sup[d],need:6,t:`幫忙在${townName(d)}衝高支持度（+6）`}},ok:q=>S.sup[q.d]>=q.base+q.need,prog:q=>`${f1(S.sup[q.d]-q.base)}／${q.need}`},
+ fame:{mk(){return{base:S.fame,need:5,t:'多上新聞、打響名號（名聲 +5）'}},ok:q=>S.fame>=q.base+q.need,prog:q=>`${Math.round(S.fame-q.base)}／${q.need}`},
+ npc:{mk(){const n=pick(S.npcs.filter(x=>x.rel<60))||pick(S.npcs);return{npc:n.name,t:`幫他照顧地方上的${n.name}（關係到 60）`}},ok:q=>(S.npcs.find(x=>x.name===q.npc)?.rel||0)>=60,prog:q=>`${Math.round(S.npcs.find(x=>x.name===q.npc)?.rel||0)}／60`},
+ money:{mk(){const v=Math.round(30000*cm()/10000)*10000||30000;return{need:v,base:S.money,t:`為他的基金會募到 ${money(v)}（資金比現在多 ${money(v)}）`}},ok:q=>S.money>=q.base+q.need,prog:q=>`${money(Math.max(0,S.money-q.base))}／${money(q.need)}`},
+};
+function questCard(who){
+ const k=pick(Object.keys(QK)),q={who,k,...QK[k].mk(),until:S.week+8};
+ return{t:`${who}交辦一件事`,g:'託',luck:'mid',sc:'boss',x:()=>`${who}把你找去：「有件事想拜託你——${q.t}。八週內辦好，我不會忘記你。」`,ch:[
+  {t:'接下委託',sub:'八週內完成：交情 +15、名聲 +2、能力提升',f(){(S.reqs??=[]).push(q);return `你接下了${who}的委託：${q.t}`}},
+  {t:'婉拒',sub:'交情 -4',f(){relAdd(who,-4);return `${who}點點頭，但看得出有點失望。`}}]};
+}
+function challengeCard(o){
+ return{t:`${o.name}當街下戰帖`,g:'戰',luck:'mid',sc:'duel',opp:o,x:()=>`你在${townName(sel)}掃街時，${o.name}帶著宣傳車堵到你面前，當著記者的面嗆：「敢不敢現在就來辯論？」`,ch:[
+  {t:'接受挑戰，當場辯論',duel:{sc:'duel',o,stat:'eloq',win(){o.str-=3;S.fame+=2;addSup(sel,2.5);o.rel=clamp(o.rel-8);return `你當場把${o.name}辯得啞口無言，影片被瘋傳。對手聲勢 -3，名聲 +2，支持度 +2.5`},lose(){o.str+=2;addSup(sel,-2);S.fame=clamp(S.fame-1);return `${o.name}步步進逼，你被問得招架不住。對手聲勢 +2，支持度 -2`}}},
+  {t:'不予理會，繼續掃街',sub:'支持度 -1',f(){addSup(sel,-1);o.str+=.8;return `記者寫你「避戰」。${o.name}聲勢 +0.8`}}]};
+}
+function v17Turn(step){
+ if(!S||S.over)return;
+ (S.reqs??=[]).slice().forEach(q=>{const K=QK[q.k];if(K.ok(q)){S.reqs.splice(S.reqs.indexOf(q),1);relAdd(q.who,15);S.fame+=2;const st=pick(['eloq','charm','net','strat']);addStat(st,1);
+   Q.push({t:'委託完成',g:'成',luck:'good',sc:'endorse',x:()=>`${q.who}特地打電話來道謝：「${q.t.split('（')[0]}，你辦得漂亮！」`,ch:[{t:'不客氣',f(){return `交情 +15，名聲 +2，${STATN[st]} +1`}}]})}
+  else if(S.week>q.until){S.reqs.splice(S.reqs.indexOf(q),1);relAdd(q.who,-8);log(`${q.who}的委託沒有辦成，交情 -8。`)}});
+ if(S.aide)return;
+ if(S.reqs.length<2&&R()<.22*step&&S.week>=(S.qCD||0)){const L=giverList();if(L.length){S.qCD=S.week+3;Q.push(questCard(pick(L)))}}
+ if(campaign()&&R()<.18*step&&S.week>=(S.chCD||0)){const o=pick(live().filter(x=>!x.ally&&!x.real&&x.rel<55));if(o){S.chCD=S.week+3;Q.push(challengeCard(o))}}
+}
+{const _t6=v7Turn;v7Turn=function(step){_t6(step);v17Turn(step)}}
+// historical figures visit more often
+hfTurn=function(step){
+ if(!realOn()||S.over||S.week<(S.hfCD||0)||R()>.45*step)return;
+ const L=hfActive();if(!L.length)return;
+ const mine=L.filter(x=>x.now.p===S.party),x=mine.length&&R()<.55?pick(mine):pick(L);
+ S.hfCD=S.week+3;Q.push(hfCard(x));
+};
+// requests are visible in the left panel
+{const _rn2=render;render=function(...a){const r=_rn2(...a);if(!S||!(S.reqs||[]).length)return r;
+ $('profile').insertAdjacentHTML('beforeend',`<details class="rel" open><summary>人物委託</summary>${S.reqs.map(q=>`<p class="note" style="margin:2px 0"><b>${esc(q.who)}</b>：${esc(q.t)}<br>進度 ${QK[q.k].prog(q)}・剩 ${Math.max(0,q.until-S.week)} 週</p>`).join('')}</details>`);return r}}
+
+// ================= governing: what you do once you are in office =================
+const isExec=()=>['mayor','pres'].includes(S.office),isLegis=()=>['council','leg'].includes(S.office);
+const cityW=()=>(CN()||'市').slice(-1);
+const AREA=['econ','traffic','welfare','safety','disaster','culture'];
+const AREAN=()=>S.office==='pres'?{econ:'經濟發展',traffic:'交通建設',welfare:'社福長照',safety:'國防治安',disaster:'防災能源',culture:'文化外交'}:{econ:'經濟招商',traffic:'交通建設',welfare:'社會福利',safety:'治安',disaster:'環境防災',culture:'文化觀光'};
+const POSN=()=>S.office==='pres'?{vice:'行政院長',econ:'經濟部長',traffic:'交通部長',welfare:'衛福部長',safety:'國防部長',disaster:'內政部長',culture:'文化部長'}:{vice:`副${cityW()}長`,econ:'財政經發局長',traffic:'交通局長',welfare:'社會局長',safety:'警察局長',disaster:'工務局長',culture:'文化觀光局長'};
+function govInit(){
+ if(!S||S.office==='none'||S.office==='li'){if(S&&S.gov&&S.office==='none')S.gov=null;return}
+ if(S.gov&&S.gov.off===S.office)return;
+ S.gov={off:S.office,appr:isExec()?55:50,lv:Object.fromEntries(AREA.map(a=>[a,45+Math.round(R()*15)])),team:{},nextQ:S.week+6,prep:0};
+}
+const teamAb=a=>{const m=S.gov.team[a],v=S.gov.team.vice;return (m?.55+m.ab/100:.45)+(v?v.ab/500:0)};
+// ---------- candidates for the team ----------
+function genCands(pos){
+ const used=new Set(),nm=()=>{let n;do n=pick(SUR)+pick(GIV);while(used.has(n));used.add(n);return n},L=[
+  {name:nm(),kind:'學者專家',ab:Math.round(rnd(62,88)),loy:Math.round(rnd(40,60)),risk:5,note:'專業強，但跟黨不熟'},
+  {name:nm(),kind:'黨內派系',ab:Math.round(rnd(45,72)),loy:Math.round(rnd(55,75)),risk:15,note:'任用可討好同黨大佬',party:1},
+  {name:nm(),kind:'地方人士',ab:Math.round(rnd(40,65)),loy:Math.round(rnd(70,90)),risk:25,note:'人脈廣、忠誠高，但容易有爭議',local:1}];
+ if(realOn()){const h=[...hfActive().map(x=>x.f.n),...SLOTN()].filter((n,i,a)=>a.indexOf(n)===i&&n!==S.name&&relOf(n)>=55&&!Object.values(S.gov.team).some(m=>m&&m.name===n)&&!BIG.some(b=>b.name===n&&b.chair&&slotNow(b)));
+  if(h.length){const n=pick(h),st=bioOf(n)?bioSt(n,bioOf(n)):null;L.unshift({name:n,kind:'政壇名人',ab:Math.round(st?Math.max(st.strat,st.net):80),loy:Math.round(relOf(n)),risk:8,note:'延攬名人入閣，名聲大漲',star:1})}}
+ return L;
+}
+function teamMenu(){
+ govInit();const P=POSN();
+ modal(S.office==='pres'?'組織內閣':`組織${cityW()}府團隊`,`<p>好的團隊讓施政事半功倍：首長能力越高，那個領域的施政效果越好；忠誠度低的人可能爆料或求去；爭議高的人可能捲入弊案。${P.vice}會加強所有領域。</p>`,
+  Object.entries(P).map(([k,n])=>{const m=S.gov.team[k];return{t:`${n}：${m?m.name:'（出缺）'}`,sub:m?`${m.kind}・能力 ${m.ab}・忠誠 ${Math.round(m.loy)}・爭議 ${m.risk}`:'點這裡延攬人才',keep:true,f(){pickCand(k)}}}),true);
+}
+function pickCand(k){
+ const P=POSN(),cur=S.gov.team[k],L=genCands(k);
+ modal(`延攬${P[k]}`,`<p>${cur?`現任 ${esc(cur.name)}，換人會讓滿意度 -2。`:'這個位子出缺，施政效果打折。'}</p>`,
+  [...L.map(c=>({t:`${c.name}（${c.kind}）`,sub:`能力 ${c.ab}・忠誠 ${c.loy}・爭議 ${c.risk}・${c.note}`,f(){
+   if(cur)S.gov.appr=clamp(S.gov.appr-2);S.gov.team[k]=c;
+   if(c.party)myBigs().forEach(b=>fav(b,4));if(c.local)addSup(S.home,1.5);if(c.star){S.fame+=3;relAdd(c.name,8)}
+   const m=`${c.name}出任${P[k]}。${c.party?'同黨大佬很滿意。':c.star?'媒體大篇幅報導，名聲 +3。':c.local?'地方上一片叫好。':'專業形象加分。'}`;log(m);commit();return m}})),
+   ...(cur?[{t:`撤換${cur.name}，暫時出缺`,sub:'滿意度 -2',f(){S.gov.appr=clamp(S.gov.appr-2);S.gov.team[k]=null;return `${cur.name}黯然下台。`}}]:[])],true);
+}
+// ---------- weekly policy meeting ----------
+function govMeet(){
+ govInit();const N=AREAN(),P=POSN();
+ modal(S.office==='pres'?'國政會議':'市政會議',`<p>這一輪要把資源放在哪個領域？各領域的施政水準越高，滿意度越高；放著不管的領域會慢慢退步，也容易出事。</p>`,
+  AREA.map(a=>{const m=S.gov.team[a];return{t:`${N[a]}（目前 ${Math.round(S.gov.lv[a])}）`,sub:`負責：${m?`${P[a]} ${m.name}（能力 ${m.ab}）`:`${P[a]}出缺，效果打折`}`,dis:S.ap<1||S.sta<15,f(){
+   S.ap--;S.sta-=15;const mult=teamAb(a),g=rnd(10,17)*mult;let msg;
+   if(R()<.12&&(!m||m.ab<55)){S.gov.lv[a]=clamp(S.gov.lv[a]+g*.3);S.gov.appr=clamp(S.gov.appr-1.5);msg=`${N[a]}政策執行不力，被媒體批評「政策跳票」。滿意度 -1.5`}
+   else{S.gov.lv[a]=clamp(S.gov.lv[a]+g);S.gov.appr=clamp(S.gov.appr+g*.22);S.record+=g*.15;
+    const ex={econ:()=>{S.fame+=1;return '招商成功，名聲 +1'},traffic:()=>{S.record+=1;return '工程如期推進，政績再 +1'},welfare:()=>{S.gov.appr=clamp(S.gov.appr+1);return '長輩和家長特別有感，滿意度再 +1'},safety:()=>{S.heat2=Math.max(0,(S.heat2||0)-4);return '治安改善'},disaster:()=>{S.gov.prep++;return '防災整備完成，下次災害損害減輕'},culture:()=>{S.fame+=1;S.online=clamp(S.online+2);return `活動辦得熱鬧，名聲 +1、${MEDIA().on} +2`}}[a]();
+    msg=`你主持${S.office==='pres'?'國政':'市政'}會議，決定全力推動${N[a]}。施政水準 ${sgn(g)}，滿意度 ${sgn(g*.22)}，${ex}`}
+   log(msg);commit();showScene(a==='traffic'||a==='disaster'?'build':a==='culture'?'rally':'boss',S.office==='pres'?'國政會議':'市政會議',msg);return null}}}),true);
+}
+// ---------- interpellation: a debate engine with configurable moves ----------
+function debateRun(st,ctx,done,cf){
+ const keys=Object.keys(cf.M),acc=clamp(.5+(ctx.me-ctx.op)/150,.3,.85),dm=16+ctx.me/5,dop=(16+ctx.op/5)*(1+(S.diff||0)*.1);
+ let hp=[100,100],rd=0,op,t=0,lock=true,iv;
+ st.innerHTML=`<div class="dg"><div class="dgb"><span>${cf.me||'你'}</span><span class="bar g"><i id="dh0" style="width:100%"></i></span></div><div class="dgb"><span>${esc(ctx.o.name)}</span><span class="bar"><i id="dh1" style="width:100%"></i></span></div>
+  <div class="dgsay" id="dsay">準備……</div><div class="dgrule">${cf.rule}</div><div class="dgt"><i id="dtm"></i></div><div class="dglog" id="dlog"></div></div>
+  <div class="mgrow">${keys.map(k=>`<button class="mgbtn alt" data-k="${k}">${cf.M[k]}</button>`).join('')}</div>`;
+ const paint=()=>{st.querySelector('#dh0').style.width=Math.max(0,hp[0])+'%';st.querySelector('#dh1').style.width=Math.max(0,hp[1])+'%'};
+ const end=()=>{clearInterval(iv);setTimeout(()=>done(hp[0]>hp[1],clamp(.5+(hp[0]-hp[1])/200,0,1),`${cf.me||'你'} ${Math.round(hp[0])} 對 ${Math.round(hp[1])}`),700)};
+ const opk=Object.keys(cf.LINES);
+ const next=()=>{if(rd>=5||hp[0]<=0||hp[1]<=0)return end();rd++;op=pick(opk);const tell=R()<acc?op:pick(opk.filter(k=>k!==op));
+  st.querySelector('#dsay').innerHTML=`<small>第 ${rd} 回合・${esc(ctx.o.name)}：</small>「${pick(cf.LINES[tell])}」`;t=0;lock=false};
+ const ans=k=>{if(lock)return;lock=true;let msg;
+  if(k&&cf.best[op]===k){hp[1]-=dm;msg=cf.hit(op)}else if(!k||!cf.draw||k!==op){hp[0]-=dop;msg=k?cf.miss(op):'你愣住了，沒有回應'}else{hp[0]-=6;hp[1]-=6;msg='雙方你來我往，平分秋色'}
+  paint();st.querySelector('#dlog').textContent=msg;setTimeout(next,reduce()?100:900)};
+ st.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>ans(b.dataset.k));
+ iv=setInterval(()=>{if(!st.isConnected)return clearInterval(iv);if(lock)return;t+=.1;st.querySelector('#dtm').style.width=Math.max(0,100-t/6*100)+'%';if(t>=6)ans(null)},100);
+ setTimeout(next,600);
+}
+const DQ={
+ ask:{as:'eloq',n:'質詢攻防',d:'看穿官員的話術，見招拆招',how:'官員每回合會先說一句話，從他的話判斷他在用哪一招：<b>推給程序</b>就「拿出公文」、<b>打太極</b>就「要求給時程」、<b>反咬你</b>就「冷靜不接招」。答對就擊中要害，答錯被他閃過。每回合 6 秒，共 5 回合。',
+  cf:{M:{doc:'拿出公文',time:'要求給時程',calm:'冷靜不接招'},best:{proc:'doc',tai:'time',bite:'calm'},rule:'推給程序→拿出公文・打太極→要求給時程・反咬你→冷靜不接招',
+   LINES:{proc:['這要依照程序，還在跑行政流程','這個屬於中央權責','我們已經函文給相關單位'],tai:['這部分我們會審慎研議','我們會再評估','謝謝議員指教，我們會納入參考'],bite:['議員你自己的選區也有問題吧？','議員你這是政治操作','議員是不是資料沒看清楚？']},
+   hit:op=>({proc:'你把公文甩上台，官員啞口無言！',tai:'「到底哪一天？」官員被逼出時程！',bite:'你不接招，反而讓他顯得心虛！'})[op],miss:op=>({proc:'他用程序把你擋了回來',tai:'他打了一套漂亮的太極',bite:'你被激怒，畫面很難看'})[op]}},
+ def:{as:'eloq',me:'你',n:'答詢攻防',d:'被議員質詢時沉著應對',how:'議員每回合會先丟出一句話，判斷他在打哪一點：<b>質疑數字</b>就「拿出施政數據」、<b>追打弊案</b>就「坦然說明」、<b>民怨陳情</b>就「承諾改善」。答對化解攻勢，答錯被打得招架不住。每回合 6 秒，共 5 回合。',
+  cf:{M:{data:'拿出施政數據',open:'坦然說明',fix:'承諾改善'},best:{num:'data',scan:'open',pain:'fix'},rule:'質疑數字→拿出施政數據・追打弊案→坦然說明・民怨陳情→承諾改善',
+   LINES:{num:['你的預算執行率只有六成！','你說的數字跟審計報告對不上','債務又增加了，你怎麼解釋？'],scan:['那個標案為什麼是同一家得標？','你的局長跟廠商是什麼關係？','聽說有人收了回扣？'],pain:['我的選民排了三年社宅還沒排到！','公園整修到現在還沒好','市民每天塞車你知不知道？']},
+   hit:op=>({num:'你拿出數據一一回應，議員坐了下來',scan:'你說明得清清楚楚，記者轉向追別的新聞',pain:'你當場承諾時程，台下鼓掌'})[op],miss:op=>({num:'你答非所問，議員追打數字',scan:'你閃躲的樣子被拍下來',pain:'你一直講數據，被罵「沒溫度」'})[op]}},
+};
+function customDuel(G,opts){
+ const o=opts.o,op=Math.round(o[G.as]??50),run={n:G.n,how:G.how,run:(st,ctx,done)=>debateRun(st,ctx,done,G.cf)};
+ const o2={...opts,stat:G.as};
+ if(S.fx===false)return duelModal(o2);
+ modal(opts.title,`<div class="roll"><p>${esc(opts.what)}。</p><p class="note">你的口才 ${Math.round(S.st.eloq)}，${esc(o.name)}的口才 ${op}。</p></div>`,
+  [{t:`對戰小遊戲：${G.n}`,sub:G.d,keep:true,f(){playDuel(run,o2)}},{t:'直接擲骰（快速）',sub:'雙方各擲兩顆骰子，加上口才加成比大小',keep:true,f(){duelModal(o2)}}],false,scene(opts.sc,{opp:o,...(opts.c||{})}));
+}
+{const _dm2=duelModal;duelModal=function(opts){return DQ[opts.stat]?customDuel(DQ[opts.stat],opts):_dm2(opts)}}
+function official(){
+ const lv=S.office==='leg'?['行政院長','經濟部長','交通部長','衛福部長','國防部長','內政部長']:[`${CN()}長`,'交通局長','社會局長','都發局長','警察局長','財政局長'];
+ const t=pick(lv);let name=pick(SUR)+pick(GIV);
+ if(realOn()){const h=hfActive().find(x=>x.now.role===t||(S.office==='council'&&x.now.role===`${CN()}長`&&t===x.now.role));if(h)name=h.f.n}
+ return{name,title:t,eloq:Math.round(rnd(45,72)+(S.diff||0)*4),strat:Math.round(rnd(45,72)+(S.diff||0)*4),party:'IND'};
+}
+function askAct(){
+ const o=official(),hot=pick(['捷運延宕','社宅進度','預算浮編','空污','托育補助','老舊校舍','長照人力','治安死角','食安漏洞','標案疑雲']);
+ modal(S.office==='leg'?'國會質詢':'議會質詢',`<p>這次要質詢誰？質詢表現好，問政評價、名聲和政績都會上升。</p>`,[
+  {t:`質詢${o.title}${o.name}：${hot}`,sub:'行動 1・體力 20',dis:S.ap<1||S.sta<20,keep:true,f(){S.ap--;S.sta-=20;duelModal({title:`質詢${o.title}`,sc:'mic',c:{title:'質詢'},o,stat:'ask',what:`你就「${hot}」質詢${o.title}${o.name}`,resolve(win,a){
+   govInit();if(win){const k=a.tier==='crit'?2:1;S.record+=2*k;S.fame+=2*k;S.online=clamp(S.online+2*k);S.gov.appr=clamp(S.gov.appr+3*k);if(realOn())relAdd(o.name,-4);
+    return a.tier==='crit'?`${o.title}${o.name}當場承諾改善「${hot}」，質詢影片登上熱門！政績 +4，名聲 +4，問政評價 +6`:`你把${o.name}問得冷汗直流，媒體報導你「做足功課」。政績 +2，名聲 +2，問政評價 +3`}
+   S.fame=clamp(S.fame-1);S.gov.appr=clamp(S.gov.appr-2);return `${o.name}老神在在，你的質詢被說「準備不足」。名聲 -1，問政評價 -2`}})}}],true);
+}
+const BILLS=[['長照服務法修正','welfare'],['托育補助條例','welfare'],['捷運路網特別條例','traffic'],['都市更新條例','econ'],['青年居住條例','welfare'],['治安強化條例','safety'],['防災韌性條例','disaster'],['文化資產保存條例','culture'],['中小企業振興條例','econ'],['勞動條件保障法','welfare']];
+function billAct(){
+ const L=[...BILLS].sort(()=>R()-.5).slice(0,3),o={name:S.office==='leg'?'在野黨團總召':'議會各黨團',strat:Math.round(rnd(50,72)+(S.diff||0)*5),party:'IND'};
+ modal(S.office==='leg'?'推動法案':'提出自治條例',`<p>選一個法案，跟其他黨團談判爭取支持。過關的話政績和問政評價大增，也會讓相關領域受惠。</p>`,L.map(([n,a])=>({t:n,sub:'行動 1・體力 25・談判對決',dis:S.ap<1||S.sta<25,keep:true,f(){S.ap--;S.sta-=25;
+  duelModal({title:`推動《${n}》`,sc:'boss',c:{title:'協商'},o,stat:'strat',what:`你為《${n}》跟其他黨團協商`,resolve(win,r){govInit();
+   if(win){const k=r.tier==='crit'?1.5:1;S.record+=4*k;S.gov.appr=clamp(S.gov.appr+4*k);S.fame+=2;myBigs().forEach(b=>fav(b,3));zoneDs().forEach(d=>addSup(d,1));return `《${n}》三讀通過！政績 ${sgn(4*k)}，問政評價 ${sgn(4*k)}，同黨大佬器重度 +3`}
+   S.gov.appr=clamp(S.gov.appr-1);return `《${n}》在協商中卡關，只能下個會期再拚。問政評價 -1`}})}})),true);
+}
+// ---------- being questioned, crises, team drama ----------
+function interpCard(){
+ const who=pick(SUR)+pick(GIV),o={name:`${who}${S.office==='pres'?'委員':'議員'}`,eloq:Math.round(rnd(50,75)+(S.diff||0)*4),party:pick(['MX','XC','QL'].filter(p=>p!==S.party&&partyOpen(p)))||'IND'};
+ const v=S.gov.team.vice;
+ return{t:S.office==='pres'?'立法院施政報告':'議會總質詢',g:'詢',luck:'mid',sc:'mic',x:()=>`${S.office==='pres'?'立法院要你赴院報告，':'議會總質詢開始了，'}${o.name}磨刀霍霍，準備火力全開。`,ch:[
+  {t:'親自上台答詢',duel:{sc:'mic',o,stat:'def',win(){S.gov.appr=clamp(S.gov.appr+5);S.fame+=2;return `你沉著應對，${o.name}討不到便宜。滿意度 +5，名聲 +2`},lose(){S.gov.appr=clamp(S.gov.appr-5);S.online=clamp(S.online-2);return `你被${o.name}問倒的畫面一直重播。滿意度 -5`}}},
+  ...(v?[{t:`請${POSN().vice}${v.name}代為答詢`,sub:`看${v.name}的能力（${v.ab}）`,f(){if(R()<v.ab/110){S.gov.appr=clamp(S.gov.appr+1);return `${v.name}應對得體，順利過關。滿意度 +1`}S.gov.appr=clamp(S.gov.appr-3);v.loy=clamp(v.loy-5);return `${v.name}答得結結巴巴，媒體說你「躲在後面」。滿意度 -3`}}]:[]),
+  {t:'稱病缺席',sub:'滿意度 -4',f(){S.gov.appr=clamp(S.gov.appr-4);S.fame=clamp(S.fame-1);return '媒體標題：「又落跑！」滿意度 -4'}}]};
+}
+const CRISIS=[
+ {a:'disaster',t:'強颱逼近',sc:'typhoon',x:'中央氣象署發布陸上颱風警報，明天要不要停班停課？',ch:[['宣布停班停課',p=>p>.35?[4,'風雨真的很大，大家稱讚你做對了決定。']:[-3,'結果隔天出大太陽，被笑「放颱風假」。']],['照常上班上課',p=>p>.6?[2,'風雨不大，經濟活動照常。']:[-6,'通勤族在暴雨中摔車，罵聲一片。']]]},
+ {a:'traffic',t:'交通大打結',sc:'build',x:'主要幹道施工加上捷運故障，尖峰時段大塞車，市民怨聲載道。',ch:[['親自坐鎮指揮',p=>p>.4?[3,'你親自到現場調度，兩小時恢復通行。']:[-2,'你到現場拍照，但塞車更嚴重了。']],['讓交通單位處理',p=>p>.55?[1,'交通單位迅速處理完畢。']:[-4,'處理慢吞吞，罵聲燒到你身上。']]]},
+ {a:'welfare',t:'傳染病疫情',sc:'service',x:'登革熱病例快速增加，市民開始恐慌。',ch:[['全面大規模噴藥清消',p=>p>.35?[4,'疫情很快就控制住了。']:[-2,'噴藥擾民，疫情也沒緩下來。']],['加強衛教宣導',p=>p>.55?[2,'宣導奏效，大家主動清積水。']:[-4,'病例持續上升，被批「反應太慢」。']]]},
+ {a:'safety',t:'重大治安事件',sc:'news',x:'深夜街頭發生砍人事件，社會震驚。',ch:[['宣布全面掃蕩',p=>p>.4?[4,'警方迅速破案，治安口碑上升。']:[-2,'掃蕩雷聲大雨點小。']],['低調處理',p=>p>.65?[1,'案件很快偵破。']:[-5,'被批「冷血」，滿意度大跌。']]]},
+ {a:'econ',t:'大廠出走',sc:'news',x:'一家大型企業宣布要把工廠移到外縣市，上千人飯碗不保。',ch:[['親自出面慰留',p=>p>.45?[4,'你談妥了土地和稅賦條件，企業決定留下！']:[-3,'慰留失敗，媒體說你「留不住人」。']],['不加干預',p=>p>.7?[0,'企業最後只遷走一部分。']:[-4,'失業潮成為選戰攻擊焦點。']]]},
+ {a:'culture',t:'跨年晚會',sc:'rally',x:'跨年晚會要怎麼辦？',ch:[['砸大錢請大牌歌手',p=>p>.35?[4,'百萬人潮湧入，直播收視破紀錄！']:[-2,'預算超支被議會砍，表演還被批無聊。']],['在地小而美',p=>p>.5?[2,'溫馨的在地晚會獲得好評。']:[-1,'太冷清了，被說「寒酸」。']]]},
+ {a:'econ',t:'標案疑雲',sc:'envelope',x:'媒體踢爆一項大型標案疑似綁標，矛頭指向你的團隊。',team:1,ch:[['立刻撤換相關首長',p=>[1,'你壯士斷腕，輿論稍微平息。'],'fire'],['力挺團隊到底',p=>p>.5?[3,'調查結果清白，你的力挺贏得團隊向心力。']:[-7,'檢調搜索，弊案越滾越大！']]]},
+ {a:'safety',t:'對岸軍演',sc:'news',x:'對岸宣布在台灣周邊舉行大規模軍演，股市重挫、人心浮動。',pres:1,ch:[['發表穩定人心的談話',p=>p>.35?[5,'你的談話穩住了民心，國際媒體讚許。']:[-2,'談話被批太軟弱。']],['宣布提升戰備',p=>p>.5?[4,'國軍嚴陣以待，民眾信心增加。']:[-3,'被批升高緊張情勢。']]]},
+];
+function crisisCard(){
+ const L=CRISIS.filter(c=>(!c.pres||S.office==='pres')&&(!c.team||Object.values(S.gov.team).some(m=>m&&m.risk>=15))),w=L.map(c=>110-S.gov.lv[c.a]);
+ let r=R()*w.reduce((a,b)=>a+b,0),c=L[0];for(let i=0;i<L.length;i++){r-=w[i];if(r<=0){c=L[i];break}}
+ const N=AREAN(),m=S.gov.team[c.a],p=()=>clamp(.15+S.gov.lv[c.a]/150+(m?m.ab/300:0)+(c.a==='disaster'?S.gov.prep*.05:0),0,.95);
+ return{t:`【${N[c.a]}】${c.t}`,g:'危',luck:'mid',sc:c.sc,x:()=>`${c.x}（${N[c.a]}施政水準 ${Math.round(S.gov.lv[c.a])}${m?`，由${POSN()[c.a]}${m.name}負責`:''}）`,
+  ch:c.ch.map(([t,fn,fire])=>({t,f(){const [d,msg]=fn(p());S.gov.appr=clamp(S.gov.appr+d);S.gov.lv[c.a]=clamp(S.gov.lv[c.a]+d*.8);if(c.a==='disaster'&&S.gov.prep>0)S.gov.prep--;
+   if(fire){const k=Object.keys(S.gov.team).find(k=>S.gov.team[k]&&S.gov.team[k].risk>=15);if(k){const nm=S.gov.team[k].name;S.gov.team[k]=null;return `${msg}${nm}請辭下台，${POSN()[k]}出缺。滿意度 ${sgn(d)}`}}
+   if(d<=-6)S.integ=clamp(S.integ-3);return `${msg}滿意度 ${sgn(d)}`}}))};
+}
+function teamDrama(){
+ const ks=Object.keys(S.gov.team).filter(k=>S.gov.team[k]);if(!ks.length)return null;
+ const k=pick(ks),m=S.gov.team[k],P=POSN()[k];
+ if(m.loy<45)return{t:`${P}${m.name}私下放話`,g:'亂',luck:'bad',sc:'news',x:()=>`${m.name}對你的決策不滿，私下跟記者放話，說你「獨斷獨行」。`,ch:[
+  {t:'找他懇談，給他舞台',sub:'忠誠 +15',f(){m.loy=clamp(m.loy+15);S.sta=Math.max(0,S.sta-10);return `你們長談了一整晚，${m.name}答應以後有話直接跟你說。`}},
+  {t:'撤換他',sub:'滿意度 -2',f(){S.gov.team[k]=null;S.gov.appr=clamp(S.gov.appr-2);return `${m.name}下台後在臉書發長文抱怨。滿意度 -2`}}]};
+ if(m.ab>=75)return{t:`${P}${m.name}獲得好評`,g:'讚',luck:'good',sc:'endorse',x:()=>`${m.name}推動的政策獲得媒體一致好評，有人說他是「最強${P}」。`,ch:[
+  {t:'公開稱讚他',sub:'忠誠 +10',f(){m.loy=clamp(m.loy+10);S.gov.appr=clamp(S.gov.appr+2);return `團隊士氣大振。滿意度 +2`}},
+  {t:'把功勞攬在自己身上',sub:'名聲 +2・忠誠 -15',f(){m.loy=clamp(m.loy-15);S.fame+=2;return `媒體都說是你領導有方，但${m.name}有點不是滋味。`}}]};
+ return null;
+}
+function recallCard(){
+ return{t:'罷免案成案',g:'罷',luck:'bad',sc:'rally',x:()=>`你的施政滿意度只剩 ${Math.round(S.gov.appr)}，公民團體發起罷免，連署通過門檻，即將投票。`,ch:[
+  {t:'全力催出反罷免票',sub:`資金 ${money(100000*cm())}`,f(){S.money-=100000*cm();if(R()<clamp((26-S.gov.appr)/30,0,.7)){const off=officeName();S.office='none';S.gov=null;S.fame=clamp(S.fame-8);return `罷免案通過，你被解除${off}職務。名聲 -8。只能從頭再來。`}S.gov.appr=clamp(S.gov.appr+6);return '罷免案沒過門檻！你鬆了一口氣，支持者更團結了。滿意度 +6'}},
+  {t:'低調以對',f(){if(R()<clamp((26-S.gov.appr)/22,0,.85)){const off=officeName();S.office='none';S.gov=null;S.fame=clamp(S.fame-8);return `罷免案通過，你被解除${off}職務。名聲 -8`}S.gov.appr=clamp(S.gov.appr+3);return '罷免案投票率太低，沒有過關。滿意度 +3'}}]};
+}
+function v18Turn(step){
+ govInit();if(!S.gov||S.over)return;const G=S.gov;
+ if(isExec()){
+  AREA.forEach(a=>G.lv[a]=clamp(G.lv[a]-.35*step));
+  Object.values(G.team).forEach(m=>{if(m)m.loy=clamp(m.loy+(R()-.55)*step)});
+  const avg=AREA.reduce((s,a)=>s+G.lv[a],0)/6,filled=Object.values(G.team).filter(Boolean).length;
+  const tgt=18+avg*.6+filled*1.2;G.appr=clamp(G.appr+(tgt-G.appr)*Math.min(1,.04*step));
+  if(S.week>=G.nextQ){G.nextQ=S.week+10+Math.round(R()*6);Q.push(interpCard())}
+  if(R()<.13*step)Q.push(crisisCard());
+  if(R()<.06*step){const d=teamDrama();if(d)Q.push(d)}
+  if(G.appr<22&&R()<.08*step&&!campaign())Q.push(recallCard());
+ }else if(isLegis())G.appr=clamp(G.appr+(50-G.appr)*Math.min(1,.02*step));
+}
+{const _t7=v7Turn;v7Turn=function(step){_t7(step);v18Turn(step)}}
+{const _ms=myScore;myScore=function(){const b=_ms();return S.gov&&S.office!=='none'&&S.office!=='li'?b+(S.gov.appr-50)*.16:b}}
+// actions
+Object.assign(OFFACT,{council:['選民服務','爭取地方建設'],leg:['選民服務','爭取地方建設'],mayor:['視察基層','推動地方建設'],pres:['接見民眾','視察地方']});
+A.push(
+ {g:'公職',id:'govm',get n(){return S&&S.office==='pres'?'國政會議':'市政會議'},d:'決定施政重點，提升各領域施政水準',sta:0,ap:0,avail:()=>isExec()?'':'市長、縣長、總統才能主持',menu:()=>govMeet()},
+ {g:'公職',id:'team',get n(){return S&&S.office==='pres'?'組織內閣':'市府團隊'},d:'延攬、撤換政務官',sta:0,ap:0,avail:()=>isExec()?'':'市長、縣長、總統才能組團隊',menu:()=>teamMenu()},
+ {g:'公職',id:'ask',n:'質詢官員',d:'質詢首長，累積問政評價',sta:0,ap:0,avail:()=>isLegis()?'':'議員、立委才能質詢',menu:()=>askAct()},
+ {g:'公職',id:'bill',get n(){return S&&S.office==='leg'?'推動法案':'提自治條例'},d:'跟其他黨團協商，推動法案',sta:0,ap:0,avail:()=>isLegis()?'':'議員、立委才能提案',menu:()=>billAct()});
+Object.assign(GLY,{govm:'政',team:'閣',ask:'詢',bill:'法'});
+// panel
+{const _rn3=render;render=function(...a){const r=_rn3(...a);if(!S)return r;govInit();if(!S.gov)return r;const G=S.gov,N=AREAN(),P=POSN();
+ $('profile').insertAdjacentHTML('beforeend',`<details class="rel" open><summary>${isExec()?'施政':'問政'}</summary><div class="stat"><span>${isExec()?'施政滿意度':'問政評價'}</span>${bar(G.appr,G.appr>=50?'g':'')}<em>${Math.round(G.appr)}</em></div>${isExec()?AREA.map(a=>`<div class="stat"><span>${N[a]}</span>${bar(G.lv[a],'g')}<em>${Math.round(G.lv[a])}</em></div>`).join('')+`<p class="note" style="margin:4px 0 0">團隊：${Object.keys(P).map(k=>G.team[k]?`${P[k]} ${esc(G.team[k].name)}`:'').filter(Boolean).join('、')||'尚未組成（按「'+(S.office==='pres'?'組織內閣':'市府團隊')+'」）'}</p>`:''}<p class="note" style="margin:2px 0 0">${isExec()?'滿意度會影響連任和下一場選舉；太低會被罷免。':'問政評價會影響下一場選舉。'}</p></details>`);return r}}
 
 // ================= boot =================
 try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
